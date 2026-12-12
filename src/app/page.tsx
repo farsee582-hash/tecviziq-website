@@ -8,7 +8,12 @@ import { ProjectCard } from "@/components/ProjectCard";
 import { Reveal } from "@/components/Reveal";
 import { Container, SectionHeading } from "@/components/Section";
 import { StatusTicker } from "@/components/StatusTicker";
-import { process, projects, services, site, stats } from "@/lib/site";
+import { BriefBuilder } from "@/components/BriefBuilder";
+import { CountUp } from "@/components/CountUp";
+import { HoverVideo } from "@/components/HoverVideo";
+import { RotatingWord } from "@/components/RotatingWord";
+import { WorkStrip } from "@/components/WorkStrip";
+import { heroWords, process, projects, services, site, stats } from "@/lib/site";
 
 export default function Home() {
   return (
@@ -18,7 +23,9 @@ export default function Home() {
       <Services />
       <Stats />
       <Work />
+      <WorkStrip />
       <Process />
+      <Brief />
       <CtaBand />
     </>
   );
@@ -58,7 +65,7 @@ function Hero() {
           <h1 className="mt-8 font-display text-[13vw] font-medium leading-[0.95] tracking-tighter text-fg sm:text-7xl lg:text-[104px]">
             We build brands
             <br />
-            that <span className="text-gradient">perform.</span>
+            that <RotatingWord words={heroWords} className="text-gradient" />
           </h1>
 
           <div className="mt-10 grid gap-10 lg:grid-cols-12 lg:items-end">
@@ -125,7 +132,14 @@ function Services() {
         <div className="mt-16 grid gap-px overflow-hidden rounded-3xl border border-line bg-line md:grid-cols-2">
           {services.map((s, i) => (
             <Reveal key={s.slug} delay={i * 80} className="bg-bg">
-              <Link href={`/services/${s.slug}`} className="group relative flex h-full flex-col p-8 transition-colors duration-500 hover:bg-surface-2 sm:p-12">
+              <Link href={`/services/${s.slug}`} className="spotlight group relative flex h-full flex-col overflow-hidden p-8 transition-colors duration-500 hover:bg-surface-2 sm:p-12">
+                {s.video && (
+                  // -z-10 keeps the clip behind the card text (the card is its own stacking context)
+                  <div aria-hidden="true" className="absolute inset-0 -z-10">
+                    <HoverVideo src={s.video} />
+                    <div className="pointer-events-none absolute inset-0 bg-bg/75 opacity-0 transition-opacity duration-700 group-hover:opacity-100" />
+                  </div>
+                )}
                 <Brackets className="absolute inset-5 opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
                 <div className="flex items-start justify-between">
                   <span className="font-mono text-sm text-bronze">{s.number}</span>
@@ -164,7 +178,9 @@ function Stats() {
         <dl className="grid grid-cols-2 gap-y-12 lg:grid-cols-4">
           {stats.map((s, i) => (
             <Reveal key={s.label} delay={i * 80} className="border-l border-line pl-6">
-              <dd className="font-display text-3xl font-medium text-fg sm:text-6xl">{s.value}</dd>
+              <dd className="font-display text-3xl font-medium text-fg sm:text-6xl">
+                <CountUp value={s.value} />
+              </dd>
               <dt className="mt-3 max-w-[14rem] text-sm text-muted">{s.label}</dt>
             </Reveal>
           ))}
@@ -204,7 +220,7 @@ function Process() {
         <SectionHeading eyebrow="How we work" title="A clear process, no surprises." />
         <ol className="mt-16 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
           {process.map((p, i) => (
-            <Reveal as="li" key={p.step} delay={i * 100} className="relative rounded-2xl border border-line bg-surface/70 p-7 backdrop-blur">
+            <Reveal as="li" key={p.step} delay={i * 100} className="spotlight relative rounded-2xl border border-line bg-surface/70 p-7 backdrop-blur">
               <span className="font-mono text-sm text-bronze">{p.step}</span>
               <h3 className="mt-8 font-display text-xl text-fg">{p.title}</h3>
               <p className="mt-3 text-sm leading-relaxed text-muted">{p.text}</p>
@@ -212,6 +228,27 @@ function Process() {
             </Reveal>
           ))}
         </ol>
+      </Container>
+    </section>
+  );
+}
+
+function Brief() {
+  return (
+    <section id="brief" className="scroll-mt-20 pb-8">
+      <Container>
+        <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
+          <div className="lg:col-span-4">
+            <SectionHeading
+              eyebrow="Build your brief"
+              title="Three taps. One message."
+              intro="Tell us what you need, your budget and your timing. We turn it into a WhatsApp message you can send in one click."
+            />
+          </div>
+          <Reveal className="lg:col-span-8">
+            <BriefBuilder />
+          </Reveal>
+        </div>
       </Container>
     </section>
   );

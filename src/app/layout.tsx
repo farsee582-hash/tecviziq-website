@@ -1,8 +1,11 @@
 import type { Metadata, Viewport } from "next";
 import { JetBrains_Mono, Poppins, Unbounded } from "next/font/google";
 import { Analytics } from "@/components/Analytics";
+import { Cursor } from "@/components/Cursor";
+import { FloatingWhatsApp } from "@/components/FloatingWhatsApp";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
+import { IntroLoader, introSkipScript } from "@/components/IntroLoader";
 import { services, site } from "@/lib/site";
 import "./globals.css";
 
@@ -56,8 +59,10 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${poppins.variable} ${unbounded.variable} ${jetbrains.variable} antialiased`}>
+    <html lang="en" suppressHydrationWarning className={`${poppins.variable} ${unbounded.variable} ${jetbrains.variable} antialiased`}>
       <body className="flex min-h-screen flex-col">
+        <script dangerouslySetInnerHTML={{ __html: introSkipScript }} />
+        <IntroLoader />
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-fg focus:px-4 focus:py-2 focus:text-bg">
           Skip to content
         </a>
@@ -67,6 +72,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </main>
         <Footer />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+        <FloatingWhatsApp />
+        <Cursor />
         <Analytics />
       </body>
     </html>

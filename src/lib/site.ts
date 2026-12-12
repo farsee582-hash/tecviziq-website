@@ -41,6 +41,9 @@ export type Service = {
   deliverables: string[];
   outcomes: string[];
   tools: string[];
+  // Optional short muted clip (MP4 in /public) that plays when someone hovers the card,
+  // e.g. "/reels/content.mp4". Leave it out for no video.
+  video?: string;
 };
 
 export const services: Service[] = [
@@ -135,6 +138,9 @@ export type Project = {
   approach: string;
   focus: string[]; // key deliverables or metrics the work targets
   accent: string; // card gradient colour
+  // Optional before/after slider on the case study page. Put both images in /public, e.g.
+  // { before: "/work/ring-raw.jpg", after: "/work/ring-final.jpg", caption: "Retouch and colour grade" }
+  beforeAfter?: { before: string; after: string; caption?: string };
 };
 
 // These are CONCEPT projects that show how Tecviziq would approach a brief.
@@ -205,6 +211,14 @@ export const projects: Project[] = [
     accent: "#c48a5c",
   },
 ];
+
+// Images for the moving work strip on the home page. While this is empty the strip
+// shows branded tiles for each concept project and service instead.
+// Example: { src: "/gallery/reel-01.jpg", label: "Festive campaign", tag: "Production", href: "/work" }
+export const gallery: { src: string; label: string; tag: string; href: string }[] = [];
+
+// Words that rotate at the end of the home headline: "We build brands that …"
+export const heroWords = ["perform.", "get seen.", "convert.", "sell."];
 
 export const stats = [
   { value: "6+", label: "Years in digital marketing" }, // TODO: confirm figures

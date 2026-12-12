@@ -14,7 +14,7 @@ export function CtaBand({
   return (
     <section className="py-24 sm:py-32">
       <Container>
-        <Reveal className="grain relative overflow-hidden rounded-3xl border border-line bg-surface px-6 py-16 text-center sm:px-16 sm:py-24">
+        <Reveal className="spotlight grain relative overflow-hidden rounded-3xl border border-line bg-surface px-6 py-16 text-center sm:px-16 sm:py-24">
           <div aria-hidden="true" className="absolute left-1/2 top-1/2 h-[520px] w-[520px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-blush blur-[120px]" />
           <Brackets size={22} className="absolute inset-5" />
           <div className="relative">

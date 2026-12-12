@@ -22,6 +22,21 @@
   --animate-glow: glow 9s ease-in-out infinite alternate;
   --animate-marquee: marquee 38s linear infinite;
   --animate-blink: blink 1s steps(1) infinite;
+  --animate-strip: marquee 60s linear infinite;
+  --animate-step: step-in 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-wiggle: wiggle 2.4s ease-in-out infinite;
+
+  @keyframes step-in {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes wiggle {
+    0%, 100% { transform: rotate(0deg); }
+    20% { transform: rotate(-10deg); }
+    40% { transform: rotate(8deg); }
+    60% { transform: rotate(-4deg); }
+    80% { transform: rotate(0deg); }
+  }
 
   @keyframes glow {
     0% { transform: translate3d(-6%, -4%, 0) scale(1); opacity: 0.85; }
@@ -92,7 +107,73 @@ body {
   transform: none;
 }
 
+/* ───────── Logo intro (first visit per session) ───────── */
+.intro {
+  animation: intro-out 0.7s cubic-bezier(0.7, 0, 0.2, 1) 1.5s forwards;
+}
+.intro-seen .intro {
+  display: none;
+}
+.intro-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: intro-draw 0.9s cubic-bezier(0.6, 0, 0.2, 1) 0.1s forwards;
+}
+.intro-draw-2 { animation-delay: 0.6s; animation-duration: 0.35s; }
+.intro-draw-3 { animation-delay: 0.8s; animation-duration: 0.35s; }
+.intro-word {
+  opacity: 0;
+  animation: intro-word 0.6s ease-out 0.7s forwards;
+}
+@keyframes intro-draw { to { stroke-dashoffset: 0; } }
+@keyframes intro-word {
+  from { opacity: 0; letter-spacing: 0.9em; }
+  to { opacity: 1; letter-spacing: 0.5em; }
+}
+@keyframes intro-out {
+  to { transform: translateY(-100%); visibility: hidden; }
+}
+
+/* ───────── Cursor ring ───────── */
+.cursor-ring {
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.cursor-ring[data-visible="true"] { opacity: 1; }
+.cursor-ring > span {
+  position: absolute;
+  left: -18px;
+  top: -18px;
+  width: 36px;
+  height: 36px;
+  border-radius: 9999px;
+  border: 1.5px solid rgb(148 105 63 / 0.75);
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), background-color 0.35s, border-color 0.35s;
+}
+.cursor-ring[data-hover="true"] > span {
+  transform: scale(1.7);
+  background-color: rgb(245 218 191 / 0.35);
+  border-color: rgb(108 21 30 / 0.5);
+}
+.cursor-ring[data-down="true"] > span { transform: scale(0.8); }
+
+/* ───────── Spotlight: soft peach glow that follows the mouse ───────── */
+.spotlight { position: relative; isolation: isolate; }
+.spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 0.5s;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgb(245 218 191 / 0.75), transparent 65%);
+}
+.spotlight:hover::before { opacity: 1; }
+
 @media (prefers-reduced-motion: reduce) {
+  .intro { display: none; }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;

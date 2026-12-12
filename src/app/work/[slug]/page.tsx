@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { BeforeAfter } from "@/components/BeforeAfter";
 import { Brackets } from "@/components/Brackets";
 import { CtaBand } from "@/components/CtaBand";
 import { Reveal } from "@/components/Reveal";
@@ -94,6 +95,17 @@ export default async function CaseStudy(props: PageProps<"/work/[slug]">) {
           </div>
         </Container>
       </section>
+
+      {project.beforeAfter && (
+        <section className="pb-20 sm:pb-28">
+          <Container>
+            <Reveal>
+              <p className="mb-6 font-mono text-[11px] uppercase tracking-[0.28em] text-bronze">Before / After</p>
+              <BeforeAfter {...project.beforeAfter} />
+            </Reveal>
+          </Container>
+        </section>
+      )}
 
       <section className="border-y border-line bg-surface py-20">
         <Container>
