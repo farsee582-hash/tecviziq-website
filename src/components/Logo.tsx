@@ -17,11 +17,11 @@ export function Logo({ size = "md" }: { size?: "md" | "lg" }) {
     <Link href="/" aria-label="Tecviziq home" className="inline-block select-none">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        src={big ? "/logo.svg" : "/logo-mark.svg"}
+        src={big ? "/logo.svg" : "/logo-header.svg"}
         alt="Tecviziq"
-        width={472}
-        height={342}
-        className={big ? "h-24 w-auto" : "h-10 w-auto"}
+        width={big ? 472 : 618}
+        height={big ? 342 : 186}
+        className={big ? "h-24 w-auto" : "h-10 w-auto sm:h-12"}
       />
     </Link>
   );
