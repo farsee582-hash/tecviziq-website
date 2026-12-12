@@ -18,8 +18,6 @@ export function Header() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  useEffect(() => setOpen(false), [pathname]);
-
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
   }, [open]);
@@ -79,7 +77,7 @@ export function Header() {
         id="mobile-menu"
         className={`overflow-hidden transition-[max-height] duration-500 md:hidden ${open ? "max-h-[80vh]" : "max-h-0"}`}
       >
-        <nav aria-label="Mobile" className="flex flex-col gap-1 px-5 pb-8 pt-2">
+        <nav aria-label="Mobile" className="flex flex-col gap-1 px-5 pb-8 pt-2" onClick={(e) => (e.target as HTMLElement).closest("a") && setOpen(false)}>
           {nav.map((item, i) => (
             <Link key={item.href} href={item.href} className="flex items-baseline gap-4 border-b border-line py-4 font-display text-2xl text-fg">
               <span className="font-mono text-xs text-bronze">0{i + 1}</span>
