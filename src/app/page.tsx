@@ -1,69 +1,203 @@
-import Image from "next/image";
+import Link from "next/link";
+import { Brackets } from "@/components/Brackets";
+import { GhostButton, PrimaryButton } from "@/components/Buttons";
+import { CtaBand } from "@/components/CtaBand";
+import { MouseQ } from "@/components/Logo";
+import { ProjectCard } from "@/components/ProjectCard";
+import { Reveal } from "@/components/Reveal";
+import { Container, SectionHeading } from "@/components/Section";
+import { StatusTicker } from "@/components/StatusTicker";
+import { process, projects, services, site, stats } from "@/lib/site";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
+    <>
+      <Hero />
+      <Marquee />
+      <Services />
+      <Stats />
+      <Work />
+      <Process />
+      <CtaBand />
+    </>
+  );
+}
+
+function Hero() {
+  return (
+    <section className="grain relative flex min-h-[100svh] items-center overflow-hidden pb-20 pt-32">
+      {/*
+        TODO: hero video. Drop a looping clip at /public/hero.mp4 and uncomment:
+        <video className="absolute inset-0 h-full w-full object-cover opacity-40" src="/hero.mp4" autoPlay muted loop playsInline />
+      */}
+      <div aria-hidden="true" className="bg-grid absolute inset-0" />
+      <div aria-hidden="true" className="animate-glow absolute left-[8%] top-[12%] h-[560px] w-[560px] rounded-full bg-burgundy/60 blur-[140px]" />
+      <div aria-hidden="true" className="animate-glow absolute bottom-[-10%] right-[2%] h-[420px] w-[520px] rounded-full bg-bronze/25 blur-[140px] [animation-delay:-4s]" />
+
+      <Container className="relative">
+        <div className="relative mx-auto max-w-6xl px-2 py-10 sm:px-10 sm:py-16">
+          <Brackets size={26} className="absolute inset-0 hidden sm:block" />
+
+          <StatusTicker items={[...services.map((s) => s.status + "..."), "Building brands..."]} />
+
+          <h1 className="mt-8 font-display text-[13vw] font-medium leading-[0.95] tracking-tighter text-peach sm:text-7xl lg:text-[104px]">
+            We build brands
+            <br />
+            that <span className="text-gradient">perform.</span>
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+
+          <div className="mt-10 grid gap-10 lg:grid-cols-12 lg:items-end">
+            <p className="max-w-xl text-lg leading-relaxed text-muted lg:col-span-7">
+              Tecviziq is a UAE digital studio that runs performance marketing, content, websites and film production under one roof, so strategy and execution stay with the same team.
+            </p>
+            <div className="flex flex-col gap-3 sm:flex-row lg:col-span-5 lg:justify-end">
+              <PrimaryButton href="/contact">Start a project</PrimaryButton>
+              <GhostButton href="/work">See our work</GhostButton>
+            </div>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
+
+        <div className="mt-6 flex items-center justify-between px-2 font-mono text-[11px] uppercase tracking-[0.25em] text-muted sm:px-10">
+          <span>{site.tagline}</span>
+          <a href="#services" className="hidden items-center gap-3 transition-colors hover:text-peach sm:flex">
+            Scroll
+            <MouseQ className="h-5 w-4 text-bronze" />
           </a>
         </div>
-      </main>
+      </Container>
+    </section>
+  );
+}
+
+function Marquee() {
+  const words = ["Performance Marketing", "Content", "Websites", "E-commerce", "Brand Films", "Product Shoots", "AI Imagery", "Social Media"];
+  const row = [...words, ...words];
+  return (
+    <div aria-hidden="true" className="overflow-hidden border-y border-line bg-ink-2 py-5">
+      <div className="animate-marquee flex w-max gap-10">
+        {row.map((w, i) => (
+          <span key={i} className="flex items-center gap-10 font-display text-xl text-peach/70 sm:text-2xl">
+            {w}
+            <span className="h-2 w-2 rotate-45 bg-bronze" />
+          </span>
+        ))}
+      </div>
     </div>
+  );
+}
+
+function Services() {
+  return (
+    <section id="services" className="scroll-mt-20 py-24 sm:py-32">
+      <Container>
+        <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
+          <SectionHeading
+            eyebrow="What we do"
+            title={
+              <>
+                Four disciplines.
+                <br />
+                One team.
+              </>
+            }
+            intro="Most brands juggle a marketing agency, a content team, a web developer and a production house. We do all four, and they share one brief."
+          />
+          <Reveal>
+            <GhostButton href="/services">All services</GhostButton>
+          </Reveal>
+        </div>
+
+        <div className="mt-16 grid gap-px overflow-hidden rounded-3xl border border-line bg-line md:grid-cols-2">
+          {services.map((s, i) => (
+            <Reveal key={s.slug} delay={i * 80} className="bg-ink">
+              <Link href={`/services/${s.slug}`} className="group relative flex h-full flex-col p-8 transition-colors duration-500 hover:bg-ink-3 sm:p-12">
+                <Brackets className="absolute inset-5 opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+                <div className="flex items-start justify-between">
+                  <span className="font-mono text-sm text-bronze">{s.number}</span>
+                  <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-muted opacity-0 transition-opacity duration-500 group-hover:opacity-100">
+                    {s.status}...
+                  </span>
+                </div>
+                <h3 className="mt-12 font-display text-2xl text-peach sm:text-4xl">{s.title}</h3>
+                <p className="mt-4 max-w-md leading-relaxed text-muted">{s.short}</p>
+                <ul className="mt-8 flex flex-wrap gap-2">
+                  {s.deliverables.slice(0, 3).map((d) => (
+                    <li key={d} className="rounded-full border border-line px-3 py-1 text-xs text-cream/80">
+                      {d}
+                    </li>
+                  ))}
+                </ul>
+                <span className="mt-10 inline-flex items-center gap-2 text-sm text-peach">
+                  Explore
+                  <svg viewBox="0 0 16 16" className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" fill="none" aria-hidden="true">
+                    <path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                </span>
+              </Link>
+            </Reveal>
+          ))}
+        </div>
+      </Container>
+    </section>
+  );
+}
+
+function Stats() {
+  return (
+    <section className="border-y border-line bg-ink-2 py-20">
+      <Container>
+        <dl className="grid grid-cols-2 gap-y-12 lg:grid-cols-4">
+          {stats.map((s, i) => (
+            <Reveal key={s.label} delay={i * 80} className="border-l border-line pl-6">
+              <dd className="font-display text-3xl font-medium text-peach sm:text-6xl">{s.value}</dd>
+              <dt className="mt-3 max-w-[14rem] text-sm text-muted">{s.label}</dt>
+            </Reveal>
+          ))}
+        </dl>
+      </Container>
+    </section>
+  );
+}
+
+function Work() {
+  return (
+    <section className="py-24 sm:py-32">
+      <Container>
+        <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
+          <SectionHeading eyebrow="Selected work" title="Results we can point to." />
+          <Reveal>
+            <GhostButton href="/work">All case studies</GhostButton>
+          </Reveal>
+        </div>
+        <div className="mt-16 grid gap-x-8 gap-y-16 md:grid-cols-2">
+          {projects.slice(0, 4).map((p, i) => (
+            <Reveal key={p.slug} delay={(i % 2) * 120} className={i % 2 === 1 ? "md:mt-24" : ""}>
+              <ProjectCard project={p} index={i} />
+            </Reveal>
+          ))}
+        </div>
+      </Container>
+    </section>
+  );
+}
+
+function Process() {
+  return (
+    <section className="relative overflow-hidden py-24 sm:py-32">
+      <div aria-hidden="true" className="absolute right-[-15%] top-1/3 h-[480px] w-[480px] rounded-full bg-burgundy/30 blur-[140px]" />
+      <Container className="relative">
+        <SectionHeading eyebrow="How we work" title="A clear process, no surprises." />
+        <ol className="mt-16 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+          {process.map((p, i) => (
+            <Reveal as="li" key={p.step} delay={i * 100} className="relative rounded-2xl border border-line bg-ink-2/70 p-7 backdrop-blur">
+              <span className="font-mono text-sm text-bronze">{p.step}</span>
+              <h3 className="mt-8 font-display text-xl text-peach">{p.title}</h3>
+              <p className="mt-3 text-sm leading-relaxed text-muted">{p.text}</p>
+              {i < process.length - 1 && <span aria-hidden="true" className="absolute -right-3 top-1/2 hidden h-px w-6 bg-bronze/50 lg:block" />}
+            </Reveal>
+          ))}
+        </ol>
+      </Container>
+    </section>
   );
 }

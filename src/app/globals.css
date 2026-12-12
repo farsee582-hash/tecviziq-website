@@ -1,26 +1,101 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* ───────────────── Tecviziq brand tokens ───────────────── */
+@theme {
+  --color-ink: #0d0607;          /* page background, near-black burgundy */
+  --color-ink-2: #160a0c;        /* raised surfaces */
+  --color-ink-3: #22100f;        /* cards / hover */
+  --color-burgundy: #6c151e;     /* primary brand */
+  --color-burgundy-bright: #8e1f2b;
+  --color-bronze: #a97c50;       /* lines, accents */
+  --color-peach: #f5dabf;        /* highlight + headings */
+  --color-cream: #f3e9df;        /* body text */
+  --color-muted: #a89486;        /* secondary text */
+  --color-line: rgb(169 124 80 / 0.22);
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --font-sans: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-unbounded), var(--font-poppins), sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  --animate-glow: glow 9s ease-in-out infinite alternate;
+  --animate-marquee: marquee 38s linear infinite;
+  --animate-blink: blink 1s steps(1) infinite;
+
+  @keyframes glow {
+    0% { transform: translate3d(-6%, -4%, 0) scale(1); opacity: 0.85; }
+    50% { transform: translate3d(5%, 3%, 0) scale(1.12); opacity: 1; }
+    100% { transform: translate3d(-2%, 6%, 0) scale(0.96); opacity: 0.8; }
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes blink {
+    50% { opacity: 0; }
   }
 }
 
+html {
+  background: var(--color-ink);
+  color-scheme: dark;
+  scroll-behavior: smooth;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-ink);
+  color: var(--color-cream);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-burgundy);
+  color: var(--color-peach);
+}
+
+/* Faint technical grid used behind heroes */
+.bg-grid {
+  background-image:
+    linear-gradient(to right, rgb(169 124 80 / 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(169 124 80 / 0.07) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+}
+
+/* Film grain overlay, a nod to the production side */
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.text-gradient {
+  background: linear-gradient(100deg, var(--color-peach) 0%, #e7b98f 45%, var(--color-bronze) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.9s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal { opacity: 1; transform: none; }
 }
