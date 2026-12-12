@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Brackets } from "@/components/Brackets";
 import { GhostButton, PrimaryButton } from "@/components/Buttons";
+import { HeroCanvas } from "@/components/HeroCanvas";
 import { CtaBand } from "@/components/CtaBand";
 import { MouseQ } from "@/components/Logo";
 import { ProjectCard } from "@/components/ProjectCard";
@@ -26,10 +27,24 @@ export default function Home() {
 function Hero() {
   return (
     <section className="grain relative flex min-h-[100svh] items-center overflow-hidden pb-20 pt-32">
-      {/*
-        TODO: hero video. Drop a looping clip at /public/hero.mp4 and uncomment:
-        <video className="absolute inset-0 h-full w-full object-cover opacity-40" src="/hero.mp4" autoPlay muted loop playsInline />
-      */}
+      {site.heroVideo ? (
+        <>
+          <video
+            className="absolute inset-0 h-full w-full object-cover"
+            src={site.heroVideo}
+            poster={site.heroPoster || undefined}
+            autoPlay
+            muted
+            loop
+            playsInline
+            aria-hidden="true"
+          />
+          {/* light wash so the headline stays readable over footage */}
+          <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-bg via-bg/80 to-bg/30" />
+        </>
+      ) : (
+        <HeroCanvas className="absolute inset-0 h-full w-full" />
+      )}
       <div aria-hidden="true" className="bg-grid absolute inset-0" />
       <div aria-hidden="true" className="animate-glow absolute left-[8%] top-[12%] h-[560px] w-[560px] rounded-full bg-blush blur-[140px]" />
       <div aria-hidden="true" className="animate-glow absolute bottom-[-10%] right-[2%] h-[420px] w-[520px] rounded-full bg-bronze/15 blur-[140px] [animation-delay:-4s]" />
@@ -164,9 +179,9 @@ function Work() {
     <section className="py-24 sm:py-32">
       <Container>
         <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
-          <SectionHeading eyebrow="Selected work" title="Results we can point to." />
+          <SectionHeading eyebrow="Concept work" title="How we would tackle it." intro="Sample briefs that show our approach. Client case studies are coming soon." />
           <Reveal>
-            <GhostButton href="/work">All case studies</GhostButton>
+            <GhostButton href="/work">All concepts</GhostButton>
           </Reveal>
         </div>
         <div className="mt-16 grid gap-x-8 gap-y-16 md:grid-cols-2">

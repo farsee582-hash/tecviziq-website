@@ -1,8 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import { JetBrains_Mono, Poppins, Unbounded } from "next/font/google";
+import { Analytics } from "@/components/Analytics";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
-import { site } from "@/lib/site";
+import { services, site } from "@/lib/site";
 import "./globals.css";
 
 const poppins = Poppins({ variable: "--font-poppins", subsets: ["latin"], weight: ["300", "400", "500", "600"] });
@@ -24,6 +25,29 @@ export const metadata: Metadata = {
     locale: "en_AE",
     type: "website",
   },
+  twitter: { card: "summary_large_image", title: site.name, description: site.description },
+  alternates: { canonical: "/" },
+  keywords: ["digital marketing agency Dubai", "content creation UAE", "website development Dubai", "video production Dubai", "performance marketing UAE"],
+};
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  name: site.name,
+  slogan: site.tagline,
+  description: site.description,
+  url: site.url,
+  logo: `${site.url}/logo.svg`,
+  email: site.email,
+  telephone: site.phoneDisplay,
+  address: { "@type": "PostalAddress", addressLocality: "Dubai", addressCountry: "AE" },
+  areaServed: ["AE", "IN"],
+  sameAs: site.socials.map((s) => s.href),
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "Services",
+    itemListElement: services.map((s) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: s.title, description: s.short } })),
+  },
 };
 
 export const viewport: Viewport = {
@@ -42,6 +66,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
         </main>
         <Footer />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+        <Analytics />
       </body>
     </html>
   );

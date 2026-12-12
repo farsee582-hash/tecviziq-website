@@ -21,9 +21,14 @@ export function ProjectCard({ project, index, large = false }: { project: Projec
         <span className="absolute left-5 top-5 font-mono text-[11px] uppercase tracking-[0.25em] text-fg/80">
           {String(index + 1).padStart(2, "0")} / {project.category}
         </span>
-        <span className="absolute bottom-5 left-5 font-display text-5xl font-semibold text-fg/15 sm:text-7xl">
-          {project.results[0]?.value}
+        <span className="absolute bottom-6 left-5 max-w-[70%] font-display text-3xl font-semibold leading-tight text-fg/15 sm:text-5xl">
+          {project.services[0]}
         </span>
+        {project.concept && (
+          <span className="absolute right-5 top-4 rounded-full border border-bronze/40 bg-bg/70 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.2em] text-bronze backdrop-blur">
+            Concept
+          </span>
+        )}
         <span className="absolute bottom-5 right-5 flex h-11 w-11 items-center justify-center rounded-full border border-fg/30 text-fg transition-all duration-500 group-hover:rotate-[-45deg] group-hover:bg-fg group-hover:text-bg">
           <svg viewBox="0 0 16 16" className="h-4 w-4" fill="none" aria-hidden="true">
             <path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
@@ -32,7 +37,7 @@ export function ProjectCard({ project, index, large = false }: { project: Projec
       </div>
       <div className="mt-5 flex items-start justify-between gap-6">
         <div>
-          <p className="text-xs uppercase tracking-[0.2em] text-bronze">{project.client}</p>
+          <p className="text-xs uppercase tracking-[0.2em] text-bronze">{project.concept ? `Concept · ${project.client}` : project.client}</p>
           <h3 className="mt-2 font-display text-lg leading-snug text-fg transition-colors group-hover:text-burgundy sm:text-xl">
             {project.title}
           </h3>

@@ -32,12 +32,12 @@ export default async function CaseStudy(props: PageProps<"/work/[slug]">) {
             ← All work
           </Link>
           <div className="mt-10">
-            <Eyebrow>{project.client}</Eyebrow>
+            <Eyebrow>{project.concept ? `Concept project · ${project.client}` : project.client}</Eyebrow>
             <h1 className="max-w-5xl font-display text-4xl font-medium leading-[1.05] tracking-tight text-fg sm:text-6xl">{project.title}</h1>
           </div>
           <dl className="mt-12 grid grid-cols-2 gap-6 border-y border-line py-6 text-sm sm:grid-cols-4">
             <div>
-              <dt className="font-mono text-[11px] uppercase tracking-[0.25em] text-bronze">Client</dt>
+              <dt className="font-mono text-[11px] uppercase tracking-[0.25em] text-bronze">{project.concept ? "Client type" : "Client"}</dt>
               <dd className="mt-2 text-cream">{project.client}</dd>
             </div>
             <div>
@@ -69,7 +69,9 @@ export default async function CaseStudy(props: PageProps<"/work/[slug]">) {
             />
             <div aria-hidden="true" className="bg-grid absolute inset-0 opacity-70" />
             <Brackets size={22} className="absolute inset-6" />
-            <p className="absolute bottom-6 left-6 font-mono text-[11px] uppercase tracking-[0.25em] text-fg/70">Project visuals coming soon</p>
+            <p className="absolute bottom-11 left-12 font-mono text-[11px] uppercase tracking-[0.25em] text-fg/70">
+              {project.concept ? "Concept project: an example of how we would approach this brief" : "Project visuals coming soon"}
+            </p>
           </Reveal>
         </Container>
       </section>
@@ -95,15 +97,15 @@ export default async function CaseStudy(props: PageProps<"/work/[slug]">) {
 
       <section className="border-y border-line bg-surface py-20">
         <Container>
-          <p className="font-mono text-[11px] uppercase tracking-[0.28em] text-bronze">Results</p>
-          <dl className="mt-10 grid gap-10 sm:grid-cols-3">
-            {project.results.map((r, i) => (
-              <Reveal key={r.label} delay={i * 100} className="border-l border-line pl-6">
-                <dd className="font-display text-5xl font-medium text-fg sm:text-6xl">{r.value}</dd>
-                <dt className="mt-3 text-sm text-muted">{r.label}</dt>
+          <p className="font-mono text-[11px] uppercase tracking-[0.28em] text-bronze">What we&apos;d measure</p>
+          <ul className="mt-10 grid gap-10 sm:grid-cols-3">
+            {project.focus.map((f, i) => (
+              <Reveal as="li" key={f} delay={i * 100} className="border-l border-line pl-6">
+                <span className="font-mono text-sm text-bronze">{String(i + 1).padStart(2, "0")}</span>
+                <p className="mt-3 font-display text-2xl text-fg sm:text-3xl">{f}</p>
               </Reveal>
             ))}
-          </dl>
+          </ul>
         </Container>
       </section>
 

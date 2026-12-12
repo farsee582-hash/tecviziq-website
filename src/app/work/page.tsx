@@ -18,10 +18,10 @@ export default function WorkPage() {
         eyebrow="Work"
         title={
           <>
-            Campaigns, content and sites that <span className="text-gradient">moved numbers.</span>
+            How we think about <span className="text-gradient">a brief.</span>
           </>
         }
-        intro="A selection of projects across jewellery, real estate, retail and hospitality."
+        intro="Concept projects showing how we approach briefs in jewellery, real estate, e-commerce and hospitality. Client case studies are on the way."
       />
       <section className="pb-12">
         <Container>

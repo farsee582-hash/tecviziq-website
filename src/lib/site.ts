@@ -13,6 +13,10 @@ export const site = {
   whatsapp: "971500000000", // TODO: real WhatsApp number, digits only with country code
   phoneDisplay: "+971 50 000 0000", // TODO
   location: "Dubai, United Arab Emirates", // TODO: confirm city
+  // Hero showreel. Put a short looping MP4 (muted, about 10-20s, under 8 MB) in /public
+  // and set e.g. heroVideo: "/hero.mp4". Leave empty to show the animated network instead.
+  heroVideo: "",
+  heroPoster: "", // optional still frame shown while the video loads, e.g. "/hero-poster.jpg"
   socials: [
     { label: "Instagram", href: "https://instagram.com/tecviziq" }, // TODO
     { label: "LinkedIn", href: "https://linkedin.com/company/tecviziq" }, // TODO
@@ -120,94 +124,84 @@ export const services: Service[] = [
 
 export type Project = {
   slug: string;
-  client: string;
+  client: string; // the kind of client this concept is for
   title: string;
   category: string;
   services: string[];
   year: string;
+  concept: boolean; // true = sample concept, not a real client project
   summary: string;
   challenge: string;
   approach: string;
-  results: { value: string; label: string }[];
+  focus: string[]; // key deliverables or metrics the work targets
   accent: string; // card gradient colour
 };
 
-// TODO: These are SAMPLE projects so the layout has content.
-// Replace with real, approved case studies before going live.
+// These are CONCEPT projects that show how Tecviziq would approach a brief.
+// They make no claims about real clients or results. When a real case study is
+// approved, add it with concept: false and real figures.
 export const projects: Project[] = [
   {
     slug: "heritage-jewellery-festive-campaign",
-    client: "Heritage Jewellery Brand",
-    title: "A festive campaign that filled the showrooms",
+    client: "Heritage jewellery brand",
+    title: "A festive campaign built to drive showroom walk-ins",
     category: "Performance + Production",
     services: ["Digital Marketing", "Film & Production"],
     year: "2026",
-    summary: "Festive brand film and a Meta lead campaign for a multi-showroom jewellery brand.",
+    concept: true,
+    summary: "One brand film and a location-targeted lead campaign for a multi-showroom jewellery brand.",
     challenge:
-      "The brand needed showroom walk-ins during its biggest season, not just online reach, across several cities at once.",
+      "A jewellery brand with showrooms in several cities needs walk-ins during its biggest season, not just online reach.",
     approach:
-      "We shot one hero film and cut it into 20+ placements, then ran location-targeted lead ads with WhatsApp follow-up so every enquiry reached the nearest showroom.",
-    results: [
-      { value: "3.2×", label: "Return on ad spend" },
-      { value: "-41%", label: "Cost per lead" },
-      { value: "20+", label: "Ad cuts from one shoot" },
-    ],
+      "Shoot one hero film and cut it into placements for every format, then run location-targeted lead ads with WhatsApp follow-up so each enquiry reaches the nearest showroom.",
+    focus: ["Return on ad spend", "Cost per lead", "Showroom walk-ins"],
     accent: "#6c151e",
   },
   {
     slug: "luxury-real-estate-launch",
-    client: "Real Estate Developer",
+    client: "Residential developer",
     title: "Launching a residential project with a podcast-led content plan",
     category: "Content + Web",
     services: ["Content Creation", "Websites & E-commerce"],
     year: "2026",
-    summary: "Launch website and a long-form content series for a residential developer.",
+    concept: true,
+    summary: "A launch microsite and a long-form content series for a residential developer.",
     challenge:
-      "Buyers needed trust before they would book a site visit, and the developer had little content beyond brochures.",
+      "Buyers need to trust a developer before booking a site visit, and most developers have little content beyond brochures.",
     approach:
-      "We built a fast project microsite and a founder-led podcast series, then cut each episode into reels that pointed to the booking page.",
-    results: [
-      { value: "1.8s", label: "Average page load" },
-      { value: "12", label: "Episodes produced" },
-      { value: "+64%", label: "Site-visit bookings" },
-    ],
+      "Build a fast project microsite and a founder-led podcast series, then cut each episode into reels that point to the booking page.",
+    focus: ["Site-visit bookings", "Page speed", "Content library"],
     accent: "#a97c50",
   },
   {
     slug: "diamond-brand-ecommerce",
-    client: "Diamond Jewellery Label",
+    client: "Diamond jewellery label",
     title: "Rebuilding an online store around product imagery",
     category: "Web + AI Imagery",
     services: ["Websites & E-commerce", "Content Creation"],
     year: "2026",
-    summary: "Shopify rebuild with an AI-assisted product imagery pipeline.",
+    concept: true,
+    summary: "A Shopify rebuild paired with an AI-assisted product imagery pipeline.",
     challenge:
-      "Hundreds of SKUs had inconsistent photography, and the store converted poorly on mobile.",
+      "Hundreds of products with inconsistent photography, and a store that converts poorly on mobile.",
     approach:
-      "We set up a retouching and AI imagery pipeline for consistent visuals, then redesigned the mobile product page and checkout.",
-    results: [
-      { value: "400+", label: "SKUs re-imaged" },
-      { value: "+2.1×", label: "Mobile conversion" },
-      { value: "-60%", label: "Imagery turnaround" },
-    ],
+      "Set up a retouching and AI imagery pipeline for consistent visuals, then redesign the mobile product page and checkout.",
+    focus: ["Mobile conversion rate", "Imagery turnaround", "Visual consistency"],
     accent: "#8e1f2b",
   },
   {
     slug: "f-and-b-social-relaunch",
-    client: "Restaurant Group",
+    client: "Restaurant group",
     title: "A social relaunch built on short-form video",
     category: "Content + Production",
     services: ["Content Creation", "Film & Production"],
-    year: "2025",
-    summary: "Monthly reels production and social management for a restaurant group.",
-    challenge: "Their feed looked dated and engagement had stalled for over a year.",
+    year: "2026",
+    concept: true,
+    summary: "Monthly reels production and social media management for a restaurant group.",
+    challenge: "A dated feed and engagement that has stalled for over a year.",
     approach:
-      "Monthly shoot days, a new visual identity for the feed and a posting rhythm built around reels.",
-    results: [
-      { value: "+180%", label: "Engagement rate" },
-      { value: "30", label: "Reels per month" },
-      { value: "4.5M", label: "Organic views" },
-    ],
+      "Monthly shoot days, a refreshed visual identity for the feed and a posting rhythm built around reels.",
+    focus: ["Engagement rate", "Reach from reels", "Posting consistency"],
     accent: "#c48a5c",
   },
 ];

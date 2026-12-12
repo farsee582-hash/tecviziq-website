@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { services, site, whatsappLink } from "@/lib/site";
+import { trackLead } from "@/lib/track";
 import { WhatsAppIcon } from "./Buttons";
 
 const budgets = ["Under AED 5k", "AED 5k–15k", "AED 15k–50k", "AED 50k+", "Not sure yet"];
@@ -31,11 +32,13 @@ export function ContactForm() {
 
   const onSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    trackLead("contact_form_whatsapp");
     window.open(whatsappLink(compose(e.currentTarget)), "_blank", "noopener,noreferrer");
   };
 
   const onEmail = (form: HTMLFormElement | null) => {
     if (!form || !form.reportValidity()) return;
+    trackLead("contact_form_email");
     window.location.href = `mailto:${site.email}?subject=${encodeURIComponent("New project enquiry")}&body=${encodeURIComponent(compose(form))}`;
   };
 
