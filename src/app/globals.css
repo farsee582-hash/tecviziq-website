@@ -2,16 +2,18 @@
 
 /* ───────────────── Tecviziq brand tokens ───────────────── */
 @theme {
-  --color-ink: #0d0607;          /* page background, near-black burgundy */
-  --color-ink-2: #160a0c;        /* raised surfaces */
-  --color-ink-3: #22100f;        /* cards / hover */
-  --color-burgundy: #6c151e;     /* primary brand */
+  /* Light theme. Names describe the role, not the colour. */
+  --color-bg: #ffffff;           /* page background */
+  --color-surface: #faf5f0;      /* raised sections and cards */
+  --color-surface-2: #f4ebe2;    /* hover state */
+  --color-fg: #2a0c11;           /* headings, primary buttons (deep burgundy-black) */
+  --color-cream: #3d2b27;        /* body text */
+  --color-muted: #76645a;        /* secondary text */
+  --color-burgundy: #6c151e;     /* brand primary */
   --color-burgundy-bright: #8e1f2b;
-  --color-bronze: #a97c50;       /* lines, accents */
-  --color-peach: #f5dabf;        /* highlight + headings */
-  --color-cream: #f3e9df;        /* body text */
-  --color-muted: #a89486;        /* secondary text */
-  --color-line: rgb(169 124 80 / 0.22);
+  --color-bronze: #94693f;       /* brand bronze, slightly deepened for legibility on white */
+  --color-blush: #f5dabf;        /* brand peach, used for soft glows */
+  --color-line: rgb(108 21 30 / 0.12);
 
   --font-sans: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-unbounded), var(--font-poppins), sans-serif;
@@ -36,13 +38,13 @@
 }
 
 html {
-  background: var(--color-ink);
-  color-scheme: dark;
+  background: var(--color-bg);
+  color-scheme: light;
   scroll-behavior: smooth;
 }
 
 body {
-  background: var(--color-ink);
+  background: var(--color-bg);
   color: var(--color-cream);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
@@ -50,14 +52,14 @@ body {
 
 ::selection {
   background: var(--color-burgundy);
-  color: var(--color-peach);
+  color: #fff;
 }
 
 /* Faint technical grid used behind heroes */
 .bg-grid {
   background-image:
-    linear-gradient(to right, rgb(169 124 80 / 0.07) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(169 124 80 / 0.07) 1px, transparent 1px);
+    linear-gradient(to right, rgb(108 21 30 / 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(108 21 30 / 0.06) 1px, transparent 1px);
   background-size: 64px 64px;
   mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
 }
@@ -68,12 +70,12 @@ body {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  opacity: 0.06;
+  opacity: 0.035;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 .text-gradient {
-  background: linear-gradient(100deg, var(--color-peach) 0%, #e7b98f 45%, var(--color-bronze) 100%);
+  background: linear-gradient(100deg, var(--color-burgundy) 0%, #9a3a33 45%, var(--color-bronze) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;

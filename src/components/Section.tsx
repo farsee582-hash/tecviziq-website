@@ -25,7 +25,7 @@ export function SectionHeading({
   return (
     <Reveal className={`max-w-3xl ${center ? "mx-auto text-center" : ""}`}>
       <Eyebrow>{eyebrow}</Eyebrow>
-      <h2 className="font-display text-3xl font-medium leading-[1.1] tracking-tight text-peach sm:text-5xl">{title}</h2>
+      <h2 className="font-display text-3xl font-medium leading-[1.1] tracking-tight text-fg sm:text-5xl">{title}</h2>
       {intro && <p className="mt-6 text-base leading-relaxed text-muted sm:text-lg">{intro}</p>}
     </Reveal>
   );

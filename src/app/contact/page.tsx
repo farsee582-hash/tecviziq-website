@@ -30,19 +30,19 @@ export default function ContactPage() {
             <ContactForm />
           </Reveal>
           <aside className="lg:col-span-4 lg:col-start-9">
-            <Reveal className="grain relative overflow-hidden rounded-3xl border border-line bg-ink-2 p-8">
-              <div aria-hidden="true" className="absolute -right-16 -top-16 h-56 w-56 rounded-full bg-burgundy/60 blur-[80px]" />
+            <Reveal className="grain relative overflow-hidden rounded-3xl border border-line bg-surface p-8">
+              <div aria-hidden="true" className="absolute -right-16 -top-16 h-56 w-56 rounded-full bg-blush blur-[80px]" />
               <Brackets className="absolute inset-4" />
               <div className="relative space-y-8">
                 <div>
                   <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-bronze">WhatsApp</p>
-                  <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex items-center gap-2 font-display text-xl text-peach hover:text-white">
+                  <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex items-center gap-2 font-display text-xl text-fg hover:text-burgundy">
                     <WhatsAppIcon className="h-5 w-5" /> {site.phoneDisplay}
                   </a>
                 </div>
                 <div>
                   <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-bronze">Email</p>
-                  <a href={`mailto:${site.email}`} className="mt-2 block font-display text-xl text-peach hover:text-white">
+                  <a href={`mailto:${site.email}`} className="mt-2 block font-display text-xl text-fg hover:text-burgundy">
                     {site.email}
                   </a>
                 </div>

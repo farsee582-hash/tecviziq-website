@@ -1,9 +1,5 @@
 import Link from "next/link";
 
-/**
- * Text version of the stacked "tec / viziQ" wordmark, with the Q drawn as a mouse.
- * TODO: swap for the official SVG logo once it's in /public/logo.svg.
- */
 export function MouseQ({ className = "" }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 32" className={className} aria-hidden="true" fill="none">
@@ -14,19 +10,19 @@ export function MouseQ({ className = "" }: { className?: string }) {
   );
 }
 
+/** Official Tecviziq logo. Header uses the mark; footer uses the version with the tagline. */
 export function Logo({ size = "md" }: { size?: "md" | "lg" }) {
   const big = size === "lg";
   return (
-    <Link href="/" aria-label="Tecviziq home" className="group inline-flex flex-col leading-[0.85] select-none">
-      <span className={`font-display font-semibold lowercase tracking-tight text-peach ${big ? "text-4xl" : "text-[15px]"}`}>
-        tec
-      </span>
-      <span className={`flex items-end font-display font-semibold lowercase tracking-tight text-peach ${big ? "text-4xl" : "text-[15px]"}`}>
-        vizi
-        <MouseQ
-          className={`text-bronze transition-transform duration-500 group-hover:-rotate-12 ${big ? "ml-0.5 h-9 w-7" : "ml-[1px] h-[15px] w-[11px]"}`}
-        />
-      </span>
+    <Link href="/" aria-label="Tecviziq home" className="inline-block select-none">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={big ? "/logo.svg" : "/logo-mark.svg"}
+        alt="Tecviziq"
+        width={472}
+        height={342}
+        className={big ? "h-24 w-auto" : "h-10 w-auto"}
+      />
     </Link>
   );
 }

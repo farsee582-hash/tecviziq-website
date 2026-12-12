@@ -32,7 +32,7 @@ export default async function ServicePage(props: PageProps<"/services/[slug]">) 
       <PageHero eyebrow={`Service ${service.number}`} title={service.title} intro={service.intro}>
         <ul className="mt-10 flex flex-wrap gap-2">
           {service.tools.map((t) => (
-            <li key={t} className="rounded-full border border-line bg-ink-2/60 px-4 py-1.5 font-mono text-xs text-cream/80">
+            <li key={t} className="rounded-full border border-line bg-surface/60 px-4 py-1.5 font-mono text-xs text-cream/80">
               {t}
             </li>
           ))}
@@ -45,7 +45,7 @@ export default async function ServicePage(props: PageProps<"/services/[slug]">) 
             <SectionHeading eyebrow="What's included" title="Deliverables" />
             <ul className="mt-10 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2">
               {service.deliverables.map((d, i) => (
-                <Reveal as="li" key={d} delay={i * 50} className="flex items-center gap-4 bg-ink p-6">
+                <Reveal as="li" key={d} delay={i * 50} className="flex items-center gap-4 bg-bg p-6">
                   <span className="font-mono text-xs text-bronze">{String(i + 1).padStart(2, "0")}</span>
                   <span className="text-cream">{d}</span>
                 </Reveal>
@@ -53,14 +53,14 @@ export default async function ServicePage(props: PageProps<"/services/[slug]">) 
             </ul>
           </div>
           <div className="lg:col-span-5">
-            <Reveal className="grain relative overflow-hidden rounded-2xl border border-line bg-ink-2 p-8 sm:p-10">
-              <div aria-hidden="true" className="absolute -right-20 -top-20 h-64 w-64 rounded-full bg-burgundy/60 blur-[90px]" />
+            <Reveal className="grain relative overflow-hidden rounded-2xl border border-line bg-surface p-8 sm:p-10">
+              <div aria-hidden="true" className="absolute -right-20 -top-20 h-64 w-64 rounded-full bg-blush blur-[90px]" />
               <Brackets className="absolute inset-4" />
               <div className="relative">
                 <p className="font-mono text-[11px] uppercase tracking-[0.28em] text-bronze">What you get</p>
                 <ul className="mt-8 space-y-6">
                   {service.outcomes.map((o) => (
-                    <li key={o} className="flex items-start gap-4 font-display text-xl text-peach sm:text-2xl">
+                    <li key={o} className="flex items-start gap-4 font-display text-xl text-fg sm:text-2xl">
                       <span className="mt-3 h-1.5 w-1.5 shrink-0 rotate-45 bg-bronze" />
                       {o}
                     </li>
@@ -79,7 +79,7 @@ export default async function ServicePage(props: PageProps<"/services/[slug]">) 
             {process.map((p, i) => (
               <Reveal as="li" key={p.step} delay={i * 80} className="border-t border-bronze/50 pt-6">
                 <span className="font-mono text-sm text-bronze">{p.step}</span>
-                <h3 className="mt-4 font-display text-lg text-peach">{p.title}</h3>
+                <h3 className="mt-4 font-display text-lg text-fg">{p.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted">{p.text}</p>
               </Reveal>
             ))}
@@ -107,9 +107,9 @@ export default async function ServicePage(props: PageProps<"/services/[slug]">) 
           <p className="font-mono text-[11px] uppercase tracking-[0.28em] text-bronze">Other services</p>
           <div className="mt-6 grid gap-4 sm:grid-cols-3">
             {others.map((s) => (
-              <Link key={s.slug} href={`/services/${s.slug}`} className="group rounded-2xl border border-line p-6 transition-colors hover:border-bronze hover:bg-ink-2">
+              <Link key={s.slug} href={`/services/${s.slug}`} className="group rounded-2xl border border-line p-6 transition-colors hover:border-bronze hover:bg-surface">
                 <span className="font-mono text-xs text-bronze">{s.number}</span>
-                <p className="mt-3 font-display text-lg text-peach">{s.title}</p>
+                <p className="mt-3 font-display text-lg text-fg">{s.title}</p>
               </Link>
             ))}
           </div>

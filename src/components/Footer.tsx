@@ -5,11 +5,11 @@ import { Logo } from "./Logo";
 
 export function Footer() {
   return (
-    <footer className="relative overflow-hidden border-t border-line bg-ink-2">
+    <footer className="relative overflow-hidden border-t border-line bg-surface">
       <Container className="grid gap-12 py-16 md:grid-cols-12">
         <div className="md:col-span-4">
           <Logo size="lg" />
-          <p className="mt-6 font-mono text-[11px] uppercase tracking-[0.28em] text-bronze">{site.tagline}</p>
+          
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted">{site.description}</p>
         </div>
 
@@ -18,7 +18,7 @@ export function Footer() {
           <ul className="space-y-2.5 text-sm">
             {services.map((s) => (
               <li key={s.slug}>
-                <Link href={`/services/${s.slug}`} className="text-cream/80 transition-colors hover:text-peach">
+                <Link href={`/services/${s.slug}`} className="text-cream/80 transition-colors hover:text-fg">
                   {s.title}
                 </Link>
               </li>
@@ -31,7 +31,7 @@ export function Footer() {
           <ul className="space-y-2.5 text-sm">
             {nav.map((n) => (
               <li key={n.href}>
-                <Link href={n.href} className="text-cream/80 transition-colors hover:text-peach">
+                <Link href={n.href} className="text-cream/80 transition-colors hover:text-fg">
                   {n.label}
                 </Link>
               </li>
@@ -43,10 +43,10 @@ export function Footer() {
           <h3 className="mb-4 font-mono text-[11px] uppercase tracking-[0.28em] text-bronze">Contact</h3>
           <ul className="space-y-2.5 text-sm text-cream/80">
             <li>
-              <a href={`mailto:${site.email}`} className="hover:text-peach">{site.email}</a>
+              <a href={`mailto:${site.email}`} className="hover:text-fg">{site.email}</a>
             </li>
             <li>
-              <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="hover:text-peach">
+              <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="hover:text-fg">
                 WhatsApp {site.phoneDisplay}
               </a>
             </li>
@@ -55,7 +55,7 @@ export function Footer() {
           <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm">
             {site.socials.map((s) => (
               <li key={s.label}>
-                <a href={s.href} target="_blank" rel="noopener noreferrer" className="text-cream/80 underline-offset-4 hover:text-peach hover:underline">
+                <a href={s.href} target="_blank" rel="noopener noreferrer" className="text-cream/80 underline-offset-4 hover:text-fg hover:underline">
                   {s.label}
                 </a>
               </li>
@@ -65,7 +65,7 @@ export function Footer() {
       </Container>
 
       <div aria-hidden="true" className="pointer-events-none select-none overflow-hidden">
-        <p className="translate-y-[18%] whitespace-nowrap text-center font-display text-[18.5vw] font-semibold leading-none tracking-tighter text-burgundy/35">
+        <p className="translate-y-[18%] whitespace-nowrap text-center font-display text-[18.5vw] font-semibold leading-none tracking-tighter text-burgundy/[0.07]">
           tecviziq
         </p>
       </div>

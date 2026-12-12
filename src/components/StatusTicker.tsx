@@ -22,7 +22,7 @@ export function StatusTicker({ items, className = "" }: { items: string[]; class
 
   return (
     <span className={`font-mono text-xs uppercase tracking-[0.2em] text-bronze ${className}`} aria-live="off">
-      <span className="mr-2 inline-block h-1.5 w-1.5 translate-y-[-2px] rounded-full bg-peach shadow-[0_0_10px_var(--color-peach)]" />
+      <span className="mr-2 inline-block h-1.5 w-1.5 translate-y-[-2px] rounded-full bg-burgundy" />
       {word.slice(0, chars)}
       <span className="animate-blink">_</span>
     </span>

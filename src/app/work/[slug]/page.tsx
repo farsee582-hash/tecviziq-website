@@ -28,12 +28,12 @@ export default async function CaseStudy(props: PageProps<"/work/[slug]">) {
     <>
       <section className="relative overflow-hidden pb-12 pt-40 sm:pt-48">
         <Container className="relative">
-          <Link href="/work" className="font-mono text-xs uppercase tracking-[0.25em] text-muted transition-colors hover:text-peach">
+          <Link href="/work" className="font-mono text-xs uppercase tracking-[0.25em] text-muted transition-colors hover:text-fg">
             ← All work
           </Link>
           <div className="mt-10">
             <Eyebrow>{project.client}</Eyebrow>
-            <h1 className="max-w-5xl font-display text-4xl font-medium leading-[1.05] tracking-tight text-peach sm:text-6xl">{project.title}</h1>
+            <h1 className="max-w-5xl font-display text-4xl font-medium leading-[1.05] tracking-tight text-fg sm:text-6xl">{project.title}</h1>
           </div>
           <dl className="mt-12 grid grid-cols-2 gap-6 border-y border-line py-6 text-sm sm:grid-cols-4">
             <div>
@@ -64,12 +64,12 @@ export default async function CaseStudy(props: PageProps<"/work/[slug]">) {
               aria-hidden="true"
               className="absolute inset-0"
               style={{
-                background: `radial-gradient(90% 90% at 25% 20%, ${project.accent}dd 0%, transparent 60%), radial-gradient(70% 80% at 85% 90%, #a97c5066 0%, transparent 60%), linear-gradient(160deg, #1d0d10, #0d0607)`,
+                background: `radial-gradient(90% 90% at 25% 20%, ${project.accent}40 0%, transparent 62%), radial-gradient(70% 80% at 85% 90%, #a97c5033 0%, transparent 60%), linear-gradient(160deg, #fcf8f4, #f1e3d4)`,
               }}
             />
             <div aria-hidden="true" className="bg-grid absolute inset-0 opacity-70" />
             <Brackets size={22} className="absolute inset-6" />
-            <p className="absolute bottom-6 left-6 font-mono text-[11px] uppercase tracking-[0.25em] text-peach/70">Project visuals coming soon</p>
+            <p className="absolute bottom-6 left-6 font-mono text-[11px] uppercase tracking-[0.25em] text-fg/70">Project visuals coming soon</p>
           </Reveal>
         </Container>
       </section>
@@ -78,7 +78,7 @@ export default async function CaseStudy(props: PageProps<"/work/[slug]">) {
         <Container className="grid gap-12 lg:grid-cols-12">
           <Reveal className="lg:col-span-4">
             <p className="font-mono text-[11px] uppercase tracking-[0.28em] text-bronze">Overview</p>
-            <p className="mt-4 font-display text-2xl leading-snug text-peach">{project.summary}</p>
+            <p className="mt-4 font-display text-2xl leading-snug text-fg">{project.summary}</p>
           </Reveal>
           <div className="space-y-12 lg:col-span-7 lg:col-start-6">
             <Reveal>
@@ -93,13 +93,13 @@ export default async function CaseStudy(props: PageProps<"/work/[slug]">) {
         </Container>
       </section>
 
-      <section className="border-y border-line bg-ink-2 py-20">
+      <section className="border-y border-line bg-surface py-20">
         <Container>
           <p className="font-mono text-[11px] uppercase tracking-[0.28em] text-bronze">Results</p>
           <dl className="mt-10 grid gap-10 sm:grid-cols-3">
             {project.results.map((r, i) => (
               <Reveal key={r.label} delay={i * 100} className="border-l border-line pl-6">
-                <dd className="font-display text-5xl font-medium text-peach sm:text-6xl">{r.value}</dd>
+                <dd className="font-display text-5xl font-medium text-fg sm:text-6xl">{r.value}</dd>
                 <dt className="mt-3 text-sm text-muted">{r.label}</dt>
               </Reveal>
             ))}
@@ -111,7 +111,7 @@ export default async function CaseStudy(props: PageProps<"/work/[slug]">) {
         <Container>
           <Link href={`/work/${next.slug}`} className="group block border-b border-line pb-10">
             <p className="font-mono text-[11px] uppercase tracking-[0.28em] text-bronze">Next project</p>
-            <p className="mt-4 font-display text-3xl text-peach transition-transform duration-500 group-hover:translate-x-3 sm:text-5xl">
+            <p className="mt-4 font-display text-3xl text-fg transition-transform duration-500 group-hover:translate-x-3 sm:text-5xl">
               {next.title} →
             </p>
           </Link>

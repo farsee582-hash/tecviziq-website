@@ -35,11 +35,11 @@ export default function AboutPage() {
         <Container className="grid gap-16 lg:grid-cols-12">
           <Reveal className="lg:col-span-5">
             {/* TODO: replace with founder portrait at /public/founder.jpg */}
-            <div className="grain relative aspect-[4/5] overflow-hidden rounded-3xl border border-line bg-ink-2">
-              <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(80%_70%_at_30%_20%,#6c151ecc,transparent_60%),radial-gradient(70%_60%_at_80%_100%,#a97c5055,transparent_60%)]" />
+            <div className="grain relative aspect-[4/5] overflow-hidden rounded-3xl border border-line bg-surface">
+              <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(80%_70%_at_30%_20%,#6c151e33,transparent_60%),radial-gradient(70%_60%_at_80%_100%,#a97c5040,transparent_60%)]" />
               <Brackets size={20} className="absolute inset-5" />
-              <MouseQ className="absolute left-1/2 top-1/2 h-32 w-24 -translate-x-1/2 -translate-y-1/2 text-peach/25" />
-              <p className="absolute bottom-6 left-6 font-mono text-[11px] uppercase tracking-[0.25em] text-peach/70">Founder portrait</p>
+              <MouseQ className="absolute left-1/2 top-1/2 h-32 w-24 -translate-x-1/2 -translate-y-1/2 text-burgundy/20" />
+              <p className="absolute bottom-6 left-6 font-mono text-[11px] uppercase tracking-[0.25em] text-fg/70">Founder portrait</p>
             </div>
           </Reveal>
           <div className="lg:col-span-6 lg:col-start-7">
@@ -59,12 +59,12 @@ export default function AboutPage() {
         </Container>
       </section>
 
-      <section className="border-y border-line bg-ink-2 py-20">
+      <section className="border-y border-line bg-surface py-20">
         <Container>
           <dl className="grid grid-cols-2 gap-y-12 lg:grid-cols-4">
             {stats.map((s, i) => (
               <Reveal key={s.label} delay={i * 80} className="border-l border-line pl-6">
-                <dd className="font-display text-4xl font-medium text-peach sm:text-5xl">{s.value}</dd>
+                <dd className="font-display text-4xl font-medium text-fg sm:text-5xl">{s.value}</dd>
                 <dt className="mt-3 text-sm text-muted">{s.label}</dt>
               </Reveal>
             ))}
@@ -77,9 +77,9 @@ export default function AboutPage() {
           <SectionHeading eyebrow="What we stand for" title="Technology. Vision. Intelligence." />
           <div className="mt-16 grid gap-6 md:grid-cols-3">
             {values.map((v, i) => (
-              <Reveal key={v.title} delay={i * 100} className="relative rounded-2xl border border-line bg-ink-2 p-8">
+              <Reveal key={v.title} delay={i * 100} className="relative rounded-2xl border border-line bg-surface p-8">
                 <span className="font-mono text-sm text-bronze">0{i + 1}</span>
-                <h3 className="mt-10 font-display text-2xl text-peach">{v.title}</h3>
+                <h3 className="mt-10 font-display text-2xl text-fg">{v.title}</h3>
                 <p className="mt-4 leading-relaxed text-muted">{v.text}</p>
               </Reveal>
             ))}

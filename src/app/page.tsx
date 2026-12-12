@@ -31,8 +31,8 @@ function Hero() {
         <video className="absolute inset-0 h-full w-full object-cover opacity-40" src="/hero.mp4" autoPlay muted loop playsInline />
       */}
       <div aria-hidden="true" className="bg-grid absolute inset-0" />
-      <div aria-hidden="true" className="animate-glow absolute left-[8%] top-[12%] h-[560px] w-[560px] rounded-full bg-burgundy/60 blur-[140px]" />
-      <div aria-hidden="true" className="animate-glow absolute bottom-[-10%] right-[2%] h-[420px] w-[520px] rounded-full bg-bronze/25 blur-[140px] [animation-delay:-4s]" />
+      <div aria-hidden="true" className="animate-glow absolute left-[8%] top-[12%] h-[560px] w-[560px] rounded-full bg-blush blur-[140px]" />
+      <div aria-hidden="true" className="animate-glow absolute bottom-[-10%] right-[2%] h-[420px] w-[520px] rounded-full bg-bronze/15 blur-[140px] [animation-delay:-4s]" />
 
       <Container className="relative">
         <div className="relative mx-auto max-w-6xl px-2 py-10 sm:px-10 sm:py-16">
@@ -40,7 +40,7 @@ function Hero() {
 
           <StatusTicker items={[...services.map((s) => s.status + "..."), "Building brands..."]} />
 
-          <h1 className="mt-8 font-display text-[13vw] font-medium leading-[0.95] tracking-tighter text-peach sm:text-7xl lg:text-[104px]">
+          <h1 className="mt-8 font-display text-[13vw] font-medium leading-[0.95] tracking-tighter text-fg sm:text-7xl lg:text-[104px]">
             We build brands
             <br />
             that <span className="text-gradient">perform.</span>
@@ -59,7 +59,7 @@ function Hero() {
 
         <div className="mt-6 flex items-center justify-between px-2 font-mono text-[11px] uppercase tracking-[0.25em] text-muted sm:px-10">
           <span>{site.tagline}</span>
-          <a href="#services" className="hidden items-center gap-3 transition-colors hover:text-peach sm:flex">
+          <a href="#services" className="hidden items-center gap-3 transition-colors hover:text-fg sm:flex">
             Scroll
             <MouseQ className="h-5 w-4 text-bronze" />
           </a>
@@ -73,10 +73,10 @@ function Marquee() {
   const words = ["Performance Marketing", "Content", "Websites", "E-commerce", "Brand Films", "Product Shoots", "AI Imagery", "Social Media"];
   const row = [...words, ...words];
   return (
-    <div aria-hidden="true" className="overflow-hidden border-y border-line bg-ink-2 py-5">
+    <div aria-hidden="true" className="overflow-hidden border-y border-line bg-surface py-5">
       <div className="animate-marquee flex w-max gap-10">
         {row.map((w, i) => (
-          <span key={i} className="flex items-center gap-10 font-display text-xl text-peach/70 sm:text-2xl">
+          <span key={i} className="flex items-center gap-10 font-display text-xl text-fg/70 sm:text-2xl">
             {w}
             <span className="h-2 w-2 rotate-45 bg-bronze" />
           </span>
@@ -109,8 +109,8 @@ function Services() {
 
         <div className="mt-16 grid gap-px overflow-hidden rounded-3xl border border-line bg-line md:grid-cols-2">
           {services.map((s, i) => (
-            <Reveal key={s.slug} delay={i * 80} className="bg-ink">
-              <Link href={`/services/${s.slug}`} className="group relative flex h-full flex-col p-8 transition-colors duration-500 hover:bg-ink-3 sm:p-12">
+            <Reveal key={s.slug} delay={i * 80} className="bg-bg">
+              <Link href={`/services/${s.slug}`} className="group relative flex h-full flex-col p-8 transition-colors duration-500 hover:bg-surface-2 sm:p-12">
                 <Brackets className="absolute inset-5 opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
                 <div className="flex items-start justify-between">
                   <span className="font-mono text-sm text-bronze">{s.number}</span>
@@ -118,7 +118,7 @@ function Services() {
                     {s.status}...
                   </span>
                 </div>
-                <h3 className="mt-12 font-display text-2xl text-peach sm:text-4xl">{s.title}</h3>
+                <h3 className="mt-12 font-display text-2xl text-fg sm:text-4xl">{s.title}</h3>
                 <p className="mt-4 max-w-md leading-relaxed text-muted">{s.short}</p>
                 <ul className="mt-8 flex flex-wrap gap-2">
                   {s.deliverables.slice(0, 3).map((d) => (
@@ -127,7 +127,7 @@ function Services() {
                     </li>
                   ))}
                 </ul>
-                <span className="mt-10 inline-flex items-center gap-2 text-sm text-peach">
+                <span className="mt-10 inline-flex items-center gap-2 text-sm text-fg">
                   Explore
                   <svg viewBox="0 0 16 16" className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" fill="none" aria-hidden="true">
                     <path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
@@ -144,12 +144,12 @@ function Services() {
 
 function Stats() {
   return (
-    <section className="border-y border-line bg-ink-2 py-20">
+    <section className="border-y border-line bg-surface py-20">
       <Container>
         <dl className="grid grid-cols-2 gap-y-12 lg:grid-cols-4">
           {stats.map((s, i) => (
             <Reveal key={s.label} delay={i * 80} className="border-l border-line pl-6">
-              <dd className="font-display text-3xl font-medium text-peach sm:text-6xl">{s.value}</dd>
+              <dd className="font-display text-3xl font-medium text-fg sm:text-6xl">{s.value}</dd>
               <dt className="mt-3 max-w-[14rem] text-sm text-muted">{s.label}</dt>
             </Reveal>
           ))}
@@ -184,14 +184,14 @@ function Work() {
 function Process() {
   return (
     <section className="relative overflow-hidden py-24 sm:py-32">
-      <div aria-hidden="true" className="absolute right-[-15%] top-1/3 h-[480px] w-[480px] rounded-full bg-burgundy/30 blur-[140px]" />
+      <div aria-hidden="true" className="absolute right-[-15%] top-1/3 h-[480px] w-[480px] rounded-full bg-blush/80 blur-[140px]" />
       <Container className="relative">
         <SectionHeading eyebrow="How we work" title="A clear process, no surprises." />
         <ol className="mt-16 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
           {process.map((p, i) => (
-            <Reveal as="li" key={p.step} delay={i * 100} className="relative rounded-2xl border border-line bg-ink-2/70 p-7 backdrop-blur">
+            <Reveal as="li" key={p.step} delay={i * 100} className="relative rounded-2xl border border-line bg-surface/70 p-7 backdrop-blur">
               <span className="font-mono text-sm text-bronze">{p.step}</span>
-              <h3 className="mt-8 font-display text-xl text-peach">{p.title}</h3>
+              <h3 className="mt-8 font-display text-xl text-fg">{p.title}</h3>
               <p className="mt-3 text-sm leading-relaxed text-muted">{p.text}</p>
               {i < process.length - 1 && <span aria-hidden="true" className="absolute -right-3 top-1/2 hidden h-px w-6 bg-bronze/50 lg:block" />}
             </Reveal>

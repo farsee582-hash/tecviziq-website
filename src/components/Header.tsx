@@ -27,7 +27,7 @@ export function Header() {
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
-        scrolled || open ? "border-b border-line bg-ink/80 backdrop-blur-xl" : "border-b border-transparent"
+        scrolled || open ? "border-b border-line bg-bg/80 backdrop-blur-xl" : "border-b border-transparent"
       }`}
     >
       <div className="mx-auto flex h-18 max-w-7xl items-center justify-between px-5 sm:px-8">
@@ -41,7 +41,7 @@ export function Header() {
                 key={item.href}
                 href={item.href}
                 className={`relative rounded-full px-4 py-2 text-sm transition-colors ${
-                  active ? "text-peach" : "text-muted hover:text-peach"
+                  active ? "text-fg" : "text-muted hover:text-fg"
                 }`}
               >
                 {item.label}
@@ -56,7 +56,7 @@ export function Header() {
             href={whatsappLink()}
             target="_blank"
             rel="noopener noreferrer"
-            className="rounded-full border border-bronze/50 px-5 py-2.5 text-sm text-peach transition-colors hover:border-peach hover:bg-peach hover:text-ink"
+            className="rounded-full border border-bronze/50 px-5 py-2.5 text-sm text-fg transition-colors hover:border-fg hover:bg-fg hover:text-bg"
           >
             Start a project
           </a>
@@ -70,8 +70,8 @@ export function Header() {
           aria-label={open ? "Close menu" : "Open menu"}
           className="relative h-10 w-10 md:hidden"
         >
-          <span className={`absolute left-2 right-2 h-px bg-peach transition-all duration-300 ${open ? "top-1/2 rotate-45" : "top-[15px]"}`} />
-          <span className={`absolute left-2 right-2 h-px bg-peach transition-all duration-300 ${open ? "top-1/2 -rotate-45" : "top-[24px]"}`} />
+          <span className={`absolute left-2 right-2 h-px bg-fg transition-all duration-300 ${open ? "top-1/2 rotate-45" : "top-[15px]"}`} />
+          <span className={`absolute left-2 right-2 h-px bg-fg transition-all duration-300 ${open ? "top-1/2 -rotate-45" : "top-[24px]"}`} />
         </button>
       </div>
 
@@ -81,12 +81,12 @@ export function Header() {
       >
         <nav aria-label="Mobile" className="flex flex-col gap-1 px-5 pb-8 pt-2">
           {nav.map((item, i) => (
-            <Link key={item.href} href={item.href} className="flex items-baseline gap-4 border-b border-line py-4 font-display text-2xl text-peach">
+            <Link key={item.href} href={item.href} className="flex items-baseline gap-4 border-b border-line py-4 font-display text-2xl text-fg">
               <span className="font-mono text-xs text-bronze">0{i + 1}</span>
               {item.label}
             </Link>
           ))}
-          <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="mt-6 rounded-full bg-peach py-3.5 text-center text-sm font-medium text-ink">
+          <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="mt-6 rounded-full bg-fg py-3.5 text-center text-sm font-medium text-bg">
             Start a project on WhatsApp
           </a>
         </nav>

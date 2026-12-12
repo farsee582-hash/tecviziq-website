@@ -9,7 +9,7 @@ const arrow = (
 
 export function PrimaryButton({ href, children, external }: { href: string; children: ReactNode; external?: boolean }) {
   const cls =
-    "group inline-flex items-center gap-3 rounded-full bg-peach px-6 py-3.5 text-sm font-medium text-ink transition-all duration-300 hover:bg-white hover:shadow-[0_0_40px_-8px_var(--color-peach)]";
+    "group inline-flex items-center gap-3 rounded-full bg-fg px-6 py-3.5 text-sm font-medium text-bg transition-all duration-300 hover:bg-burgundy hover:shadow-[0_12px_30px_-12px_rgb(108_21_30/0.55)]";
   return external ? (
     <a href={href} target="_blank" rel="noopener noreferrer" className={cls}>
       {children}
@@ -25,7 +25,7 @@ export function PrimaryButton({ href, children, external }: { href: string; chil
 
 export function GhostButton({ href, children, external }: { href: string; children: ReactNode; external?: boolean }) {
   const cls =
-    "group inline-flex items-center gap-3 rounded-full border border-bronze/50 px-6 py-3.5 text-sm font-medium text-peach transition-colors duration-300 hover:border-peach hover:bg-peach/5";
+    "group inline-flex items-center gap-3 rounded-full border border-bronze/50 px-6 py-3.5 text-sm font-medium text-fg transition-colors duration-300 hover:border-fg hover:bg-fg/5";
   return external ? (
     <a href={href} target="_blank" rel="noopener noreferrer" className={cls}>
       {children}

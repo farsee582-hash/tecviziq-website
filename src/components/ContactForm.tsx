@@ -40,9 +40,9 @@ export function ContactForm() {
   };
 
   const field =
-    "w-full border-b border-line bg-transparent py-3 text-cream placeholder:text-muted/60 transition-colors focus:border-peach focus:outline-none";
+    "w-full border-b border-line bg-transparent py-3 text-cream placeholder:text-muted/60 transition-colors focus:border-fg focus:outline-none";
   const chip = (on: boolean) =>
-    `rounded-full border px-4 py-2 text-sm transition-colors ${on ? "border-peach bg-peach text-ink" : "border-line text-cream/80 hover:border-bronze"}`;
+    `rounded-full border px-4 py-2 text-sm transition-colors ${on ? "border-fg bg-fg text-bg" : "border-line text-cream/80 hover:border-bronze"}`;
 
   return (
     <form onSubmit={onSubmit} className="space-y-10">
@@ -91,14 +91,14 @@ export function ContactForm() {
       <div className="flex flex-col gap-3 sm:flex-row">
         <button
           type="submit"
-          className="inline-flex items-center justify-center gap-3 rounded-full bg-peach px-7 py-4 text-sm font-medium text-ink transition-all hover:bg-white hover:shadow-[0_0_40px_-8px_var(--color-peach)]"
+          className="inline-flex items-center justify-center gap-3 rounded-full bg-fg px-7 py-4 text-sm font-medium text-bg transition-all hover:bg-burgundy hover:shadow-[0_12px_30px_-12px_rgb(108_21_30/0.55)]"
         >
           <WhatsAppIcon /> Send via WhatsApp
         </button>
         <button
           type="button"
           onClick={(e) => onEmail(e.currentTarget.form)}
-          className="rounded-full border border-bronze/50 px-7 py-4 text-sm text-peach transition-colors hover:border-peach"
+          className="rounded-full border border-bronze/50 px-7 py-4 text-sm text-fg transition-colors hover:border-fg"
         >
           Send by email instead
         </button>

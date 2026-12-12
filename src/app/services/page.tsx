@@ -30,15 +30,15 @@ export default function ServicesPage() {
               <Reveal as="li" key={s.slug} delay={i * 60}>
                 <Link
                   href={`/services/${s.slug}`}
-                  className="group grid items-center gap-6 border-b border-line py-10 transition-colors hover:bg-ink-2 md:grid-cols-12 md:px-6"
+                  className="group grid items-center gap-6 border-b border-line py-10 transition-colors hover:bg-surface md:grid-cols-12 md:px-6"
                 >
                   <span className="font-mono text-sm text-bronze md:col-span-1">{s.number}</span>
-                  <h2 className="font-display text-3xl text-peach transition-transform duration-500 group-hover:translate-x-2 sm:text-5xl md:col-span-5">
+                  <h2 className="font-display text-3xl text-fg transition-transform duration-500 group-hover:translate-x-2 sm:text-5xl md:col-span-5">
                     {s.title}
                   </h2>
                   <p className="leading-relaxed text-muted md:col-span-5">{s.short}</p>
                   <span className="hidden justify-self-end md:col-span-1 md:block">
-                    <span className="flex h-12 w-12 items-center justify-center rounded-full border border-peach/30 text-peach transition-all duration-500 group-hover:bg-peach group-hover:text-ink">
+                    <span className="flex h-12 w-12 items-center justify-center rounded-full border border-fg/30 text-fg transition-all duration-500 group-hover:bg-fg group-hover:text-bg">
                       <svg viewBox="0 0 16 16" className="h-4 w-4" fill="none" aria-hidden="true">
                         <path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
                       </svg>
