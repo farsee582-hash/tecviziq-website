@@ -8,7 +8,7 @@ export const site = {
   tagline: "Technology. Vision. Intelligence.",
   description:
     "Tecviziq is a digital studio in the UAE for performance marketing, content, websites and film production, built under one roof.",
-  url: "https://tecviziq.com", // TODO: confirm final domain
+  url: "https://www.tecviziq.com", // live domain (tecviziq.com redirects here)
   email: "hello@tecviziq.com", // TODO: real inbox
   whatsapp: "971500000000", // TODO: real WhatsApp number, digits only with country code
   phoneDisplay: "+971 50 000 0000", // TODO
