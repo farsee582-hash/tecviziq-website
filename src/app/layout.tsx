@@ -30,6 +30,8 @@ export const metadata: Metadata = {
   },
   twitter: { card: "summary_large_image", title: site.name, description: site.description },
   alternates: { canonical: "/" },
+  // Meta (Facebook) Business domain verification for tecviziq.com
+  other: { "facebook-domain-verification": "9rmfj2yw1ht00e7mp0xuuvri6sbsby" },
   keywords: ["digital marketing agency Dubai", "content creation UAE", "website development Dubai", "video production Dubai", "performance marketing UAE"],
 };
 
