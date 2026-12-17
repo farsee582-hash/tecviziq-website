@@ -114,12 +114,27 @@ body {
   /* Fallback if JavaScript never runs: leave after 8 s. */
   animation: intro-out 0.7s cubic-bezier(0.7, 0, 0.2, 1) 8s forwards;
 }
+/* Reveal: the logo lifts away into a soft blur, then the glass opens from the centre
+   in a widening circle with a feathered, glowing edge to show the website. */
+@property --reveal {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
 .intro[data-done] {
-  animation: intro-out 0.7s cubic-bezier(0.7, 0, 0.2, 1) forwards;
+  --reveal: -22vmax; /* closed until the opening starts */
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, transparent var(--reveal), #000 calc(var(--reveal) + 22vmax));
+  mask-image: radial-gradient(circle at 50% 50%, transparent var(--reveal), #000 calc(var(--reveal) + 22vmax));
+  animation:
+    exit-open 1.6s cubic-bezier(0.45, 0, 0.2, 1) 0.35s both,
+    intro-out 0.2s linear 1.85s forwards;
 }
 .intro[data-done] .intro-inner {
-  transition: transform 0.7s cubic-bezier(0.7, 0, 0.2, 1);
-  transform: scale(0.94);
+  animation: exit-logo 0.6s cubic-bezier(0.5, 0, 0.75, 0) forwards;
+}
+.intro[data-done] .intro-glass {
+  /* The glass catches a little more light as it opens. */
+  animation: exit-glass 1.2s ease-out 0.2s forwards;
 }
 .intro-seen .intro {
   display: none;
@@ -216,6 +231,16 @@ body {
 @keyframes pl-sweep {
   from { visibility: visible; transform: none; }
   to { visibility: visible; transform: translateX(800px); }
+}
+@keyframes exit-logo {
+  to { opacity: 0; transform: scale(1.08) translateY(-12px); filter: blur(10px); }
+}
+@keyframes exit-open {
+  from { --reveal: -22vmax; }
+  to { --reveal: 95vmax; }
+}
+@keyframes exit-glass {
+  to { box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.3), inset 0 0 160px rgb(200 199 255 / 0.25); }
 }
 @keyframes intro-out {
   to { opacity: 0; visibility: hidden; }
