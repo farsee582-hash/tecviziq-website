@@ -4,45 +4,39 @@ import { useEffect, useRef } from "react";
 import { MARK_PIECES } from "./Logo";
 
 /*
- * "Digital Connection" preloader.
- *   0–300 ms     nodes appear at the corners of the Q mark
- *   300–800 ms   lines connect them, then the mark fills in
- *   800–1300 ms  wordmark + tagline appear, a light sweeps across
- *   then         progress line finishes when the page has loaded, and the loader fades out
- *
- * It never adds a fixed wait: it leaves as soon as the page is loaded and the
- * sequence has played (about 1.5 s), and gives up after 3.5 s on slow connections.
- * Without JavaScript a CSS fallback hides it after 4 s.
+ * Preloader: the Tecviziq "t" builds itself in the centre of the screen, one piece at a time.
+ * For each of the three pieces:  its corner points appear → lines join them → it fills solid white.
+ *   piece 1   0.20–0.90 s
+ *   piece 2   0.72–1.42 s
+ *   piece 3   1.24–1.94 s
+ *   2.05 s    a light sweeps across the finished t
+ * It leaves once the sequence has played (about 3 s) and the page has loaded, and gives up
+ * after 5 s on slow connections. Without JavaScript a CSS fallback hides it after 5.5 s.
  * Shown once per browser session; skipped for reduced-motion users (see introSkipScript).
  */
 
-const MIN_MS = 1500;
-const MAX_MS = 3500;
+const MIN_MS = 3000;
+const MAX_MS = 5000;
+const PIECE_START = (i: number) => 200 + i * 520; // ms
 
-// Corner points of the three mark pieces, in the mark's own coordinates.
-const NODES: [number, number][] = [
-  [325.7, 168.54], [418.38, 168.54], [418.38, 214.88],
-  [325.7, 261.22], [418.38, 261.22], [387.25, 323.5], [511.07, 261.22], [511.07, 353.91],
-  [325.7, 446.6], [418.38, 446.6], [511.07, 539.28], [511.07, 631.97],
+// Corner points of each piece, in the mark's own coordinates.
+const PIECE_NODES: [number, number][][] = [
+  [[325.7, 168.54], [418.38, 168.54], [418.38, 214.88], [325.7, 261.22]],
+  [[325.7, 261.22], [418.38, 261.22], [387.25, 323.5], [511.07, 261.22], [511.07, 353.91], [325.7, 446.6]],
+  [[325.7, 446.6], [418.38, 446.6], [511.07, 539.28], [511.07, 631.97]],
 ];
 
 export function IntroLoader() {
-  const barRef = useRef<HTMLSpanElement>(null);
-  const pctRef = useRef<HTMLSpanElement>(null);
   const rootRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const html = document.documentElement;
-    if (html.classList.contains("intro-seen")) return;
+    if (document.documentElement.classList.contains("intro-seen")) return;
     try {
       sessionStorage.setItem("tvq-intro", "1");
     } catch {}
 
     const start = performance.now();
     let loaded = false;
-    let shown = 0;
-    let finishedAt = 0;
-
     const onLoad = () => {
       Promise.race([document.fonts?.ready ?? Promise.resolve(), new Promise((r) => setTimeout(r, 800))]).then(() => {
         loaded = true;
@@ -53,24 +47,12 @@ export function IntroLoader() {
 
     // A plain interval (not requestAnimationFrame) so the exit still happens in a background tab.
     const timer = setInterval(() => {
-      const now = performance.now();
-      const t = now - start;
-      const done = (loaded && t >= MIN_MS) || t >= MAX_MS;
-      // Creep towards 90% while loading, then run to 100% once ready.
-      const target = done ? 100 : Math.min(90, (t / MIN_MS) * 80);
-      shown += (target - shown) * (done ? 0.3 : 0.1);
-      if (done && shown > 99.5) shown = 100;
-      if (barRef.current) barRef.current.style.transform = `scaleX(${shown / 100})`;
-      if (pctRef.current) pctRef.current.textContent = `${Math.round(shown)}%`;
-
-      if (shown === 100) {
-        if (!finishedAt) finishedAt = now;
-        if (now - finishedAt > 180) {
-          rootRef.current?.setAttribute("data-done", "");
-          clearInterval(timer);
-        }
+      const t = performance.now() - start;
+      if ((loaded && t >= MIN_MS) || t >= MAX_MS) {
+        rootRef.current?.setAttribute("data-done", "");
+        clearInterval(timer);
       }
-    }, 30);
+    }, 50);
 
     return () => {
       clearInterval(timer);
@@ -80,69 +62,55 @@ export function IntroLoader() {
 
   return (
     <div ref={rootRef} aria-hidden="true" className="intro fixed inset-0 z-[70] flex items-center justify-center">
-      <div className="intro-inner flex w-[min(82vw,460px)] flex-col items-stretch">
-        <svg viewBox="138 306 586 176" className="w-full overflow-visible" style={{ fontFamily: "var(--font-poppins), Poppins, sans-serif" }}>
-          <defs>
-            <clipPath id="pl-clip">
-              <g transform="translate(144.88 313.65) scale(0.3494) translate(-325.7 -168.54)">
-                {MARK_PIECES.map((d) => (
-                  <path key={d} d={d} />
-                ))}
-              </g>
-              <text x="262.64" y="419.96" fontSize="120.88" fontWeight="600" letterSpacing="-2.42">tecviziq</text>
-            </clipPath>
-            <linearGradient id="pl-sweep" x1="0" x2="1">
-              <stop offset="0" stopColor="#fff" stopOpacity="0" />
-              <stop offset="0.5" stopColor="#c9c8ff" stopOpacity="0.95" />
-              <stop offset="1" stopColor="#fff" stopOpacity="0" />
-            </linearGradient>
-          </defs>
-
-          <g transform="translate(144.88 313.65) scale(0.3494) translate(-325.7 -168.54)">
+      <svg viewBox="300 145 237 510" className="intro-inner h-36 w-auto overflow-visible sm:h-44">
+        <defs>
+          <clipPath id="pl-clip">
             {MARK_PIECES.map((d) => (
-              <path key={`f${d}`} d={d} className="pl-fill" fill="#fff" />
+              <path key={d} d={d} />
             ))}
-            {MARK_PIECES.map((d, i) => (
+          </clipPath>
+          <linearGradient id="pl-sweep" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stopColor="#c9c8ff" stopOpacity="0" />
+            <stop offset="0.5" stopColor="#c9c8ff" stopOpacity="0.9" />
+            <stop offset="1" stopColor="#c9c8ff" stopOpacity="0" />
+          </linearGradient>
+        </defs>
+
+        {MARK_PIECES.map((d, i) => {
+          const s = PIECE_START(i);
+          return (
+            <g key={d}>
+              <path d={d} className="pl-fill" fill="#fff" style={{ animationDelay: `${s + 520}ms` }} />
               <path
-                key={`e${d}`}
                 d={d}
                 pathLength={1}
                 className="pl-edge"
                 fill="none"
                 stroke="#c9c8ff"
-                strokeWidth={9}
+                strokeWidth={6}
                 strokeLinejoin="round"
-                style={{ animationDelay: `${300 + i * 110}ms, 1000ms` }}
+                strokeLinecap="round"
+                style={{ animationDelay: `${s + 140}ms, ${s + 680}ms` }}
               />
-            ))}
-            {NODES.map(([x, y], i) => (
-              <circle key={i} cx={x} cy={y} r={14} className="pl-node" fill="#c9c8ff" style={{ animationDelay: `${(i % 6) * 45}ms` }} />
-            ))}
-          </g>
+              {PIECE_NODES[i].map(([x, y], j) => (
+                <circle
+                  key={j}
+                  cx={x}
+                  cy={y}
+                  r={10}
+                  className="pl-node"
+                  fill="#e4e3ff"
+                  style={{ animationDelay: `${s + j * 25}ms` }}
+                />
+              ))}
+            </g>
+          );
+        })}
 
-          <g className="pl-word" fill="#fff">
-            <text x="262.64" y="419.96" fontSize="120.88" fontWeight="600" letterSpacing="-2.42">tecviziq</text>
-            <text x="293.89" y="452.76" fontSize="20.66" letterSpacing="1.03" fillOpacity="0.75">
-              Technology . Vision . Intelligence.
-            </text>
-          </g>
-
-          <g clipPath="url(#pl-clip)">
-            <rect className="pl-sweep" x="0" y="300" width="160" height="200" fill="url(#pl-sweep)" />
-          </g>
-        </svg>
-
-        <div className="pl-status mt-10 font-mono text-[10px] uppercase tracking-[0.3em] text-white/70">
-          <div className="flex items-baseline justify-between">
-            <span>Initializing experience</span>
-            <span ref={pctRef} className="tabular-nums text-white">0%</span>
-          </div>
-          <div className="mt-3 h-px w-full bg-white/15">
-            <span ref={barRef} className="block h-px w-full origin-left scale-x-0 bg-gradient-to-r from-[#8583ea] to-white" />
-          </div>
-          <p className="mt-6 text-center tracking-[0.35em] text-white/45">Building something smarter.</p>
-        </div>
-      </div>
+        <g clipPath="url(#pl-clip)">
+          <rect className="pl-sweep" x="120" y="100" width="160" height="600" fill="url(#pl-sweep)" />
+        </g>
+      </svg>
     </div>
   );
 }
