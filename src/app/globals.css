@@ -107,23 +107,24 @@ body {
   transform: none;
 }
 
-/* ───────── Preloader: the "t" builds itself (first visit per session) ───────── */
+/* ───────── Preloader: the t builds, then the rest of the logo (first visit per session) ───────── */
 .intro {
   background: radial-gradient(120% 90% at 50% 45%, #2c2a7e 0%, #12114a 55%, #010522 100%);
-  /* Fallback if JavaScript never runs: leave after 5.5 s. */
-  animation: intro-out 0.7s cubic-bezier(0.7, 0, 0.2, 1) 5.5s forwards;
+  /* Fallback if JavaScript never runs: leave after 8 s. */
+  animation: intro-out 0.7s cubic-bezier(0.7, 0, 0.2, 1) 8s forwards;
 }
 .intro[data-done] {
   animation: intro-out 0.7s cubic-bezier(0.7, 0, 0.2, 1) forwards;
 }
 .intro[data-done] .intro-inner {
   transition: transform 0.7s cubic-bezier(0.7, 0, 0.2, 1);
-  transform: scale(0.92);
+  transform: scale(0.94);
 }
 .intro-seen .intro {
   display: none;
 }
-/* Each piece: corner points pop in, lines join them, then it fills solid. Delays are set inline. */
+
+/* 1. The t: each piece's corner points pop in, lines join them, then it fills solid. Delays are inline. */
 .pl-node {
   opacity: 0;
   transform-box: fill-box;
@@ -140,11 +141,30 @@ body {
   opacity: 0;
   animation: pl-in 0.16s ease-out forwards;
 }
-.pl-sweep {
-  /* Starts fully left of the t and stays hidden until it moves. */
-  visibility: hidden;
-  animation: pl-sweep 0.7s ease-in-out 2.05s forwards;
+
+/* 2. After the t is complete. The t starts centred in the logo box (box centre 431, t centre 177). */
+.pl-move {
+  transform: translateX(254px);
+  animation: pl-move 0.7s cubic-bezier(0.65, 0, 0.25, 1) 2.1s forwards;
 }
+.pl-status {
+  opacity: 0;
+  animation: pl-in 0.6s ease-out 2.1s forwards;
+}
+.pl-letter {
+  fill-opacity: 0;
+  animation: pl-letter 0.35s ease-out forwards;
+}
+.pl-tagline {
+  opacity: 0;
+  animation: pl-in 0.6s ease-out 4.3s forwards;
+}
+.pl-sweep {
+  /* Starts fully left of the logo and stays hidden until it moves. */
+  visibility: hidden;
+  animation: pl-sweep 0.9s ease-in-out 4.6s forwards;
+}
+
 @keyframes pl-node {
   0% { opacity: 0; transform: scale(0.3); }
   25% { opacity: 1; transform: scale(1.25); }
@@ -158,9 +178,11 @@ body {
 }
 @keyframes pl-in { to { opacity: 1; } }
 @keyframes pl-fade-out { to { opacity: 0; } }
+@keyframes pl-move { to { transform: none; } }
+@keyframes pl-letter { to { fill-opacity: 1; } }
 @keyframes pl-sweep {
   from { visibility: visible; transform: none; }
-  to { visibility: visible; transform: translateX(420px); }
+  to { visibility: visible; transform: translateX(800px); }
 }
 @keyframes intro-out {
   to { opacity: 0; visibility: hidden; }
