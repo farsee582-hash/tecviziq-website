@@ -36,7 +36,7 @@ export default function AboutPage() {
           <Reveal className="lg:col-span-5">
             {/* TODO: replace with founder portrait at /public/founder.jpg */}
             <div className="grain relative aspect-[4/5] overflow-hidden rounded-3xl border border-line bg-surface">
-              <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(80%_70%_at_30%_20%,#6c151e33,transparent_60%),radial-gradient(70%_60%_at_80%_100%,#a97c5040,transparent_60%)]" />
+              <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(80%_70%_at_30%_20%,#2c2a7e33,transparent_60%),radial-gradient(70%_60%_at_80%_100%,#6b69e040,transparent_60%)]" />
               <Brackets size={20} className="absolute inset-5" />
               <MouseQ className="absolute left-1/2 top-1/2 h-32 w-24 -translate-x-1/2 -translate-y-1/2 text-burgundy/20" />
               <p className="absolute bottom-6 left-6 font-mono text-[11px] uppercase tracking-[0.25em] text-fg/70">Founder portrait</p>

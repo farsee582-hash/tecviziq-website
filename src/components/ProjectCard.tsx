@@ -13,7 +13,7 @@ export function ProjectCard({ project, index, large = false }: { project: Projec
           aria-hidden="true"
           className="absolute inset-0 transition-transform duration-[1.2s] ease-out group-hover:scale-105"
           style={{
-            background: `radial-gradient(120% 90% at 20% 10%, ${project.accent}3d 0%, transparent 60%), radial-gradient(90% 80% at 90% 100%, #a97c5030 0%, transparent 60%), linear-gradient(160deg, #fcf8f4, #f1e3d4)`,
+            background: `radial-gradient(120% 90% at 20% 10%, ${project.accent}3d 0%, transparent 60%), radial-gradient(90% 80% at 90% 100%, #6b69e030 0%, transparent 60%), linear-gradient(160deg, #f8f8fd, #e7e7f6)`,
           }}
         />
         <div aria-hidden="true" className="bg-grid absolute inset-0 opacity-60" />

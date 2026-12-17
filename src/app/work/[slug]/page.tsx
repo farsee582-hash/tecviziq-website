@@ -65,7 +65,7 @@ export default async function CaseStudy(props: PageProps<"/work/[slug]">) {
               aria-hidden="true"
               className="absolute inset-0"
               style={{
-                background: `radial-gradient(90% 90% at 25% 20%, ${project.accent}40 0%, transparent 62%), radial-gradient(70% 80% at 85% 90%, #a97c5033 0%, transparent 60%), linear-gradient(160deg, #fcf8f4, #f1e3d4)`,
+                background: `radial-gradient(90% 90% at 25% 20%, ${project.accent}40 0%, transparent 62%), radial-gradient(70% 80% at 85% 90%, #6b69e033 0%, transparent 60%), linear-gradient(160deg, #f8f8fd, #e7e7f6)`,
               }}
             />
             <div aria-hidden="true" className="bg-grid absolute inset-0 opacity-70" />

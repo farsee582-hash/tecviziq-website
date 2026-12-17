@@ -4,16 +4,16 @@
 @theme {
   /* Light theme. Names describe the role, not the colour. */
   --color-bg: #ffffff;           /* page background */
-  --color-surface: #faf5f0;      /* raised sections and cards */
-  --color-surface-2: #f4ebe2;    /* hover state */
-  --color-fg: #2a0c11;           /* headings, primary buttons (deep burgundy-black) */
-  --color-cream: #3d2b27;        /* body text */
-  --color-muted: #76645a;        /* secondary text */
-  --color-burgundy: #6c151e;     /* brand primary */
-  --color-burgundy-bright: #8e1f2b;
-  --color-bronze: #94693f;       /* brand bronze, slightly deepened for legibility on white */
-  --color-blush: #f5dabf;        /* brand peach, used for soft glows */
-  --color-line: rgb(108 21 30 / 0.12);
+  --color-surface: #f6f6fb;      /* raised sections and cards */
+  --color-surface-2: #ececf6;    /* hover state */
+  --color-fg: #0e0d33;           /* headings, primary buttons (deep navy-black) */
+  --color-cream: #2b2a45;        /* body text */
+  --color-muted: #5f5e7a;        /* secondary text */
+  --color-burgundy: #2c2a7e;     /* brand primary: logo navy (name kept so existing classes still work) */
+  --color-burgundy-bright: #3d3aa8;
+  --color-bronze: #4a47c9;       /* brand accent: indigo, legible on white */
+  --color-blush: #dcdcf7;        /* soft lavender, used for glows */
+  --color-line: rgb(44 42 126 / 0.12);
 
   --font-sans: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-unbounded), var(--font-poppins), sans-serif;
@@ -73,8 +73,8 @@ body {
 /* Faint technical grid used behind heroes */
 .bg-grid {
   background-image:
-    linear-gradient(to right, rgb(108 21 30 / 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(108 21 30 / 0.06) 1px, transparent 1px);
+    linear-gradient(to right, rgb(44 42 126 / 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(44 42 126 / 0.06) 1px, transparent 1px);
   background-size: 64px 64px;
   mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
 }
@@ -90,7 +90,7 @@ body {
 }
 
 .text-gradient {
-  background: linear-gradient(100deg, var(--color-burgundy) 0%, #9a3a33 45%, var(--color-bronze) 100%);
+  background: linear-gradient(100deg, var(--color-burgundy) 0%, #3b39a6 45%, var(--color-bronze) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -114,18 +114,21 @@ body {
 .intro-seen .intro {
   display: none;
 }
-.intro-draw {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  animation: intro-draw 0.9s cubic-bezier(0.6, 0, 0.2, 1) 0.1s forwards;
+.intro-piece {
+  opacity: 0;
+  transform-box: fill-box;
+  animation: intro-piece 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) 0.1s forwards;
 }
-.intro-draw-2 { animation-delay: 0.6s; animation-duration: 0.35s; }
-.intro-draw-3 { animation-delay: 0.8s; animation-duration: 0.35s; }
+.intro-piece-2 { animation-delay: 0.32s; }
+.intro-piece-3 { animation-delay: 0.54s; }
 .intro-word {
   opacity: 0;
   animation: intro-word 0.6s ease-out 0.7s forwards;
 }
-@keyframes intro-draw { to { stroke-dashoffset: 0; } }
+@keyframes intro-piece {
+  from { opacity: 0; transform: translateY(-28%); }
+  to { opacity: 1; transform: none; }
+}
 @keyframes intro-word {
   from { opacity: 0; letter-spacing: 0.9em; }
   to { opacity: 1; letter-spacing: 0.5em; }
@@ -147,13 +150,13 @@ body {
   width: 36px;
   height: 36px;
   border-radius: 9999px;
-  border: 1.5px solid rgb(148 105 63 / 0.75);
+  border: 1.5px solid rgb(74 71 201 / 0.75);
   transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), background-color 0.35s, border-color 0.35s;
 }
 .cursor-ring[data-hover="true"] > span {
   transform: scale(1.7);
-  background-color: rgb(245 218 191 / 0.35);
-  border-color: rgb(108 21 30 / 0.5);
+  background-color: rgb(220 220 247 / 0.35);
+  border-color: rgb(44 42 126 / 0.5);
 }
 .cursor-ring[data-down="true"] > span { transform: scale(0.8); }
 
@@ -168,7 +171,7 @@ body {
   border-radius: inherit;
   opacity: 0;
   transition: opacity 0.5s;
-  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgb(245 218 191 / 0.75), transparent 65%);
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgb(220 220 247 / 0.75), transparent 65%);
 }
 .spotlight:hover::before { opacity: 1; }
 

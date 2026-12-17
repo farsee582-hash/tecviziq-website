@@ -9,7 +9,7 @@ import { gallery, projects, services } from "@/lib/site";
 export function WorkStrip() {
   const tiles =
     gallery.length > 0
-      ? gallery.map((g) => ({ key: g.src, href: g.href, label: g.label, src: g.src, accent: "#6c151e", tag: g.tag }))
+      ? gallery.map((g) => ({ key: g.src, href: g.href, label: g.label, src: g.src, accent: "#2c2a7e", tag: g.tag }))
       : [
           ...projects.map((p) => ({ key: p.slug, href: `/work/${p.slug}`, label: p.client, src: "", accent: p.accent, tag: p.category })),
           ...services.map((s, i) => ({
@@ -17,7 +17,7 @@ export function WorkStrip() {
             href: `/services/${s.slug}`,
             label: s.title,
             src: "",
-            accent: ["#8e1f2b", "#a97c50", "#6c151e", "#c48a5c"][i % 4],
+            accent: ["#3d3aa8", "#6b69e0", "#2c2a7e", "#8583ea"][i % 4],
             tag: s.status,
           })),
         ];
@@ -42,7 +42,7 @@ export function WorkStrip() {
                 aria-hidden="true"
                 className="absolute inset-0 transition-transform duration-700 group-hover:scale-110"
                 style={{
-                  background: `radial-gradient(110% 80% at 15% 10%, ${t.accent}55 0%, transparent 60%), radial-gradient(90% 70% at 90% 100%, #a97c5040 0%, transparent 60%), linear-gradient(170deg, #fcf8f4, #efdfcf)`,
+                  background: `radial-gradient(110% 80% at 15% 10%, ${t.accent}55 0%, transparent 60%), radial-gradient(90% 70% at 90% 100%, #6b69e040 0%, transparent 60%), linear-gradient(170deg, #f8f8fd, #e4e4f4)`,
                 }}
               />
             )}

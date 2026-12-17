@@ -161,7 +161,7 @@ export const projects: Project[] = [
     approach:
       "Shoot one hero film and cut it into placements for every format, then run location-targeted lead ads with WhatsApp follow-up so each enquiry reaches the nearest showroom.",
     focus: ["Return on ad spend", "Cost per lead", "Showroom walk-ins"],
-    accent: "#6c151e",
+    accent: "#2c2a7e",
   },
   {
     slug: "luxury-real-estate-launch",
@@ -177,7 +177,7 @@ export const projects: Project[] = [
     approach:
       "Build a fast project microsite and a founder-led podcast series, then cut each episode into reels that point to the booking page.",
     focus: ["Site-visit bookings", "Page speed", "Content library"],
-    accent: "#a97c50",
+    accent: "#6b69e0",
   },
   {
     slug: "diamond-brand-ecommerce",
@@ -193,7 +193,7 @@ export const projects: Project[] = [
     approach:
       "Set up a retouching and AI imagery pipeline for consistent visuals, then redesign the mobile product page and checkout.",
     focus: ["Mobile conversion rate", "Imagery turnaround", "Visual consistency"],
-    accent: "#8e1f2b",
+    accent: "#3d3aa8",
   },
   {
     slug: "f-and-b-social-relaunch",
@@ -208,7 +208,7 @@ export const projects: Project[] = [
     approach:
       "Monthly shoot days, a refreshed visual identity for the feed and a posting rhythm built around reels.",
     focus: ["Engagement rate", "Reach from reels", "Posting consistency"],
-    accent: "#c48a5c",
+    accent: "#8583ea",
   },
 ];
 

@@ -17,8 +17,8 @@ export function HeroCanvas({ className = "" }: { className?: string }) {
     if (!ctx) return;
 
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const BURGUNDY = [108, 21, 30];
-    const BRONZE = [148, 105, 63];
+    const BURGUNDY = [44, 42, 126];
+    const BRONZE = [74, 71, 201];
 
     type Node = { x: number; y: number; vx: number; vy: number; r: number; bronze: boolean };
     let nodes: Node[] = [];
