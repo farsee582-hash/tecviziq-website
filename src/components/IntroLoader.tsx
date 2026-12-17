@@ -87,7 +87,11 @@ export function IntroLoader() {
 
   return (
     <div ref={rootRef} aria-hidden="true" className="intro fixed inset-0 z-[70] flex items-center justify-center">
-      <div className="intro-inner flex w-[min(86vw,560px)] flex-col items-stretch">
+      {/* Glass gradient background: soft colour blobs, a frosted glass sheet, and fine grain. */}
+      <span className="intro-blobs" />
+      <span className="intro-glass" />
+      <span className="intro-noise" />
+      <div className="intro-inner relative flex w-[min(86vw,560px)] flex-col items-stretch">
         <svg viewBox="138 306 586 176" className="w-full overflow-visible" style={{ fontFamily: "var(--font-poppins), Poppins, sans-serif" }}>
           <defs>
             <clipPath id="pl-clip">
