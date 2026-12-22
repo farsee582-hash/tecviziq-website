@@ -13,7 +13,8 @@ import { CountUp } from "@/components/CountUp";
 import { HoverVideo } from "@/components/HoverVideo";
 import { RotatingWord } from "@/components/RotatingWord";
 import { WorkStrip } from "@/components/WorkStrip";
-import { heroWords, process, projects, services, site, stats } from "@/lib/site";
+import { getProjects } from "@/lib/projects";
+import { heroWords, process, services, site, stats } from "@/lib/site";
 
 export default function Home() {
   return (
@@ -190,14 +191,20 @@ function Stats() {
   );
 }
 
-function Work() {
+async function Work() {
+  const projects = await getProjects();
+  const real = projects.some((p) => !p.concept);
   return (
     <section className="py-24 sm:py-32">
       <Container>
         <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
-          <SectionHeading eyebrow="Concept work" title="How we would tackle it." intro="Sample briefs that show our approach. Client case studies are coming soon." />
+          {real ? (
+            <SectionHeading eyebrow="Work" title="Selected projects." intro="Recent work across marketing, content, websites and film." />
+          ) : (
+            <SectionHeading eyebrow="Concept work" title="How we would tackle it." intro="Sample briefs that show our approach. Client case studies are coming soon." />
+          )}
           <Reveal>
-            <GhostButton href="/work">All concepts</GhostButton>
+            <GhostButton href="/work">{real ? "All work" : "All concepts"}</GhostButton>
           </Reveal>
         </div>
         <div className="mt-16 grid gap-x-8 gap-y-16 md:grid-cols-2">

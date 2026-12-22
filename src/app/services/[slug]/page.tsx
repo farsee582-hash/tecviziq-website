@@ -7,7 +7,11 @@ import { PageHero } from "@/components/PageHero";
 import { ProjectCard } from "@/components/ProjectCard";
 import { Reveal } from "@/components/Reveal";
 import { Container, SectionHeading } from "@/components/Section";
-import { process, projects, services } from "@/lib/site";
+import { getProjects } from "@/lib/projects";
+import { process, services } from "@/lib/site";
+
+// Pages are built in full before they are served, so unknown addresses return a real 404.
+export const ensureStatic = "navigation";
 
 export function generateStaticParams() {
   return services.map((s) => ({ slug: s.slug }));
@@ -24,6 +28,7 @@ export default async function ServicePage(props: PageProps<"/services/[slug]">) 
   const service = services.find((s) => s.slug === slug);
   if (!service) notFound();
 
+  const projects = await getProjects();
   const related = projects.filter((p) => p.services.includes(service.title)).slice(0, 2);
   const others = services.filter((s) => s.slug !== service.slug);
 

@@ -6,20 +6,32 @@ import { Brackets } from "@/components/Brackets";
 import { CtaBand } from "@/components/CtaBand";
 import { Reveal } from "@/components/Reveal";
 import { Container, Eyebrow } from "@/components/Section";
-import { projects } from "@/lib/site";
+import { ProjectMedia } from "@/components/ProjectMedia";
+import { getProjects } from "@/lib/projects";
 
-export function generateStaticParams() {
-  return projects.map((p) => ({ slug: p.slug }));
+// Pages are built in full before they are served, so unknown addresses return a real 404.
+export const ensureStatic = "navigation";
+
+export async function generateStaticParams() {
+  return (await getProjects()).map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata(props: PageProps<"/work/[slug]">): Promise<Metadata> {
   const { slug } = await props.params;
-  const p = projects.find((x) => x.slug === slug);
-  return p ? { title: p.title, description: p.summary } : {};
+  const p = (await getProjects()).find((x) => x.slug === slug);
+  if (!p) return {};
+  const images = p.cover?.type === "image" ? [p.cover.url] : undefined;
+  return {
+    title: p.title,
+    description: p.summary || undefined,
+    alternates: { canonical: `/work/${slug}` },
+    ...(images && { openGraph: { title: p.title, description: p.summary, images } }),
+  };
 }
 
 export default async function CaseStudy(props: PageProps<"/work/[slug]">) {
   const { slug } = await props.params;
+  const projects = await getProjects();
   const index = projects.findIndex((p) => p.slug === slug);
   if (index === -1) notFound();
   const project = projects[index];
@@ -33,33 +45,35 @@ export default async function CaseStudy(props: PageProps<"/work/[slug]">) {
             ← All work
           </Link>
           <div className="mt-10">
-            <Eyebrow>{project.concept ? `Concept project · ${project.client}` : project.client}</Eyebrow>
+            <Eyebrow>{project.concept ? `Concept project · ${project.client}` : project.client || "Project"}</Eyebrow>
             <h1 className="max-w-5xl font-display text-4xl font-medium leading-[1.05] tracking-tight text-fg sm:text-6xl">{project.title}</h1>
           </div>
           <dl className="mt-12 grid grid-cols-2 gap-6 border-y border-line py-6 text-sm sm:grid-cols-4">
-            <div>
-              <dt className="font-mono text-[11px] uppercase tracking-[0.25em] text-bronze">{project.concept ? "Client type" : "Client"}</dt>
-              <dd className="mt-2 text-cream">{project.client}</dd>
-            </div>
-            <div>
-              <dt className="font-mono text-[11px] uppercase tracking-[0.25em] text-bronze">Category</dt>
-              <dd className="mt-2 text-cream">{project.category}</dd>
-            </div>
-            <div>
-              <dt className="font-mono text-[11px] uppercase tracking-[0.25em] text-bronze">Services</dt>
-              <dd className="mt-2 text-cream">{project.services.join(", ")}</dd>
-            </div>
-            <div>
-              <dt className="font-mono text-[11px] uppercase tracking-[0.25em] text-bronze">Year</dt>
-              <dd className="mt-2 text-cream">{project.year}</dd>
-            </div>
+            {[
+              [project.concept ? "Client type" : "Client", project.client],
+              ["Category", project.category],
+              ["Services", project.services.join(", ")],
+              ["Year", project.year],
+            ].map(
+              ([label, value]) =>
+                value && (
+                  <div key={label}>
+                    <dt className="font-mono text-[11px] uppercase tracking-[0.25em] text-bronze">{label}</dt>
+                    <dd className="mt-2 text-cream">{value}</dd>
+                  </div>
+                ),
+            )}
           </dl>
         </Container>
       </section>
 
       <section>
         <Container>
-          {/* TODO: replace with the project's hero image or video */}
+          {project.cover ? (
+            <div className="overflow-hidden rounded-3xl border border-line">
+              <ProjectMedia media={project.cover} alt={project.title} eager />
+            </div>
+          ) : (
           <Reveal className="grain relative aspect-[16/8] overflow-hidden rounded-3xl border border-line">
             <div
               aria-hidden="true"
@@ -74,27 +88,48 @@ export default async function CaseStudy(props: PageProps<"/work/[slug]">) {
               {project.concept ? "Concept project: an example of how we would approach this brief" : "Project visuals coming soon"}
             </p>
           </Reveal>
+          )}
         </Container>
       </section>
 
       <section className="py-20 sm:py-28">
         <Container className="grid gap-12 lg:grid-cols-12">
-          <Reveal className="lg:col-span-4">
-            <p className="font-mono text-[11px] uppercase tracking-[0.28em] text-bronze">Overview</p>
-            <p className="mt-4 font-display text-2xl leading-snug text-fg">{project.summary}</p>
-          </Reveal>
+          {project.summary && (
+            <Reveal className="lg:col-span-4">
+              <p className="font-mono text-[11px] uppercase tracking-[0.28em] text-bronze">Overview</p>
+              <p className="mt-4 font-display text-2xl leading-snug text-fg">{project.summary}</p>
+            </Reveal>
+          )}
           <div className="space-y-12 lg:col-span-7 lg:col-start-6">
-            <Reveal>
-              <h2 className="font-mono text-[11px] uppercase tracking-[0.28em] text-bronze">The challenge</h2>
-              <p className="mt-4 text-lg leading-relaxed text-cream/90">{project.challenge}</p>
-            </Reveal>
-            <Reveal>
-              <h2 className="font-mono text-[11px] uppercase tracking-[0.28em] text-bronze">Our approach</h2>
-              <p className="mt-4 text-lg leading-relaxed text-cream/90">{project.approach}</p>
-            </Reveal>
+            {[
+              ["The challenge", project.challenge],
+              ["Our approach", project.approach],
+            ].map(
+              ([title, body]) =>
+                body && (
+                  <Reveal key={title}>
+                    <h2 className="font-mono text-[11px] uppercase tracking-[0.28em] text-bronze">{title}</h2>
+                    <p className="mt-4 whitespace-pre-line text-lg leading-relaxed text-cream/90">{body}</p>
+                  </Reveal>
+                ),
+            )}
           </div>
         </Container>
       </section>
+
+      {project.media && project.media.length > 0 && (
+        <section className="pb-20 sm:pb-28">
+          <Container>
+            <div className="gap-6 md:columns-2">
+              {project.media.map((m, i) => (
+                <div key={m.url} className="mb-6 break-inside-avoid overflow-hidden rounded-2xl border border-line">
+                  <ProjectMedia media={m} alt={`${project.title}, image ${i + 1}`} />
+                </div>
+              ))}
+            </div>
+          </Container>
+        </section>
+      )}
 
       {project.beforeAfter && (
         <section className="pb-20 sm:pb-28">
@@ -107,9 +142,10 @@ export default async function CaseStudy(props: PageProps<"/work/[slug]">) {
         </section>
       )}
 
+      {project.focus.length > 0 && (
       <section className="border-y border-line bg-surface py-20">
         <Container>
-          <p className="font-mono text-[11px] uppercase tracking-[0.28em] text-bronze">What we&apos;d measure</p>
+          <p className="font-mono text-[11px] uppercase tracking-[0.28em] text-bronze">{project.concept ? "What we'd measure" : "Highlights"}</p>
           <ul className="mt-10 grid gap-10 sm:grid-cols-3">
             {project.focus.map((f, i) => (
               <Reveal as="li" key={f} delay={i * 100} className="border-l border-line pl-6">
@@ -120,7 +156,9 @@ export default async function CaseStudy(props: PageProps<"/work/[slug]">) {
           </ul>
         </Container>
       </section>
+      )}
 
+      {next.slug !== project.slug && (
       <section className="py-20">
         <Container>
           <Link href={`/work/${next.slug}`} className="group block border-b border-line pb-10">
@@ -131,6 +169,7 @@ export default async function CaseStudy(props: PageProps<"/work/[slug]">) {
           </Link>
         </Container>
       </section>
+      )}
 
       <CtaBand />
     </>

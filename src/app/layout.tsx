@@ -6,6 +6,7 @@ import { FloatingWhatsApp } from "@/components/FloatingWhatsApp";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { IntroLoader, introSkipScript } from "@/components/IntroLoader";
+import { SiteOnly } from "@/components/SiteOnly";
 import { services, site } from "@/lib/site";
 import "./globals.css";
 
@@ -28,7 +29,7 @@ export const metadata: Metadata = {
     locale: "en_AE",
     type: "website",
   },
-  twitter: { card: "summary_large_image", title: site.name, description: site.description },
+  twitter: { card: "summary_large_image", site: "@Tecviziq", title: site.name, description: site.description },
   alternates: { canonical: "/" },
   // Meta (Facebook) Business domain verification for tecviziq.com
   other: { "facebook-domain-verification": "9rmfj2yw1ht00e7mp0xuuvri6sbsby" },
@@ -45,7 +46,7 @@ const jsonLd = {
   logo: `${site.url}/logo.svg`,
   email: site.email,
   telephone: site.phoneDisplay,
-  address: { "@type": "PostalAddress", addressLocality: "Dubai", addressCountry: "AE" },
+  address: { "@type": "PostalAddress", addressCountry: "AE" },
   areaServed: ["AE", "IN"],
   sameAs: site.socials.map((s) => s.href),
   hasOfferCatalog: {
@@ -63,20 +64,28 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" suppressHydrationWarning className={`${poppins.variable} ${unbounded.variable} ${jetbrains.variable} antialiased`}>
       <body className="flex min-h-screen flex-col">
-        <script dangerouslySetInnerHTML={{ __html: introSkipScript }} />
-        <IntroLoader />
+        <SiteOnly>
+          <script dangerouslySetInnerHTML={{ __html: introSkipScript }} />
+          <IntroLoader />
+        </SiteOnly>
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-fg focus:px-4 focus:py-2 focus:text-bg">
           Skip to content
         </a>
-        <Header />
+        <SiteOnly>
+          <Header />
+        </SiteOnly>
         <main id="main" className="flex-1">
           {children}
         </main>
-        <Footer />
+        <SiteOnly>
+          <Footer />
+        </SiteOnly>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-        <FloatingWhatsApp />
-        <Cursor />
-        <Analytics />
+        <SiteOnly>
+          <FloatingWhatsApp />
+          <Cursor />
+          <Analytics />
+        </SiteOnly>
       </body>
     </html>
   );

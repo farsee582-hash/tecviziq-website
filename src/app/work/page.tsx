@@ -4,24 +4,36 @@ import { PageHero } from "@/components/PageHero";
 import { ProjectCard } from "@/components/ProjectCard";
 import { Reveal } from "@/components/Reveal";
 import { Container } from "@/components/Section";
-import { projects } from "@/lib/site";
+import { getProjects } from "@/lib/projects";
 
 export const metadata: Metadata = {
   title: "Work",
   description: "Case studies across performance marketing, content, websites and production.",
 };
 
-export default function WorkPage() {
+export default async function WorkPage() {
+  const projects = await getProjects();
+  const real = projects.some((p) => !p.concept);
   return (
     <>
       <PageHero
         eyebrow="Work"
         title={
-          <>
-            How we think about <span className="text-gradient">a brief.</span>
-          </>
+          real ? (
+            <>
+              Projects we&apos;ve <span className="text-gradient">made.</span>
+            </>
+          ) : (
+            <>
+              How we think about <span className="text-gradient">a brief.</span>
+            </>
+          )
         }
-        intro="Concept projects showing how we approach briefs in jewellery, real estate, e-commerce and hospitality. Client case studies are on the way."
+        intro={
+          real
+            ? "Work across performance marketing, content, websites and film. Anything marked Concept is a sample brief, not a client project."
+            : "Concept projects showing how we approach briefs in jewellery, real estate, e-commerce and hospitality. Client case studies are on the way."
+        }
       />
       <section className="pb-12">
         <Container>

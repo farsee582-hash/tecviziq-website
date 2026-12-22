@@ -1,3 +1,5 @@
+import type { Media } from "./work-types";
+
 // ─────────────────────────────────────────────────────────────
 // All editable site content lives here.
 // Anything marked TODO is a placeholder to replace before launch.
@@ -9,18 +11,18 @@ export const site = {
   description:
     "Tecviziq is a digital studio in the UAE for performance marketing, content, websites and film production, built under one roof.",
   url: "https://www.tecviziq.com", // live domain (tecviziq.com redirects here)
-  email: "hello@tecviziq.com", // TODO: real inbox
-  whatsapp: "971500000000", // TODO: real WhatsApp number, digits only with country code
-  phoneDisplay: "+971 50 000 0000", // TODO
-  location: "Dubai, United Arab Emirates", // TODO: confirm city
+  email: "admin@tecviziq.com",
+  whatsapp: "917558909644", // digits only, with country code
+  phoneDisplay: "+91 75589 09644",
+  location: "UAE",
   // Hero showreel. Put a short looping MP4 (muted, about 10-20s, under 8 MB) in /public
   // and set e.g. heroVideo: "/hero.mp4". Leave empty to show the animated network instead.
   heroVideo: "",
   heroPoster: "", // optional still frame shown while the video loads, e.g. "/hero-poster.jpg"
   socials: [
-    { label: "Instagram", href: "https://instagram.com/tecviziq" }, // TODO
-    { label: "LinkedIn", href: "https://linkedin.com/company/tecviziq" }, // TODO
-    { label: "Behance", href: "https://behance.net/tecviziq" }, // TODO
+    { label: "Instagram", href: "https://www.instagram.com/tecviziq/" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/company/tecviziq/" },
+    { label: "X", href: "https://x.com/Tecviziq" },
   ],
 };
 
@@ -140,12 +142,14 @@ export type Project = {
   accent: string; // card gradient colour
   // Optional before/after slider on the case study page. Put both images in /public, e.g.
   // { before: "/work/ring-raw.jpg", after: "/work/ring-final.jpg", caption: "Retouch and colour grade" }
+  // Set by projects uploaded in /admin
+  cover?: Media;
+  media?: Media[];
   beforeAfter?: { before: string; after: string; caption?: string };
 };
 
 // These are CONCEPT projects that show how Tecviziq would approach a brief.
-// They make no claims about real clients or results. When a real case study is
-// approved, add it with concept: false and real figures.
+// They make no claims about real clients or results. Real projects are added in /admin.
 export const projects: Project[] = [
   {
     slug: "heritage-jewellery-festive-campaign",
