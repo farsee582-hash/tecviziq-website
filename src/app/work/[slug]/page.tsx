@@ -6,6 +6,7 @@ import { Brackets } from "@/components/Brackets";
 import { CtaBand } from "@/components/CtaBand";
 import { Reveal } from "@/components/Reveal";
 import { Container, Eyebrow } from "@/components/Section";
+import { ProjectGallery } from "@/components/ProjectGallery";
 import { ProjectMedia } from "@/components/ProjectMedia";
 import { getProjects } from "@/lib/projects";
 
@@ -120,13 +121,7 @@ export default async function CaseStudy(props: PageProps<"/work/[slug]">) {
       {project.media && project.media.length > 0 && (
         <section className="pb-20 sm:pb-28">
           <Container>
-            <div className="gap-6 md:columns-2">
-              {project.media.map((m, i) => (
-                <div key={m.url} className="mb-6 break-inside-avoid overflow-hidden rounded-2xl border border-line">
-                  <ProjectMedia media={m} alt={`${project.title}, image ${i + 1}`} />
-                </div>
-              ))}
-            </div>
+            <ProjectGallery media={project.media} title={project.title} />
           </Container>
         </section>
       )}

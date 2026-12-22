@@ -209,7 +209,7 @@ async function Work() {
       <Container>
         <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
           {real ? (
-            <SectionHeading eyebrow="Work" title="Selected projects." intro="Recent work across branding, marketing, content, websites, film and data." />
+            <SectionHeading eyebrow="Work" title="Selected projects." intro="A few of the projects we have designed for our clients." />
           ) : (
             <SectionHeading eyebrow="Concept work" title="How we would tackle it." intro="Sample briefs that show our approach. Client case studies are coming soon." />
           )}
