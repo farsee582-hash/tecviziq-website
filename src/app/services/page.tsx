@@ -18,7 +18,7 @@ export default async function ServicesPage() {
             Everything your brand needs <span className="text-gradient">online.</span>
           </>
         }
-        intro="Pick one service or combine all four. Either way you get one team, one plan and one report."
+        intro="Pick one service or combine several. Either way you get one team, one plan and one report."
       />
       <section className="pb-8">
         <Container>

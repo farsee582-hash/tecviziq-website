@@ -28,7 +28,7 @@ export default async function WorkPage() {
         }
         intro={
           real
-            ? "Work across performance marketing, content, websites and film. Anything marked Concept is a sample brief, not a client project."
+            ? "Work across branding, performance marketing, content, websites, film and business intelligence. Anything marked Concept is a sample brief, not a client project."
             : "Concept projects showing how we approach briefs in jewellery, real estate, e-commerce and hospitality. Client case studies are on the way."
         }
       />

@@ -101,7 +101,7 @@ async function Hero() {
 }
 
 function Marquee() {
-  const words = ["Performance Marketing", "Content", "Websites", "E-commerce", "Brand Films", "Product Shoots", "AI Imagery", "Social Media"];
+  const words = ["Branding", "Performance Marketing", "Content", "Websites", "E-commerce", "Brand Films", "Product Shoots", "AI Imagery", "Social Media", "Dashboards"];
   const row = [...words, ...words];
   return (
     <div aria-hidden="true" className="overflow-hidden border-y border-line bg-surface py-5">
@@ -127,12 +127,12 @@ async function Services() {
             eyebrow="What we do"
             title={
               <>
-                Four disciplines.
+                Six disciplines.
                 <br />
                 One team.
               </>
             }
-            intro="Most brands juggle a marketing agency, a content team, a web developer and a production house. We do all four, and they share one brief."
+            intro="Most brands juggle a branding studio, a marketing agency, a content team, a web developer, a production house and a data analyst. We do all six, and they share one brief."
           />
           <Reveal>
             <GhostButton href="/services">All services</GhostButton>
@@ -141,7 +141,7 @@ async function Services() {
 
         <div className="mt-16 grid gap-px overflow-hidden rounded-3xl border border-line bg-line md:grid-cols-2">
           {services.map((s, i) => (
-            <Reveal key={s.slug} delay={i * 80} className="bg-bg">
+            <Reveal key={s.slug} delay={i * 80} className="bg-bg md:last:odd:col-span-2">
               <Link href={`/services/${s.slug}`} className="spotlight group relative flex h-full flex-col overflow-hidden p-8 transition-colors duration-500 hover:bg-surface-2 sm:p-12">
                 {s.video && (
                   // -z-10 keeps the clip behind the card text (the card is its own stacking context)
@@ -209,7 +209,7 @@ async function Work() {
       <Container>
         <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
           {real ? (
-            <SectionHeading eyebrow="Work" title="Selected projects." intro="Recent work across marketing, content, websites and film." />
+            <SectionHeading eyebrow="Work" title="Selected projects." intro="Recent work across branding, marketing, content, websites, film and data." />
           ) : (
             <SectionHeading eyebrow="Concept work" title="How we would tackle it." intro="Sample briefs that show our approach. Client case studies are coming soon." />
           )}

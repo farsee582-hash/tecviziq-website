@@ -37,7 +37,7 @@ export const sections: Section[] = [
         { key: "value", label: "Number", type: "text", required: true, max: 12 },
         { key: "label", label: "What it means", type: "text", required: true, max: 60 },
       ] },
-      { key: "steps", label: "How we work", type: "list", itemName: "step", max: 4, fields: [
+      { key: "steps", label: "How we work", type: "list", itemName: "step", max: 4, hint: "Shown on the home page. Each service page has its own steps.", fields: [
         { key: "title", label: "Step", type: "text", required: true, max: 40 },
         { key: "text", label: "Explanation", type: "area", required: true, max: 240 },
       ] },
@@ -62,6 +62,10 @@ export const sections: Section[] = [
       { key: "outcomes", label: "What clients get, one per line", type: "lines", required: true, max: 6 },
       { key: "tools", label: "Tools, one per line", type: "lines", max: 12 },
       { key: "video", label: "Short clip", type: "video", hint: "Plays when someone points at this service on the home page. 5 to 8 seconds." },
+      { key: "steps", label: "How this work runs", type: "list", itemName: "step", max: 4, fields: [
+        { key: "title", label: "Step", type: "text", required: true, max: 40 },
+        { key: "text", label: "Explanation", type: "area", required: true, max: 240 },
+      ] },
     ],
   })),
   {
@@ -108,7 +112,7 @@ export const sections: Section[] = [
   },
 ];
 
-type ServiceText = { short: string; intro: string; deliverables: string[]; outcomes: string[]; tools: string[]; video: Media | null };
+type ServiceText = { short: string; intro: string; deliverables: string[]; outcomes: string[]; tools: string[]; steps: { title: string; text: string }[]; video: Media | null };
 
 const social = (label: string) => site.socials.find((s) => s.label === label)?.href ?? "";
 
@@ -117,7 +121,7 @@ export const defaults = {
     line1: "We build brands",
     line2: "that",
     words: heroWords,
-    intro: "Tecviziq is a UAE digital studio that runs performance marketing, content, websites and film production under one roof, so strategy and execution stay with the same team.",
+    intro: "Tecviziq is a UAE digital studio that runs branding, performance marketing, content, websites, film production and business intelligence under one roof, so strategy and execution stay with the same team.",
     video: null as Media | null,
     poster: null as Media | null,
     stats,
@@ -148,9 +152,9 @@ export const defaults = {
     homeTitle: "Tecviziq | Digital Marketing, Content, Web & Production in the UAE",
     homeText: site.description,
     servicesTitle: "Services",
-    servicesText: "Performance marketing, content creation, websites and film production from one UAE studio.",
+    servicesText: "Branding, performance marketing, content creation, websites, film production and business intelligence from one UAE studio.",
     workTitle: "Work",
-    workText: "Case studies across performance marketing, content, websites and production.",
+    workText: "Case studies across branding, performance marketing, content, websites, production and business intelligence.",
     aboutTitle: "About",
     aboutText: "Tecviziq brings marketing, design, web and film production together in one UAE studio.",
     contactTitle: "Contact",
@@ -174,7 +178,7 @@ export type ContentDefaults = typeof defaults & Record<`service-${string}`, Serv
 export function sectionValue(id: string, saved: SavedContent): Record<string, unknown> {
   const service = services.find((s) => `service-${s.slug}` === id);
   const base = service
-    ? { short: service.short, intro: service.intro, deliverables: service.deliverables, outcomes: service.outcomes, tools: service.tools, video: null }
+    ? { short: service.short, intro: service.intro, deliverables: service.deliverables, outcomes: service.outcomes, tools: service.tools, steps: service.steps, video: null }
     : (defaults as Record<string, Record<string, unknown>>)[id];
   return { ...base, ...saved[id] };
 }

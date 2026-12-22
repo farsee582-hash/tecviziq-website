@@ -26,7 +26,7 @@ export async function generateMetadata(props: PageProps<"/services/[slug]">): Pr
 
 export default async function ServicePage(props: PageProps<"/services/[slug]">) {
   const { slug } = await props.params;
-  const { services: all, home } = await getContent();
+  const { services: all } = await getContent();
   const service = all.find((s) => s.slug === slug);
   if (!service) notFound();
 
@@ -83,9 +83,9 @@ export default async function ServicePage(props: PageProps<"/services/[slug]">) 
         <Container>
           <SectionHeading eyebrow="Process" title="How the work runs" />
           <ol className="mt-12 grid gap-6 md:grid-cols-4">
-            {home.steps.map((p, i) => (
-              <Reveal as="li" key={p.step} delay={i * 80} className="border-t border-bronze/50 pt-6">
-                <span className="font-mono text-sm text-bronze">{p.step}</span>
+            {service.steps.map((p, i) => (
+              <Reveal as="li" key={i} delay={i * 80} className="border-t border-bronze/50 pt-6">
+                <span className="font-mono text-sm text-bronze">{String(i + 1).padStart(2, "0")}</span>
                 <h3 className="mt-4 font-display text-lg text-fg">{p.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted">{p.text}</p>
               </Reveal>
@@ -112,7 +112,7 @@ export default async function ServicePage(props: PageProps<"/services/[slug]">) 
       <section className="py-16">
         <Container>
           <p className="font-mono text-[11px] uppercase tracking-[0.28em] text-bronze">Other services</p>
-          <div className="mt-6 grid gap-4 sm:grid-cols-3">
+          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
             {others.map((s) => (
               <Link key={s.slug} href={`/services/${s.slug}`} className="group rounded-2xl border border-line p-6 transition-colors hover:border-bronze hover:bg-surface">
                 <span className="font-mono text-xs text-bronze">{s.number}</span>
