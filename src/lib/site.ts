@@ -1,8 +1,8 @@
 import type { Media } from "./work-types";
 
 // ─────────────────────────────────────────────────────────────
-// All editable site content lives here.
-// Anything marked TODO is a placeholder to replace before launch.
+// Starting content for the site. Most of it can be changed at /admin,
+// and what is saved there is used instead (see content-schema.ts).
 // ─────────────────────────────────────────────────────────────
 
 export const site = {
@@ -15,10 +15,6 @@ export const site = {
   whatsapp: "917558909644", // digits only, with country code
   phoneDisplay: "+91 75589 09644",
   location: "UAE",
-  // Hero showreel. Put a short looping MP4 (muted, about 10-20s, under 8 MB) in /public
-  // and set e.g. heroVideo: "/hero.mp4". Leave empty to show the animated network instead.
-  heroVideo: "",
-  heroPoster: "", // optional still frame shown while the video loads, e.g. "/hero-poster.jpg"
   socials: [
     { label: "Instagram", href: "https://www.instagram.com/tecviziq/" },
     { label: "LinkedIn", href: "https://www.linkedin.com/company/tecviziq/" },
@@ -225,7 +221,7 @@ export const gallery: { src: string; label: string; tag: string; href: string }[
 export const heroWords = ["perform.", "get seen.", "convert.", "sell."];
 
 export const stats = [
-  { value: "6+", label: "Years in digital marketing" }, // TODO: confirm figures
+  { value: "6+", label: "Years in digital marketing" },
   { value: "4", label: "Disciplines under one roof" },
   { value: "100+", label: "Campaigns launched" },
   { value: "UAE · IN", label: "Teams across two markets" },
@@ -238,5 +234,5 @@ export const process = [
   { step: "04", title: "Launch & grow", text: "We go live, measure everything and keep improving with monthly reports." },
 ];
 
-export const whatsappLink = (text = "Hi Tecviziq, I'd like to discuss a project.") =>
-  `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}`;
+export const whatsappLink = (number: string, text = "Hi Tecviziq, I'd like to discuss a project.") =>
+  `https://wa.me/${number}?text=${encodeURIComponent(text)}`;

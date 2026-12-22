@@ -5,9 +5,11 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { nav, whatsappLink } from "@/lib/site";
 import { Logo } from "./Logo";
+import { useSiteDetails } from "./SiteDetails";
 
 export function Header() {
   const pathname = usePathname();
+  const { whatsapp } = useSiteDetails();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -51,7 +53,7 @@ export function Header() {
 
         <div className="hidden md:block">
           <a
-            href={whatsappLink()}
+            href={whatsappLink(whatsapp)}
             target="_blank"
             rel="noopener noreferrer"
             className="rounded-full border border-bronze/50 px-5 py-2.5 text-sm text-fg transition-colors hover:border-fg hover:bg-fg hover:text-bg"
@@ -84,7 +86,7 @@ export function Header() {
               {item.label}
             </Link>
           ))}
-          <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="mt-6 rounded-full bg-fg py-3.5 text-center text-sm font-medium text-bg">
+          <a href={whatsappLink(whatsapp)} target="_blank" rel="noopener noreferrer" className="mt-6 rounded-full bg-fg py-3.5 text-center text-sm font-medium text-bg">
             Start a project on WhatsApp
           </a>
         </nav>

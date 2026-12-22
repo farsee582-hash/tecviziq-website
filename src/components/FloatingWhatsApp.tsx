@@ -4,10 +4,12 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { whatsappLink } from "@/lib/site";
 import { WhatsAppIcon } from "./Buttons";
+import { useSiteDetails } from "./SiteDetails";
 
 /** Floating WhatsApp button. Slides in after a little scrolling and pulses after 20 seconds. */
 export function FloatingWhatsApp() {
   const pathname = usePathname();
+  const { whatsapp } = useSiteDetails();
   const [shown, setShown] = useState(false);
   const [nudge, setNudge] = useState(false);
 
@@ -28,7 +30,7 @@ export function FloatingWhatsApp() {
 
   return (
     <a
-      href={whatsappLink()}
+      href={whatsappLink(whatsapp)}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat with us on WhatsApp"

@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import { isAdmin, passwordIsSet } from "@/lib/admin-auth";
-import { readWorks, storageReady, usesBlob } from "@/lib/works-store";
+import { enquiriesReady, readEnquiries } from "@/lib/enquiry-store";
+import { readContent, readWorks, storageReady, usesBlob } from "@/lib/works-store";
 import { AdminApp } from "./AdminApp";
 import { SignIn } from "./SignIn";
 
@@ -20,7 +21,7 @@ export default function AdminPage() {
 
 async function Gate() {
   await connection(); // the session check compares against the current time
-  if (!(await isAdmin())) return <SignIn ready={passwordIsSet()} />;
-  const data = await readWorks();
-  return <AdminApp works={data.works} showConcepts={data.showConcepts} cloud={usesBlob()} storage={storageReady()} />;
+  if (!(await isAdmin())) return <SignIn ready={passwordIsSet()} live={Boolean(process.env.VERCEL)} />;
+  const [data, content, enquiries] = await Promise.all([readWorks(), readContent(), readEnquiries()]);
+  return <AdminApp data={data} content={content} enquiries={enquiries} now={new Date().toISOString()} cloud={usesBlob()} storage={storageReady()} enquiriesReady={enquiriesReady()} />;
 }

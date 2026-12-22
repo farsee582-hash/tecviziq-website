@@ -4,7 +4,7 @@ import { useActionState } from "react";
 import { signIn } from "./actions";
 import { inputClass, primaryClass } from "./ui";
 
-export function SignIn({ ready }: { ready: boolean }) {
+export function SignIn({ ready, live }: { ready: boolean; live: boolean }) {
   const [error, action, pending] = useActionState(signIn, "");
 
   return (
@@ -20,7 +20,7 @@ export function SignIn({ ready }: { ready: boolean }) {
           </form>
         ) : (
           <p className="mt-4 text-sm leading-relaxed text-muted">
-            No password is set yet. In the website folder, run <code className="rounded bg-surface px-1.5 py-0.5 text-fg">npm run admin:password</code>, then reload this page.
+            No password is set yet. In the website folder, run <code className="rounded bg-surface px-1.5 py-0.5 text-fg">npm run admin:password{live ? ":live" : ""}</code>, then reload this page.
           </p>
         )}
       </div>

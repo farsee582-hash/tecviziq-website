@@ -1,10 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import Link from "next/link";
+import { useRef, useState } from "react";
+import { sendEnquiry } from "@/lib/send-enquiry";
 import { services, whatsappLink } from "@/lib/site";
 import { trackLead } from "@/lib/track";
 import { Brackets } from "./Brackets";
 import { WhatsAppIcon } from "./Buttons";
+import { useSiteDetails } from "./SiteDetails";
 
 const budgets = ["Under AED 5k", "AED 5k–15k", "AED 15k–50k", "AED 50k+", "Not sure yet"];
 const timings = ["As soon as possible", "Within a month", "In 1–3 months", "Just exploring"];
@@ -15,6 +18,8 @@ export function BriefBuilder() {
   const [need, setNeed] = useState<string[]>([]);
   const [budget, setBudget] = useState("");
   const [when, setWhen] = useState("");
+  const { whatsapp } = useSiteDetails();
+  const saved = useRef(""); // last brief sent, so a second click does not save it twice
 
   const message = [
     "Hi Tecviziq, I'd like to discuss a project.",
@@ -116,10 +121,16 @@ export function BriefBuilder() {
             <pre className="mt-6 whitespace-pre-wrap rounded-2xl border border-line bg-bg p-5 font-sans text-sm leading-relaxed text-cream">{message}</pre>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
               <a
-                href={whatsappLink(message)}
+                href={whatsappLink(whatsapp, message)}
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={() => trackLead("brief_builder_whatsapp")}
+                onClick={() => {
+                  trackLead("brief_builder_whatsapp");
+                  if (saved.current === message) return;
+                  saved.current = message;
+                  // WhatsApp opens either way, so a failed save must not get in the visitor's way.
+                  sendEnquiry({ source: "brief", services: need, budget, timing: when }).catch(() => {});
+                }}
                 className="inline-flex items-center justify-center gap-3 rounded-full bg-fg px-7 py-4 text-sm font-medium text-bg transition-all hover:bg-burgundy hover:shadow-[0_12px_30px_-12px_rgb(108_21_30/0.55)]"
               >
                 <WhatsAppIcon /> Send on WhatsApp
@@ -128,6 +139,10 @@ export function BriefBuilder() {
                 Start over
               </button>
             </div>
+            <p className="mt-5 text-sm text-muted">
+        We also save the options you picked. See our{" "}
+        <Link href="/privacy" className="underline underline-offset-4 hover:text-fg">privacy policy</Link>.
+      </p>
           </div>
         )}
       </div>

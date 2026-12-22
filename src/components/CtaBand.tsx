@@ -1,16 +1,18 @@
+import { getContent } from "@/lib/content";
 import { site, whatsappLink } from "@/lib/site";
 import { Brackets } from "./Brackets";
 import { GhostButton, PrimaryButton, WhatsAppIcon } from "./Buttons";
 import { Container } from "./Section";
 import { Reveal } from "./Reveal";
 
-export function CtaBand({
+export async function CtaBand({
   title = "Have a project in mind?",
   text = "Tell us what you're building. We reply within one working day with next steps and a rough budget.",
 }: {
   title?: string;
   text?: string;
 }) {
+  const { contact } = await getContent();
   return (
     <section className="py-24 sm:py-32">
       <Container>
@@ -24,7 +26,7 @@ export function CtaBand({
             </h2>
             <p className="mx-auto mt-6 max-w-xl text-muted">{text}</p>
             <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
-              <PrimaryButton href={whatsappLink()} external>
+              <PrimaryButton href={whatsappLink(contact.whatsapp)} external>
                 <WhatsAppIcon /> Chat on WhatsApp
               </PrimaryButton>
               <GhostButton href="/contact">Send a brief</GhostButton>

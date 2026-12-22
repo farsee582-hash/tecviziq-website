@@ -1,13 +1,17 @@
 "use server";
 
 import { randomUUID } from "node:crypto";
-import { updateTag } from "next/cache";
+import { refresh, updateTag } from "next/cache";
 import { headers } from "next/headers";
+import { cleanSection, sections, type SavedContent } from "@/lib/content-schema";
+import { CONTENT_TAG } from "@/lib/content";
+import { deleteEnquiry as removeEnquiry, updateEnquiry } from "@/lib/enquiry-store";
+import { STATUSES, type EnquiryStatus } from "@/lib/enquiry-types";
 import { checkPassword, endSession, isAdmin, startSession } from "@/lib/admin-auth";
 import { WORKS_TAG } from "@/lib/projects";
 import { projects as concepts, services } from "@/lib/site";
 import type { Media, Work, WorkInput, WorksData } from "@/lib/work-types";
-import { deleteMedia, isOwnMedia, readWorks, storageReady, writeWorks } from "@/lib/works-store";
+import { cleanMedia, deleteMedia, readContent, readWorks, storageReady, writeContent, writeWorks } from "@/lib/works-store";
 
 type Result = { ok: true; id?: string } | { ok: false; error: string };
 
@@ -42,13 +46,6 @@ export async function signOut() {
 
 const text = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slice(0, max) : "");
 
-function media(v: unknown): Media | null {
-  const m = v as Media | null;
-  if (!m || typeof m.url !== "string" || !isOwnMedia(m.url)) return null;
-  const size = (n: unknown) => (typeof n === "number" && n > 0 && n < 20_000 ? Math.round(n) : undefined);
-  return { url: m.url, type: m.type === "video" ? "video" : "image", width: size(m.width), height: size(m.height) };
-}
-
 const filesOf = (w: Work) => [w.cover, w.before, w.after, ...w.media].flatMap((m) => (m ? [m.url] : []));
 
 function makeSlug(title: string, works: Work[]) {
@@ -82,10 +79,10 @@ export async function saveWork(input: WorkInput): Promise<Result> {
     challenge: text(input.challenge, 3000),
     approach: text(input.approach, 3000),
     focus: list(input.focus).map((f) => text(f, 80)).filter(Boolean).slice(0, 6),
-    cover: media(input.cover),
-    media: list(input.media).map(media).filter((m): m is Media => m !== null).slice(0, 40),
-    before: media(input.before),
-    after: media(input.after),
+    cover: cleanMedia(input.cover),
+    media: list(input.media).map(cleanMedia).filter((m): m is Media => m !== null).slice(0, 40),
+    before: cleanMedia(input.before),
+    after: cleanMedia(input.after),
     published: input.published === true,
   };
   if (fields.published && !fields.cover) return { ok: false, error: "Add a cover before publishing." };
@@ -135,4 +132,53 @@ export async function moveWork(id: string, step: 1 | -1): Promise<Result> {
 export async function setShowConcepts(show: boolean): Promise<Result> {
   if (!(await isAdmin())) return SIGNED_OUT;
   return (await save({ ...(await readWorks()), showConcepts: show === true })) ?? { ok: true };
+}
+
+/* ───────── Page content ───────── */
+
+const mediaUrls = (v: unknown): string[] => {
+  if (Array.isArray(v)) return v.flatMap(mediaUrls);
+  if (!v || typeof v !== "object") return [];
+  const url = (v as { url?: unknown }).url;
+  return typeof url === "string" && "type" in v ? [url] : Object.values(v).flatMap(mediaUrls);
+};
+
+export async function saveSection(id: string, value: unknown): Promise<Result> {
+  if (!(await isAdmin())) return SIGNED_OUT;
+  const section = sections.find((s) => s.id === id);
+  if (!section) return { ok: false, error: "Unknown section." };
+  const cleaned = cleanSection(section, value, cleanMedia);
+  if ("error" in cleaned) return { ok: false, error: cleaned.error };
+  if (!storageReady()) return { ok: false, error: "Storage is not connected yet. Connect Vercel Blob to this project first." };
+
+  const saved = await readContent();
+  await writeContent({ ...saved, [id]: cleaned.value });
+  updateTag(CONTENT_TAG);
+  const kept = new Set(mediaUrls(cleaned.value));
+  await deleteMedia(mediaUrls(saved[id]).filter((u) => !kept.has(u)));
+  return { ok: true };
+}
+
+/** Everything except enquiries, which have their own export. */
+export async function getBackup(): Promise<{ savedAt: string; works: WorksData; content: SavedContent } | null> {
+  if (!(await isAdmin())) return null;
+  const [works, content] = await Promise.all([readWorks(), readContent()]);
+  return { savedAt: new Date().toISOString(), works, content };
+}
+
+/* ───────── Enquiries ───────── */
+
+export async function saveEnquiry(id: string, status: EnquiryStatus, note: string): Promise<Result> {
+  if (!(await isAdmin())) return SIGNED_OUT;
+  if (!STATUSES.includes(status)) return { ok: false, error: "Choose a status." };
+  const found = await updateEnquiry(String(id), { status, note: text(note, 3000) });
+  refresh();
+  return found ? { ok: true } : { ok: false, error: "This enquiry was deleted in another window." };
+}
+
+export async function deleteEnquiry(id: string): Promise<Result> {
+  if (!(await isAdmin())) return SIGNED_OUT;
+  await removeEnquiry(String(id));
+  refresh();
+  return { ok: true };
 }

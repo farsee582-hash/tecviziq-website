@@ -1,15 +1,12 @@
-import type { Metadata } from "next";
 import { CtaBand } from "@/components/CtaBand";
 import { PageHero } from "@/components/PageHero";
 import { ProjectCard } from "@/components/ProjectCard";
 import { Reveal } from "@/components/Reveal";
 import { Container } from "@/components/Section";
+import { pageMetadata } from "@/lib/content";
 import { getProjects } from "@/lib/projects";
 
-export const metadata: Metadata = {
-  title: "Work",
-  description: "Case studies across performance marketing, content, websites and production.",
-};
+export const generateMetadata = () => pageMetadata("work");
 
 export default async function WorkPage() {
   const projects = await getProjects();

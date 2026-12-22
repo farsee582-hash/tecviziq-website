@@ -1,18 +1,16 @@
-import type { Metadata } from "next";
 import { Brackets } from "@/components/Brackets";
 import { WhatsAppIcon } from "@/components/Buttons";
 import { ContactForm } from "@/components/ContactForm";
 import { PageHero } from "@/components/PageHero";
 import { Reveal } from "@/components/Reveal";
 import { Container } from "@/components/Section";
-import { site, whatsappLink } from "@/lib/site";
+import { getContent, pageMetadata } from "@/lib/content";
+import { whatsappLink } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Contact",
-  description: "Start a project with Tecviziq. Message us on WhatsApp or send a brief.",
-};
+export const generateMetadata = () => pageMetadata("contact");
 
-export default function ContactPage() {
+export default async function ContactPage() {
+  const { contact } = await getContent();
   return (
     <>
       <PageHero
@@ -36,24 +34,26 @@ export default function ContactPage() {
               <div className="relative space-y-8">
                 <div>
                   <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-bronze">WhatsApp</p>
-                  <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex items-center gap-2 font-display text-xl text-fg hover:text-burgundy">
-                    <WhatsAppIcon className="h-5 w-5" /> {site.phoneDisplay}
+                  <a href={whatsappLink(contact.whatsapp)} target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex items-center gap-2 font-display text-xl text-fg hover:text-burgundy">
+                    <WhatsAppIcon className="h-5 w-5" /> {contact.phone}
                   </a>
                 </div>
                 <div>
                   <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-bronze">Email</p>
-                  <a href={`mailto:${site.email}`} className="mt-2 block font-display text-xl text-fg hover:text-burgundy">
-                    {site.email}
+                  <a href={`mailto:${contact.email}`} className="mt-2 block break-words font-display text-xl text-fg hover:text-burgundy">
+                    {contact.email}
                   </a>
                 </div>
                 <div>
                   <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-bronze">Studio</p>
-                  <p className="mt-2 text-cream">{site.location}</p>
+                  <p className="mt-2 text-cream">{contact.location}</p>
                 </div>
-                <div>
-                  <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-bronze">Hours</p>
-                  <p className="mt-2 text-cream">Mon–Sat, 9:00–19:00 GST</p>
-                </div>
+                {contact.hours && (
+                  <div>
+                    <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-bronze">Hours</p>
+                    <p className="mt-2 text-cream">{contact.hours}</p>
+                  </div>
+                )}
               </div>
             </Reveal>
           </aside>

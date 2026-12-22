@@ -4,10 +4,10 @@ import { services, site } from "@/lib/site";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const projects = await getProjects();
-  const pages = ["", "/services", "/work", "/about", "/contact"].map((path) => ({
+  const pages = ["", "/services", "/work", "/about", "/contact", "/privacy"].map((path) => ({
     url: `${site.url}${path}`,
     changeFrequency: "monthly" as const,
-    priority: path === "" ? 1 : 0.8,
+    priority: path === "" ? 1 : path === "/privacy" ? 0.2 : 0.8,
   }));
   const servicePages = services.map((s) => ({
     url: `${site.url}/services/${s.slug}`,

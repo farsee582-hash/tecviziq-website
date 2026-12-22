@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Brackets } from "@/components/Brackets";
 import { GhostButton, PrimaryButton } from "@/components/Buttons";
@@ -14,17 +15,23 @@ import { HoverVideo } from "@/components/HoverVideo";
 import { RotatingWord } from "@/components/RotatingWord";
 import { WorkStrip } from "@/components/WorkStrip";
 import { getProjects } from "@/lib/projects";
-import { heroWords, process, services, site, stats } from "@/lib/site";
+import { ClientLogos, Reviews } from "@/components/Trust";
+import { getContent } from "@/lib/content";
+import { site } from "@/lib/site";
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 export default function Home() {
   return (
     <>
       <Hero />
       <Marquee />
+      <ClientLogos />
       <Services />
       <Stats />
       <Work />
       <WorkStrip />
+      <Reviews />
       <Process />
       <Brief />
       <CtaBand />
@@ -32,15 +39,16 @@ export default function Home() {
   );
 }
 
-function Hero() {
+async function Hero() {
+  const { home, services } = await getContent();
   return (
     <section className="grain relative flex min-h-[100svh] items-center overflow-hidden pb-20 pt-32">
-      {site.heroVideo ? (
+      {home.video ? (
         <>
           <video
             className="absolute inset-0 h-full w-full object-cover"
-            src={site.heroVideo}
-            poster={site.heroPoster || undefined}
+            src={home.video.url}
+            poster={home.poster?.url}
             autoPlay
             muted
             loop
@@ -64,14 +72,14 @@ function Hero() {
           <StatusTicker items={[...services.map((s) => s.status + "..."), "Building brands..."]} />
 
           <h1 className="mt-8 font-display text-[13vw] font-medium leading-[0.95] tracking-tighter text-fg sm:text-7xl lg:text-[104px]">
-            We build brands
+            {home.line1}
             <br />
-            that <RotatingWord words={heroWords} className="text-gradient" />
+            {home.line2} <RotatingWord words={home.words} className="text-gradient" />
           </h1>
 
           <div className="mt-10 grid gap-10 lg:grid-cols-12 lg:items-end">
             <p className="max-w-xl text-lg leading-relaxed text-muted lg:col-span-7">
-              Tecviziq is a UAE digital studio that runs performance marketing, content, websites and film production under one roof, so strategy and execution stay with the same team.
+              {home.intro}
             </p>
             <div className="flex flex-col gap-3 sm:flex-row lg:col-span-5 lg:justify-end">
               <PrimaryButton href="/contact">Start a project</PrimaryButton>
@@ -109,7 +117,8 @@ function Marquee() {
   );
 }
 
-function Services() {
+async function Services() {
+  const { services } = await getContent();
   return (
     <section id="services" className="scroll-mt-20 py-24 sm:py-32">
       <Container>
@@ -172,13 +181,14 @@ function Services() {
   );
 }
 
-function Stats() {
+async function Stats() {
+  const { home } = await getContent();
   return (
     <section className="border-y border-line bg-surface py-20">
       <Container>
         <dl className="grid grid-cols-2 gap-y-12 lg:grid-cols-4">
-          {stats.map((s, i) => (
-            <Reveal key={s.label} delay={i * 80} className="border-l border-line pl-6">
+          {home.stats.map((s, i) => (
+            <Reveal key={i} delay={i * 80} className="border-l border-line pl-6">
               <dd className="font-display text-3xl font-medium text-fg sm:text-6xl">
                 <CountUp value={s.value} />
               </dd>
@@ -219,19 +229,20 @@ async function Work() {
   );
 }
 
-function Process() {
+async function Process() {
+  const { home } = await getContent();
   return (
     <section className="relative overflow-hidden py-24 sm:py-32">
       <div aria-hidden="true" className="absolute right-[-15%] top-1/3 h-[480px] w-[480px] rounded-full bg-blush/80 blur-[140px]" />
       <Container className="relative">
         <SectionHeading eyebrow="How we work" title="A clear process, no surprises." />
         <ol className="mt-16 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-          {process.map((p, i) => (
+          {home.steps.map((p, i) => (
             <Reveal as="li" key={p.step} delay={i * 100} className="spotlight relative rounded-2xl border border-line bg-surface/70 p-7 backdrop-blur">
               <span className="font-mono text-sm text-bronze">{p.step}</span>
               <h3 className="mt-8 font-display text-xl text-fg">{p.title}</h3>
               <p className="mt-3 text-sm leading-relaxed text-muted">{p.text}</p>
-              {i < process.length - 1 && <span aria-hidden="true" className="absolute -right-3 top-1/2 hidden h-px w-6 bg-bronze/50 lg:block" />}
+              {i < home.steps.length - 1 && <span aria-hidden="true" className="absolute -right-3 top-1/2 hidden h-px w-6 bg-bronze/50 lg:block" />}
             </Reveal>
           ))}
         </ol>

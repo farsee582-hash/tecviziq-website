@@ -1,17 +1,14 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { CtaBand } from "@/components/CtaBand";
 import { PageHero } from "@/components/PageHero";
 import { Reveal } from "@/components/Reveal";
 import { Container } from "@/components/Section";
-import { services } from "@/lib/site";
+import { getContent, pageMetadata } from "@/lib/content";
 
-export const metadata: Metadata = {
-  title: "Services",
-  description: "Performance marketing, content creation, websites and film production from one UAE studio.",
-};
+export const generateMetadata = () => pageMetadata("services");
 
-export default function ServicesPage() {
+export default async function ServicesPage() {
+  const { services } = await getContent();
   return (
     <>
       <PageHero

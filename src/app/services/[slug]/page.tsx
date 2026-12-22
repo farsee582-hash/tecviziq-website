@@ -7,8 +7,9 @@ import { PageHero } from "@/components/PageHero";
 import { ProjectCard } from "@/components/ProjectCard";
 import { Reveal } from "@/components/Reveal";
 import { Container, SectionHeading } from "@/components/Section";
+import { getContent } from "@/lib/content";
 import { getProjects } from "@/lib/projects";
-import { process, services } from "@/lib/site";
+import { services } from "@/lib/site";
 
 // Pages are built in full before they are served, so unknown addresses return a real 404.
 export const ensureStatic = "navigation";
@@ -19,18 +20,19 @@ export function generateStaticParams() {
 
 export async function generateMetadata(props: PageProps<"/services/[slug]">): Promise<Metadata> {
   const { slug } = await props.params;
-  const s = services.find((x) => x.slug === slug);
-  return s ? { title: s.title, description: s.short } : {};
+  const s = (await getContent()).services.find((x) => x.slug === slug);
+  return s ? { title: s.title, description: s.short, alternates: { canonical: `/services/${slug}` } } : {};
 }
 
 export default async function ServicePage(props: PageProps<"/services/[slug]">) {
   const { slug } = await props.params;
-  const service = services.find((s) => s.slug === slug);
+  const { services: all, home } = await getContent();
+  const service = all.find((s) => s.slug === slug);
   if (!service) notFound();
 
   const projects = await getProjects();
   const related = projects.filter((p) => p.services.includes(service.title)).slice(0, 2);
-  const others = services.filter((s) => s.slug !== service.slug);
+  const others = all.filter((s) => s.slug !== service.slug);
 
   return (
     <>
@@ -81,7 +83,7 @@ export default async function ServicePage(props: PageProps<"/services/[slug]">) 
         <Container>
           <SectionHeading eyebrow="Process" title="How the work runs" />
           <ol className="mt-12 grid gap-6 md:grid-cols-4">
-            {process.map((p, i) => (
+            {home.steps.map((p, i) => (
               <Reveal as="li" key={p.step} delay={i * 80} className="border-t border-bronze/50 pt-6">
                 <span className="font-mono text-sm text-bronze">{p.step}</span>
                 <h3 className="mt-4 font-display text-lg text-fg">{p.title}</h3>
