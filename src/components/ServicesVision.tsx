@@ -3,13 +3,13 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { HoverVideo } from "./HoverVideo";
-import { ThreadEye } from "./ThreadEye";
 
 type Item = { slug: string; number: string; title: string; status: string; short: string; deliverables: string[]; video: string | null };
 
 /**
  * The services, seen by the eye. The eye stays put while the services scroll past, looks at the one
  * you are reading, and weaves that service's symbol in its centre.
+ * The threads themselves are drawn by <ThreadEye travel> on the home page: they arrive from the hero.
  */
 export function ServicesVision({ items }: { items: Item[] }) {
   const [active, setActive] = useState(0);
@@ -23,8 +23,8 @@ export function ServicesVision({ items }: { items: Item[] }) {
       raf = 0;
       if (!list.current || !stage.current) return;
       const wide = innerWidth >= 1024;
-      // reading line: mid-screen beside the eye, or midway below it on phones
-      const line = wide ? innerHeight / 2 : (stage.current.getBoundingClientRect().bottom + innerHeight) / 2;
+      // reading line: the middle of the space under the header, level with the eye, or midway below it on phones
+      const line = wide ? innerHeight / 2 + 36 : (stage.current.getBoundingClientRect().bottom + innerHeight) / 2;
       let best = 0, gap = Infinity;
       [...list.current.children].forEach((li, i) => {
         const r = li.getBoundingClientRect(), d = r.top + r.height / 2 - line;
@@ -48,18 +48,17 @@ export function ServicesVision({ items }: { items: Item[] }) {
   }, []);
 
   return (
-    <div className="relative mt-10 lg:mt-0 lg:grid">
-      <div ref={stage} aria-hidden="true" className="pointer-events-none sticky top-[72px] z-10 h-[62vw] max-h-[42svh] bg-bg lg:top-0 lg:z-0 lg:col-start-1 lg:row-start-1 lg:h-svh lg:self-start lg:max-h-none lg:bg-transparent">
-        <ThreadEye mode="scroll" />
+    <div data-eye-goal className="relative mt-10 lg:mt-0 lg:grid">
+      <div ref={stage} aria-hidden="true" className="pointer-events-none sticky top-[72px] z-10 h-[50vw] max-h-[34svh] bg-bg lg:top-0 lg:z-0 lg:col-start-1 lg:row-start-1 lg:h-svh lg:self-start lg:max-h-none lg:bg-transparent">
         <div
           ref={eye}
           data-eye
           data-shape={items[active].slug}
-          className="absolute left-1/2 top-1/2 aspect-square w-[min(56vw,38svh)] -translate-x-1/2 -translate-y-1/2 lg:left-auto lg:right-[max(0px,calc((100vw-86rem)/2))] lg:top-[53%] lg:w-[min(48vw,80svh,760px)] lg:translate-x-0"
+          className="absolute left-1/2 top-1/2 aspect-square w-[min(44vw,30svh)] -translate-x-1/2 -translate-y-1/2 lg:left-auto lg:right-[max(2rem,calc((100vw-80rem)/2+2rem))] lg:top-[calc(50%+36px)] lg:w-[min(35vw,60svh,500px)] lg:translate-x-0"
         />
         <div className="absolute inset-x-0 top-full h-10 bg-gradient-to-b from-bg to-transparent lg:hidden" />
       </div>
-      <ol ref={list} className="relative mx-auto w-full max-w-7xl lg:col-start-1 lg:row-start-1 px-5 pb-[8svh] sm:px-8 lg:pb-[19svh] lg:pt-[19svh]">
+      <ol ref={list} className="relative mx-auto w-full max-w-7xl lg:col-start-1 lg:row-start-1 px-5 pb-[8svh] sm:px-8 lg:pb-[calc(19svh-36px)] lg:pt-[calc(19svh+36px)]">
         {items.map((s, i) => (
           <li key={s.slug} className="flex min-h-[54svh] items-center lg:min-h-[62svh] lg:w-1/2">
             <Link

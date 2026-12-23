@@ -46,7 +46,7 @@ export function ProjectCard({ project, index, large = false }: { project: Projec
       <div className="mt-5 flex items-start justify-between gap-6">
         <div>
           <p className="text-xs uppercase tracking-[0.2em] text-bronze">{project.concept ? `Concept · ${project.client}` : project.client}</p>
-          <h3 className="mt-2 font-display text-lg leading-snug text-fg transition-colors group-hover:text-bronze sm:text-xl">
+          <h3 className="mt-2 text-balance font-display text-lg leading-snug text-fg transition-colors group-hover:text-bronze sm:text-xl">
             {project.title}
           </h3>
         </div>

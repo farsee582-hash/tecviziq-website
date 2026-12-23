@@ -23,10 +23,19 @@ export const metadata: Metadata = { alternates: { canonical: "/" } };
 export default function Home() {
   return (
     <>
-      <Hero />
-      <Marquee />
-      <ClientLogos />
-      <Services />
+      {/* One set of threads for the hero and the services: it stays with the screen, above the page on phones
+          (where the services slide under the eye) and behind the words on computers. */}
+      <div data-journey className="relative">
+        <div className="pointer-events-none sticky top-0 z-20 -mb-[100lvh] h-lvh lg:z-0">
+          <ThreadEye travel />
+        </div>
+        <div className="relative lg:z-10">
+          <Hero />
+          <Marquee />
+          <ClientLogos />
+          <Services />
+        </div>
+      </div>
       <Stats />
       <Work />
       <WorkStrip />
@@ -42,7 +51,7 @@ async function Hero() {
   const { home, services } = await getContent();
   return (
     <section className="relative overflow-hidden pb-10 pt-[4.5rem] max-lg:pt-28">
-      {home.video ? (
+      {home.video && (
         <>
           <video
             className="absolute inset-0 h-full w-full object-cover"
@@ -57,19 +66,17 @@ async function Hero() {
           {/* light wash so the headline stays readable over footage */}
           <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-bg via-bg/80 to-bg/30" />
         </>
-      ) : (
-        <ThreadEye />
       )}
 
-      <Container className="relative flex min-h-[calc(100svh-7rem)] flex-col lg:justify-end">
+      <Container className="relative flex min-h-[calc(100svh-7rem)] flex-col">
         {/* where the thread eye sits: under the words on phones, beside them on computers */}
         {!home.video && (
           <div
             data-eye
-            className="order-2 mx-auto mt-10 aspect-square w-[92vw] max-w-[560px] shrink-0 lg:absolute lg:right-[min(-6vw,calc((100vw-80rem)/-2-5vw))] lg:top-[calc(50%-1rem)] lg:mt-0 lg:w-[min(54vw,86svh,880px)] lg:max-w-none lg:-translate-y-1/2"
+            className="order-2 mx-auto mt-10 aspect-square w-[92vw] max-w-[560px] shrink-0 lg:absolute lg:right-[calc(2.5vw-clamp(0px,(100vw-80rem)/2,20rem))] lg:top-[calc(50%-1.75rem)] lg:mt-0 lg:w-[min(49vw,78svh,800px)] lg:max-w-none lg:-translate-y-1/2"
           />
         )}
-        <div className="relative lg:w-[50%]">
+        <div className="relative lg:my-auto lg:w-[50%]">
           <StatusTicker items={[...services.map((s) => s.status + "..."), "Building brands..."]} />
 
           <h1 className="mt-6 font-display text-[11.3vw] font-medium leading-[1] text-fg sm:text-7xl lg:text-[min(5vw,12svh,90px)]">
@@ -101,7 +108,7 @@ function Marquee() {
   const words = ["Branding", "Performance Marketing", "Content", "Websites", "E-commerce", "Brand Films", "Product Shoots", "AI Imagery", "Social Media", "Dashboards"];
   const row = [...words, ...words];
   return (
-    <div aria-hidden="true" className="overflow-hidden border-y border-line bg-surface py-5">
+    <div aria-hidden="true" className="overflow-hidden border-y border-line bg-surface py-5 lg:bg-surface/70">
       <div className="animate-marquee flex w-max gap-10">
         {row.map((w, i) => (
           <span key={i} className="flex items-center gap-10 font-display text-xl text-fg/70 sm:text-2xl">
@@ -223,7 +230,13 @@ function Brief() {
           <div className="lg:col-span-4">
             <SectionHeading
               eyebrow="Build your brief"
-              title="Three taps. One message."
+              title={
+                <>
+                  Three taps.
+                  <br />
+                  One message.
+                </>
+              }
               intro="Tell us what you need, your budget and your timing. We turn it into a WhatsApp message you can send in one click."
             />
           </div>

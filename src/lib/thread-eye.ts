@@ -5,7 +5,7 @@ import { MARK_PIECES } from "@/components/Logo";
  * Every thread is a ribbon of K points stored in a texture; the graphics card does all the moving.
  */
 
-type Options = { mode: "load" | "scroll"; lift: number; density: number };
+type Options = { mode: "load" | "scroll"; lift: number; density: number; travel: boolean };
 type Threads = { data: Float32Array; info: Float32Array; symbols: Float32Array; symbolRows: number; width: number; height: number; count: number };
 
 const K = 24; // points per thread
@@ -130,7 +130,7 @@ async function build(): Promise<Threads> {
       await new Promise((r) => setTimeout(r));
       slice = performance.now();
     }
-        const at = (j: number) => (((i / ROW) | 0) * width + (i % ROW) * K + j) * 4;
+    const at = (j: number) => (((i / ROW) | 0) * width + (i % ROW) * K + j) * 4;
 
     // every tenth thread belongs to the symbol in the centre, and knows its place in all of them
     if (i % 10 === 0) {
@@ -186,39 +186,65 @@ const isSmall = () => (matchMedia("(pointer: coarse)").matches && Math.min(scree
 
 /* ───────── shaders ───────── */
 
+/*
+ * Every thread follows one path, and is always joined to an eye:
+ *   from above the page → wound clockwise onto eye A → unwound from A → down the page → wound onto eye B.
+ * `form` runs the first part (opening), `trip` the second (scrolling). A and B are (x, y, size).
+ */
 const VERTEX = `#version 300 es
 precision highp float;precision highp sampler2D;precision highp sampler2DArray;
-uniform sampler2D T;uniform sampler2DArray M;uniform ivec2 shape;uniform float morph;uniform mat4 V,P,G,LM;uniform vec3 eye;uniform float rad,time,form,wind;uniform vec4 ptr;uniform bool shadow;
+uniform sampler2D T;uniform sampler2DArray M;uniform ivec3 shape;uniform float morph;uniform mat4 V,P,G,LM;uniform vec3 eye,A,B;uniform float rad,thin,keep,bend,time,form,trip,above;uniform vec4 ptr;uniform bool shadow;
 layout(location=0) in vec3 w;
-out vec3 vn,vs,vp;out float vu,vc,vh;out vec4 vl;
+out vec3 vn,vs,vp;out float vu,vc,vh,vf;out vec4 vl;
+const float PI=3.14159265;
 float hash(float n){return fract(sin(n*12.9898)*43758.5453);}
-vec4 tx(int j){j=clamp(j,0,${K - 1});
- if(w.z>=0.){ // a symbol thread: lift off, swirl over and settle into the next symbol
-  int m=int(w.z);ivec2 q=ivec2((m%${ROW})*${K}+j,m/${ROW});vec4 a=texelFetch(M,ivec3(q,shape.x),0);if(morph>=1.)return texelFetch(M,ivec3(q,shape.y),0);
-  float s=hash(w.z),k=smoothstep(0.,1.,clamp(morph*1.6-s*.6,0.,1.)),b=sin(k*3.14159),g=b*(.9+s);vec4 d=mix(a,texelFetch(M,ivec3(q,shape.y),0),k);
-  d.xy=mat2(cos(g),sin(g),-sin(g),cos(g))*d.xy*(1.+b*(.25+.5*s));d.z+=b*(.2+.3*s);return d;}
+vec4 tx(int j,bool b){j=clamp(j,0,${K - 1});
+ if(w.z>=0.){
+  int m=int(w.z);ivec2 q=ivec2((m%${ROW})*${K}+j,m/${ROW});if(!b)return texelFetch(M,ivec3(q,shape.x),0);
+  if(morph>=1.)return texelFetch(M,ivec3(q,shape.z),0);
+  // changing symbol: lift off, swirl over and settle into the next one
+  float s=hash(w.z),k=smoothstep(0.,1.,clamp(morph*1.6-s*.6,0.,1.)),h=sin(k*PI),g=h*(.9+s);vec4 d=mix(texelFetch(M,ivec3(q,shape.y),0),texelFetch(M,ivec3(q,shape.z),0),k);
+  d.xy=mat2(cos(g),sin(g),-sin(g),cos(g))*d.xy*(1.+h*(.25+.5*s));d.z+=h*(.2+.3*s);return d;}
  return texelFetch(T,ivec2((gl_InstanceID%${ROW})*${K}+j,gl_InstanceID/${ROW}),0);}
-// 0 = still outside, 1 = woven in. The inner end of each thread arrives first and pulls the rest.
-float arrive(int j){float t=float(clamp(j,0,${K - 1}))/${K - 1}.;return smoothstep(0.,1.,clamp((form*1.62-w.y-.2*t)/.42,0.,1.));}
-vec3 pt(int j){vec4 d=tx(j);float id=float(gl_InstanceID),h=hash(id),h2=hash(id+.5),t=float(clamp(j,0,${K - 1}))/${K - 1}.;
- float r=length(d.xy)+1e-4,a=atan(d.y,d.x);
- vec3 p=d.xyz;float sway=.012*sin(time*.9+r*3.+a*5.);p.xy+=vec2(-p.y,p.x)*sway*smoothstep(.2,1.4,r);p.z+=.02*sin(time*.7+a*3.+r*2.);
+// a point on an eye, x of the way (0 woven … 1 at the right-hand rim, where threads join and leave)
+vec3 coil(int j,bool b,bool leaving,float x,float R){
+ vec3 p=tx(j,b).xyz;float r=length(p.xy)+1e-4,a=atan(p.y,p.x);
+ float sway=.012*sin(time*.9+r*3.+a*5.);p.xy+=vec2(-p.y,p.x)*sway*smoothstep(.2,1.4,r);p.z+=.02*sin(time*.7+a*3.+r*2.);
  vec2 e=p.xy-ptr.xy;float f=exp(-dot(e,e)*5.)*ptr.z;p.xy+=normalize(e+1e-4)*f*.12;p.z-=f*.2;
- float k=1.-arrive(j);
- if(k>0.){ // unwinding: spiral out into long loose strands
-  float far=mix(3.6,8.5,h*h)+.5*sin(time*.5+h*30.),turn=(1.5+2.2*h2)*wind;
-  float R=mix(r,far+.25*sin(t*7.+h*40.+time),k*k*(3.-2.*k)),A=atan(p.y,p.x)-turn*k-(.5+.7*h2)*t*k;
-  p=vec3(cos(A)*R,sin(A)*R,mix(p.z,(h2-.5)*2.4,k));}
+ if(x<=0.)return p;
+ vec2 o=tx(0,b).xy;float base=mod(atan(o.y,o.x),2.*PI),turn=base+mod(a-base+PI,2.*PI)-PI;if(!leaving)turn-=2.*PI;
+ float g=turn*(1.-mix(x*x,x,.35)),q=smoothstep(0.,1.,x),D=mix(r,R,smoothstep(0.,.75,x));
+ return vec3(cos(g)*D,sin(g)*D,mix(p.z,(hash(float(gl_InstanceID)+.3)-.5)*.7,q)+.45*sin(x*PI));}
+// where point j is now: on the page (returned), and relative to its own eye (l). f = 1 on the open run between eyes
+vec3 pt(int j,out vec3 l,out float f,out float size){
+ float t=float(clamp(j,0,${K - 1}))/${K - 1}.,id=float(gl_InstanceID),h=hash(id),h2=hash(id+.5),R=3.3+.75*h*h;f=0.;
+ float go=clamp((trip-.61*w.y-.09*t*(.45+.55*h2))/.3,0.,1.),x;vec3 from,to;
+ vec3 rim=(G*vec4(R,0.,(hash(id+.3)-.5)*.7,1.)).xyz;
+ if(go<=0.){
+  float u=clamp((form*1.52-w.y-.13*t*(.45+.55*h2))/.38,0.,1.);size=A.z;
+  if(u>=.45){l=(G*vec4(coil(j,false,false,1.-(u-.45)/.55,R),1.)).xyz;return vec3(A.xy,0.)+l*A.z;}
+  x=u/.45;to=vec3(A.xy,0.)+rim*A.z;from=to+vec3((h2-.5)*2.,above,0.);l=rim+vec3(0.,9.*(1.-x),0.);
+ }else{
+  if(go<.3){size=A.z;l=(G*vec4(coil(j,false,true,go/.3,R),1.)).xyz;return vec3(A.xy,0.)+l*A.z;}
+  if(go>.7){size=B.z;l=(G*vec4(coil(j,true,false,(1.-go)/.3,R),1.)).xyz;return vec3(B.xy,0.)+l*B.z;}
+  x=(go-.3)/.4;size=mix(A.z,B.z,x);from=vec3(A.xy,0.)+rim*A.z;to=vec3(B.xy,0.)+rim*B.z;l=rim+vec3(0.,x<.5?-18.*x:18.*(1.-x),0.);
+ }
+ // the open run: a loose, slowly swaying skein
+ float s=smoothstep(0.,1.,x);vec3 p=vec3(mix(from.x,to.x,s),mix(from.y,to.y,x),mix(from.z,to.z,x));
+ float open=sin(x*PI);f=smoothstep(0.,.25,x)*smoothstep(1.,.75,x);
+ p.x+=open*open*size*(bend+.55*sin(p.y*.42+time*.35)+(h2-.5)*1.3+.22*sin(p.y*(.7+h)+h*30.+time*.5));p.z+=open*(h-.5)*.8;
  return p;}
-void main(){int j=gl_VertexID/2;float u=float(gl_VertexID&1)*2.-1.;vec4 d=tx(j);vec3 p=pt(j),n=pt(min(j+1,${K - 1}))-pt(max(j-1,0));
- vec3 wp=(G*vec4(p,1.)).xyz,tg=normalize(mat3(G)*n),vd=normalize(eye-wp),sd=normalize(cross(tg,vd));float t=float(j)/${K - 1}.;
- float r=.0068*rad*w.x*(1.15-.65*t)*(.62+.5*min(1.,float(j)/3.))*mix(.0,1.,smoothstep(0.,.55,arrive(j)));
- wp+=sd*u*r;vs=sd;vn=normalize(cross(sd,tg));if(dot(vn,vd)<0.)vn=-vn;vp=wp;vu=u;vc=d.w;vh=d.z;vl=LM*vec4(wp,1.);gl_Position=shadow?vl:P*V*vec4(wp,1.);}`;
+void main(){int j=gl_VertexID/2;float u=float(gl_VertexID&1)*2.-1.,f,sz,q;vec3 l,m;
+ vec3 wp=pt(j,l,f,sz),n=pt(min(j+1,${K - 1}),m,q,q)-pt(max(j-1,0),m,q,q);vec4 d=tx(j,trip>.5);
+ vec3 tg=normalize(n+vec3(0.,1e-6,0.)),vd=normalize(eye-wp),sd=normalize(cross(tg,vd));float t=float(j)/${K - 1}.;
+ float r=max(.0068*sz,thin)*rad*w.x*(1.15-.65*t)*(.62+.5*min(1.,float(j)/3.));
+ r*=mix(1.,step(hash(float(gl_InstanceID)+.9),keep),smoothstep(.0,.7,f)); // only some threads show on the open run, so each one can be seen
+ wp+=sd*u*r;l+=sd*u*r/sz;vs=sd;vn=normalize(cross(sd,tg));if(dot(vn,vd)<0.)vn=-vn;vp=wp;vu=u;vc=d.w;vh=d.z;vf=f;vl=LM*vec4(l,1.);gl_Position=shadow?vl:P*V*vec4(wp,1.);}`;
 
 const FRAGMENT = `#version 300 es
 precision highp float;precision highp sampler2DShadow;
 uniform sampler2DShadow S;uniform vec3 eye,L;uniform float texel;uniform bool shadow;
-in vec3 vn,vs,vp;in float vu,vc,vh;in vec4 vl;out vec4 o;
+uniform float soft;in vec3 vn,vs,vp;in float vu,vc,vh,vf;in vec4 vl;out vec4 o;
 vec3 ramp(float x){vec3 c=mix(vec3(.95,.95,1.),vec3(.60,.63,1.),smoothstep(.09,.24,x));c=mix(c,vec3(.22,.25,.95),clamp((x-.22)/.16,0.,1.));c=mix(c,vec3(.045,.066,.62),clamp((x-.36)/.26,0.,1.));return mix(c,vec3(.012,.018,.25),clamp((x-.6)/.25,0.,1.));}
 void main(){if(shadow){o=vec4(1.);return;}
  vec3 n=normalize(vs*vu+vn*sqrt(max(0.,1.-vu*vu))),v=normalize(eye-vp),a=ramp(vc);
@@ -228,7 +254,8 @@ void main(){if(shadow){o=vec4(1.);return;}
  float k=max(0.,dot(n,L)),f=max(0.,dot(n,normalize(vec3(7.,-3.,4.)))),b=max(0.,dot(n,normalize(vec3(0.,-7.,3.)))),l=max(0.,dot(n,normalize(vec3(-7.,-1.,2.))));
  vec3 c=a*(vec3(1.42,1.40,1.38)*k*sh+ao*(vec3(.24,.26,.5)*f+vec3(.2,.21,.32)*b+vec3(.18,.19,.3)*l+vec3(.3,.3,.36)));
  c+=vec3(.07)*pow(max(0.,dot(n,normalize(L+v))),26.)*sh;
- c=1.-exp(-c*1.5);c=pow(c,vec3(1./2.2));c=mix(c,c*c*(3.-2.*c),.3);o=vec4(c,1.);}`;
+ c=1.-exp(-c*1.5);c=pow(c,vec3(1./2.2));c=mix(c,c*c*(3.-2.*c),.3);
+ float fd=1.-vf*soft;o=vec4(c*fd,fd);}`;
 
 /* ───────── small matrix kit ───────── */
 
@@ -260,10 +287,14 @@ const introGone = () => {
 
 /* ───────── one eye on the page ───────── */
 
-export function mountEye(host: HTMLElement, { mode, lift, density }: Options) {
-  const section = host.parentElement!;
-  const anchor = section.querySelector<HTMLElement>("[data-eye]");
-  if (!anchor || !anchor.offsetWidth) return; // no eye here, or hidden at this screen size
+export function mountEye(host: HTMLElement, { mode, lift, density, travel }: Options) {
+  const section = travel ? host.closest<HTMLElement>("[data-journey]")! : host.parentElement!;
+  // travelling threads have two eyes: they unwind from the first and wind onto the last
+  const eyes = [...section.querySelectorAll<HTMLElement>("[data-eye]")].filter((e) => e.offsetWidth);
+  if (!eyes.length) return; // no eye here, or hidden at this screen size
+  const first = eyes[0], second = travel ? eyes.at(-1)! : null;
+  const alone = first === second; // travelling, but the first eye is missing (a video took its place)
+  const goal = travel ? section.querySelector("[data-eye-goal]") : null;
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const canvas = document.createElement("canvas");
   canvas.style.cssText = "position:absolute;inset:0;width:100%;height:100%;display:block";
@@ -274,11 +305,13 @@ export function mountEye(host: HTMLElement, { mode, lift, density }: Options) {
   const still = () => {
     if (dead) return;
     canvas.remove();
-    const a = anchor.getBoundingClientRect(), h = host.getBoundingClientRect(), img = new Image();
-    img.src = "/eye.webp";
-    img.alt = "";
-    img.style.cssText = `position:absolute;max-width:none;mix-blend-mode:multiply;width:${a.width * 1.05}px;left:${a.left - h.left - a.width * 0.025}px;top:${a.top - h.top - a.width * 0.025}px`;
-    host.replaceChildren(img);
+    for (const eye of eyes) {
+      const img = new Image();
+      img.src = "/eye.webp";
+      img.alt = "";
+      img.style.cssText = "display:block;max-width:none;mix-blend-mode:multiply;width:105%;margin:-2.5%";
+      eye.replaceChildren(img);
+    }
   };
 
   const begin = async () => {
@@ -306,7 +339,7 @@ export function mountEye(host: HTMLElement, { mode, lift, density }: Options) {
     { rootMargin: "250px 0px" },
   );
   watch.observe(section);
-  const undo: (() => void)[] = [];
+  const undo: (() => void)[] = [() => eyes.forEach((e) => e.replaceChildren())];
   const on = (t: EventTarget, name: string, fn: (e: never) => void) => {
     t.addEventListener(name, fn as EventListener, { passive: true });
     undo.push(() => t.removeEventListener(name, fn as EventListener));
@@ -324,8 +357,10 @@ export function mountEye(host: HTMLElement, { mode, lift, density }: Options) {
     gl.linkProgram(program);
     if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(program) ?? "link");
     gl.useProgram(program);
+    gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
     const u = (name: string) => gl.getUniformLocation(program, name);
-    const U = { V: u("V"), P: u("P"), G: u("G"), eye: u("eye"), rad: u("rad"), time: u("time"), form: u("form"), wind: u("wind"), ptr: u("ptr"), shadow: u("shadow"), shape: u("shape"), morph: u("morph") };
+    const names = ["V", "P", "G", "eye", "A", "B", "rad", "thin", "keep", "bend", "time", "form", "trip", "above", "ptr", "shadow", "shape", "morph", "soft"] as const;
+    const U = Object.fromEntries(names.map((n) => [n, u(n)])) as Record<(typeof names)[number], WebGLUniformLocation | null>;
 
     gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA32F, made.width, made.height, 0, gl.RGBA, gl.FLOAT, made.data);
@@ -363,43 +398,44 @@ export function mountEye(host: HTMLElement, { mode, lift, density }: Options) {
     gl.uniform1f(u("texel"), 1 / SM);
 
     let count = Math.round(made.count * density), dpr = Math.min(devicePixelRatio || 1, small ? 1.75 : 2);
-    let W = 1, H = 1, cx = 0, cy = 0, scale = 1, changed = true;
+    let W = 1, H = 1, changed = true;
     const measure = () => {
-      const h = host.getBoundingClientRect(), a = anchor!.getBoundingClientRect();
-      W = Math.max(1, h.width);
-      H = Math.max(1, h.height);
-      cx = a.left - h.left + a.width / 2;
-      cy = a.top - h.top + a.width / 2;
-      scale = a.width / EYE;
-      // loose threads fade with distance, so words beside the eye stay easy to read
-      canvas.style.maskImage = `radial-gradient(circle at ${cx}px ${cy}px, #000 ${scale * 3.5}px, rgb(0 0 0 / 0.2) ${scale * 5}px, rgb(0 0 0 / 0.08) ${scale * 9}px)`;
+      W = Math.max(1, host.clientWidth);
+      H = Math.max(1, host.clientHeight);
       canvas.width = Math.round(W * dpr);
       canvas.height = Math.round(H * dpr);
       changed = true;
       play();
     };
+    /** Centre and size of an eye, inside the canvas. */
+    const place = (e: HTMLElement, h: DOMRect) => {
+      const a = e.getBoundingClientRect();
+      return { x: a.left - h.left + a.width / 2, y: a.top - h.top + a.width / 2, s: a.width / EYE };
+    };
     const sizes = new ResizeObserver(measure);
     sizes.observe(host);
-    sizes.observe(anchor!);
+    eyes.forEach((e) => sizes.observe(e));
     undo.push(() => sizes.disconnect());
 
     // the symbol to show and where to look can change at any time through data-shape and data-look
-    const wanted = () => Math.max(0, NAMES.indexOf(anchor!.dataset.shape ?? "t"));
+    const symbol = (e: HTMLElement) => Math.max(0, NAMES.indexOf(e.dataset.shape ?? "t"));
+    const wanted = () => symbol(second ?? first);
     let from = wanted(), to = from, morph = 1;
     const notes = new MutationObserver(() => {
       changed = true;
       play();
     });
-    notes.observe(anchor!, { attributeFilter: ["data-shape", "data-look"] });
+    notes.observe(second ?? first, { attributeFilter: ["data-shape", "data-look"] });
     undo.push(() => notes.disconnect());
 
     const pointer = { x: 0, y: 0, t: -1e9 };
     const gaze = { x: 0, y: 0 };
-    let wander = [0, 0], nextLook = 0, poke = 0, burst = 0, form = 0, age = 0, last = 0, heavy = 0, frames = 0;
+    let active = { x: 0, y: 0, s: 1 };
+    let wander = [0, 0], nextLook = 0, poke = 0, burst = 0, form = 0, trip = -1, age = 0, last = 0, heavy = 0, frames = 0;
     on(window, "pointermove", (e: PointerEvent) => Object.assign(pointer, { x: e.clientX, y: e.clientY, t: performance.now() }));
     on(section, "pointerdown", (e: PointerEvent) => {
       const h = host.getBoundingClientRect();
-      if (Math.hypot(e.clientX - h.left - cx, e.clientY - h.top - cy) < scale * 3.3) burst = 1;
+      if (Math.hypot(e.clientX - h.left - active.x, e.clientY - h.top - active.y) < active.s * 3.3) burst = 1;
     });
     on(canvas, "webglcontextlost", () => still());
 
@@ -410,23 +446,33 @@ export function mountEye(host: HTMLElement, { mode, lift, density }: Options) {
       last = now;
       const h = host.getBoundingClientRect();
 
-      // how much of the eye is woven right now
-      const past = clamp(-h.top / (h.height * 0.9));
+      // how much is wound on: `form` for the opening, `trip` for the way down the page
+      const b = second ? place(second, h) : null, a = b && alone ? { x: b.x, y: -b.s * 12, s: b.s } : place(first, h);
+      let way = 0;
       if (calm) form = 1;
       else if (mode === "load") {
         if (age > 0 || introGone()) age += dt;
-        const t = clamp(age / 3.4);
-        form = (1 - (1 - t) ** 2.2) * (1 - 0.5 * past * past);
+        form = alone ? 1 : 1 - (1 - clamp(age / 3.6)) ** 2;
       } else {
-        const seen = clamp((innerHeight - (h.top + cy - scale * 3.3)) / (innerHeight * 0.42));
+        const seen = clamp((innerHeight - (h.top + a.y - a.s * 3.3)) / (innerHeight * 0.42));
         form += (seen - form) * F(5);
       }
+      if (goal) {
+        const top = section.getBoundingClientRect().top;
+        way = clamp(-top / (goal.getBoundingClientRect().top - top + innerHeight * 0.06));
+        if (calm) way = way > 0.6 ? 1 : 0;
+      } else if (mode === "load" && !calm) way = clamp(-h.top / (h.height * 0.9)) * 0.9;
+      trip = trip < 0 || calm ? way : trip + (way - trip) * F(9);
+      if (Math.abs(way - trip) < 0.0005) trip = way;
+      const onB = !!b && trip > 0.6;
+      active = onB ? b : a;
+      const { x: cx, y: cy } = active;
       const next = wanted();
       if (calm) [from, to, morph] = [next, next, 1];
       else if (morph < 1) morph = Math.min(1, morph + dt * (next === to ? 0.85 : 2));
       else if (next !== to) [from, to, morph] = [to, next, 0];
       burst *= Math.exp(-1.5 * dt);
-      const woven = form * (1 - 0.42 * burst);
+      const woven = onB ? form : form * (1 - 0.42 * burst), gone = onB ? trip * (1 - 0.4 * burst) : trip;
 
       // look at the pointer, or glance around when it rests
       const idle = now - pointer.t > 3500, ex = pointer.x - h.left - cx, ey = pointer.y - h.top - cy;
@@ -436,7 +482,7 @@ export function mountEye(host: HTMLElement, { mode, lift, density }: Options) {
           wander = [Math.random() * 1.3 - 0.65, Math.random() * 0.9 - 0.45];
           nextLook = now + 1300 + Math.random() * 2600;
         }
-        const at = anchor!.dataset.look?.split(",").map(Number);
+        const at = (onB ? second : first)!.dataset.look?.split(",").map(Number);
         [gx, gy] = at ? [at[0] + wander[0] * 0.12, at[1] + wander[1] * 0.12] : wander;
       } else if (!calm) {
         gx = clamp(ex / (innerWidth * 0.5), -1.2, 1.2);
@@ -450,22 +496,32 @@ export function mountEye(host: HTMLElement, { mode, lift, density }: Options) {
       const G = [cY, 0, -sY, 0, sY * sP, cP, cY * sP, 0, sY * cP, -sP, cY * cP, 0, sY * cP * D, -sP * D, cY * cP * D - D, 1];
       poke += ((!calm && !idle ? 1 : 0) - poke) * F(5);
 
+      // the camera faces the eye in use, and slides from one to the other between them
+      const slide = b ? clamp((gone - 0.35) / 0.45) : 0, k = slide * slide * (3 - 2 * slide);
+      const mid = b ? { x: mix(a.x, b.x, k), y: mix(a.y, b.y, k), s: mix(a.s, b.s, k) } : a, scale = mid.s;
+      const spot = (e: typeof a) => [(e.x - mid.x) / scale, (mid.y - e.y) / scale, e.s / scale] as const;
       const near = 0.5, far = 40;
-      const P = [(2 * scale * CAMERA) / W, 0, 0, 0, 0, (2 * scale * CAMERA) / H, 0, 0, 1 - (2 * cx) / W, (2 * cy) / H - 1, -(far + near) / (far - near), -1, 0, 0, (-2 * far * near) / (far - near), 0];
+      const P = [(2 * scale * CAMERA) / W, 0, 0, 0, 0, (2 * scale * CAMERA) / H, 0, 0, 1 - (2 * mid.x) / W, (2 * mid.y) / H - 1, -(far + near) / (far - near), -1, 0, 0, (-2 * far * near) / (far - near), 0];
       const V = look([0, 0, CAMERA], [0, 0, 0]);
       // threads never get thinner than about one screen pixel
-      const thick = Math.max(1, 0.62 / (0.0068 * scale * dpr)) * Math.min(1.5, Math.sqrt((small ? 9000 : 17000) / count));
-
+      gl.uniform1f(U.thin, 0.62 / (scale * dpr));
+      gl.uniform1f(U.rad, Math.min(1.5, Math.sqrt((small ? 9000 : 17000) / count)));
+      gl.uniform3f(U.A, ...spot(a));
+      // on its own, an eye sends its threads off the bottom of the section
+      gl.uniform3f(U.B, ...spot(b ?? { ...a, y: a.y + H + a.s * 8 }));
+      gl.uniform1f(U.above, (Math.max(0, a.y) + a.s * 5) / scale);
+      gl.uniform1f(U.trip, gone);
+      gl.uniform1f(U.keep, small ? 0.07 : 0.16);
+      gl.uniform1f(U.bend, small ? 0.1 : -0.55); // computers: lean in from the edge of the screen
+      gl.uniform1f(U.soft, small ? 0.5 : 0);
       gl.uniformMatrix4fv(U.V, false, V);
       gl.uniformMatrix4fv(U.P, false, P);
       gl.uniformMatrix4fv(U.G, false, G);
-      gl.uniform1f(U.rad, thick);
       gl.uniform1f(U.time, calm ? 0 : now / 1000);
       gl.uniform1f(U.form, woven);
-      gl.uniform1f(U.wind, 1);
-      gl.uniform2i(U.shape, from, to);
+      gl.uniform3i(U.shape, symbol(first), from, to);
       gl.uniform1f(U.morph, morph);
-      gl.uniform4f(U.ptr, ex / scale - G[12], -ey / scale - G[13], poke, 0);
+      gl.uniform4f(U.ptr, ex / active.s - G[12], -ey / active.s - G[13], poke, 0);
 
       gl.activeTexture(gl.TEXTURE1);
       gl.bindTexture(gl.TEXTURE_2D, null);
@@ -479,9 +535,11 @@ export function mountEye(host: HTMLElement, { mode, lift, density }: Options) {
       gl.bindFramebuffer(gl.FRAMEBUFFER, null);
       gl.viewport(0, 0, canvas.width, canvas.height);
       gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+      gl.enable(gl.BLEND);
       gl.uniform1i(U.shadow, 0);
       gl.uniform3f(U.eye, 0, 0, CAMERA);
       gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, K * 2, count);
+      gl.disable(gl.BLEND);
 
       // slower machines: fewer pixels first, then fewer threads
       if (raw < 200 && ++frames && raw > 24) heavy++;

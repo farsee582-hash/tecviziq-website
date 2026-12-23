@@ -16,7 +16,7 @@ export function PageHero({ eyebrow, title, intro, children, eye = true, lift = 0
         </div>
         {eye && (
           <div className="mt-12 h-[52vw] lg:mt-0 lg:h-auto">
-            <div data-eye data-shape={shape} className="mx-auto aspect-square w-[88vw] lg:absolute lg:right-[-7rem] lg:top-1/2 lg:w-[min(46vw,640px)] lg:-translate-y-1/2" />
+            <div data-eye data-shape={shape} className="mx-auto aspect-square w-[88vw] lg:absolute lg:right-[calc(2.5vw-clamp(0px,(100vw-80rem)/2,7rem))] lg:top-1/2 lg:w-[min(43vw,600px)] lg:-translate-y-1/2" />
           </div>
         )}
       </Container>

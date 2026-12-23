@@ -16,7 +16,7 @@ export function RotatingWord({ words, interval = 2600, className = "" }: { words
   }, [words.length, interval]);
 
   return (
-    <span className="relative inline-grid overflow-hidden whitespace-nowrap pb-[0.08em] align-bottom">
+    <span className="relative inline-grid overflow-hidden whitespace-nowrap -mb-[0.22em] align-baseline">
       <span className="sr-only">{words[0]}</span>
       {words.map((w, i) => {
         const state = i === index ? "translate-y-0 opacity-100" : i === (index - 1 + words.length) % words.length ? "-translate-y-full opacity-0" : "translate-y-full opacity-0";
@@ -24,7 +24,7 @@ export function RotatingWord({ words, interval = 2600, className = "" }: { words
           <span
             key={w}
             aria-hidden="true"
-            className={`col-start-1 row-start-1 transition-[transform,opacity] duration-700 ease-[cubic-bezier(0.2,0.7,0.2,1)] ${state} ${className}`}
+            className={`col-start-1 row-start-1 pb-[0.22em] transition-[transform,opacity] duration-700 ease-[cubic-bezier(0.2,0.7,0.2,1)] ${state} ${className}`}
           >
             {w}
           </span>
