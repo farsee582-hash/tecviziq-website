@@ -39,7 +39,7 @@ export function ChatsPanel({ chats, enquiries, ready, visionOn, openId, setOpenI
   ];
   const q = query.trim().toLowerCase();
   const shown = filters.find((f) => f.id === filter)!.list.filter((c) => !q || [chatTitle(c, leadOf(c)), ...c.messages.map((m) => m.text)].join(" ").toLowerCase().includes(q));
-  // Newest answer first: if it came from the website text, the AI is not connected or has run out of credit.
+  // Newest answer first: if it came from the website text, paid AI is off or could not be reached.
   const simple = chats[0]?.messages.findLast((m) => m.role === "vision")?.basic;
 
   return (
@@ -54,7 +54,7 @@ export function ChatsPanel({ chats, enquiries, ready, visionOn, openId, setOpenI
       {openId && <p role="status" className="mt-5 rounded-xl border border-line bg-bg p-4 text-sm text-fg">That chat was deleted.</p>}
       {!ready && <p role="alert" className="mt-5 rounded-xl border border-line bg-bg p-4 text-sm text-fg">Private storage is not connected yet, so Vision cannot answer or save chats.</p>}
       {!visionOn && <p role="status" className="mt-5 rounded-xl border border-line bg-bg p-4 text-sm text-fg">Vision is switched off, so visitors do not see it. Turn it on in Vision settings.</p>}
-      {simple && <p role="alert" className="mt-5 rounded-xl border border-line bg-bg p-4 text-sm text-fg">Vision could not reach the AI for its latest answer and used the website text instead. If this continues, check the AI credit in your Vercel account under AI Gateway.</p>}
+      {simple && <p role="status" className="mt-5 rounded-xl border border-line bg-bg p-4 text-sm text-fg">Vision is giving its free answers, taken from your website text. Paid AI is off or could not be reached.</p>}
 
       <div className="mt-6 flex flex-wrap items-center gap-2" role="group" aria-label="Filter chats">
         {filters.map((f) => (

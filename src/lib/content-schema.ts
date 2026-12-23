@@ -103,7 +103,7 @@ export const sections: Section[] = [
     id: "vision", group: "Settings", title: "Vision chatbot", intro: "Vision answers visitors using your services, projects, contact details and the notes below. Read the conversations under Chats.",
     fields: [
       { key: "on", label: "Show Vision on the website", type: "toggle" },
-      { key: "greeting", label: "First message", type: "area", required: true, max: 300 },
+      { key: "greeting", label: "First message", type: "area", required: true, max: 300, hint: "In English. Arabic, Malayalam and Hindi have their own fixed versions of this and the questions below." },
       { key: "starters", label: "Questions to suggest, one per line", type: "lines", required: true, max: 4 },
       { key: "knowledge", label: "Extra notes for Vision", type: "area", max: 6000, hint: "Prices, offers, delivery times, common questions and answers. Vision may tell visitors anything you write here, so leave out private information." },
     ],

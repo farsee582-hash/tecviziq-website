@@ -1,4 +1,6 @@
 import type { Project, Service } from "./site";
+import { basicReplyIntl } from "./vision-basic-intl";
+import { langOf } from "./vision-lang";
 
 type Reply = { text: string; suggestions: string[]; contact: boolean };
 type Facts = {
@@ -22,6 +24,9 @@ const SERVICE_WORDS: Record<string, RegExp> = {
  * always gets something useful and a way to reach the team.
  */
 export function basicReply(message: string, { services, contact, home, about }: Facts, projects: Project[]): Reply {
+  const lang = langOf(message);
+  if (lang && lang !== "en") return basicReplyIntl(lang, message, services, contact, about.name, projects);
+
   const m = message.toLowerCase();
   const has = (r: RegExp) => r.test(m);
   const ways = `WhatsApp: [${contact.phone}](https://wa.me/${contact.whatsapp})\nEmail: [${contact.email}](mailto:${contact.email})`;

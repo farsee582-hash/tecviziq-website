@@ -18,12 +18,16 @@ const LIMIT = 25;
 const fail = (error: string, status: number) => Response.json({ type: "error", error } satisfies ChatEvent, { status });
 
 /**
- * How Vision reaches Claude, in this order:
+ * Paid AI is OFF unless VISION_PAID_AI is exactly "yes". The owner must never be charged without choosing it,
+ * so a key, a card or credit on the account is not enough to start using it.
+ *
+ * How Vision reaches Claude once it is on, in this order:
  *   ANTHROPIC_API_KEY   straight to Anthropic, billed to that account
  *   Vercel AI Gateway   billed to the Vercel team; Vercel signs each request itself, so there is no key to keep
  * VISION_MODEL picks another model, for example claude-haiku-5-5 (cheapest).
  */
 function connect(request: Request) {
+  if (process.env.VISION_PAID_AI !== "yes") return null;
   const model = process.env.VISION_MODEL || "claude-opus-5-6";
   const options = { maxRetries: 1, timeout: 45_000 };
   if (process.env.ANTHROPIC_API_KEY) return { client: new Anthropic(options), model, direct: true };
