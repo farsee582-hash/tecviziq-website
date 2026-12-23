@@ -122,6 +122,7 @@ body {
   initial-value: 0px;
 }
 .intro[data-done] {
+  pointer-events: none; /* taps reach the website as soon as it starts to open */
   --reveal: -22vmax; /* closed until the opening starts */
   -webkit-mask-image: radial-gradient(circle at 50% 50%, transparent var(--reveal), #000 calc(var(--reveal) + 22vmax));
   mask-image: radial-gradient(circle at 50% 50%, transparent var(--reveal), #000 calc(var(--reveal) + 22vmax));

@@ -1,20 +1,32 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { VisionMark } from "./VisionMark";
 
-const VisionPanel = dynamic(() => import("./VisionPanel").then((m) => m.VisionPanel), { ssr: false });
+const loadPanel = () => import("./VisionPanel").then((m) => m.VisionPanel);
+const VisionPanel = dynamic(loadPanel, { ssr: false });
 
 export type VisionText = { greeting: string; starters: string[] };
 
-/** The round Vision button. The chat window itself is only downloaded when it is opened. */
+/** The round Vision button. The chat window is fetched quietly once the page has loaded, so a tap opens it at once. */
 export function Vision(text: VisionText) {
   const [open, setOpen] = useState(false);
   const button = useRef<HTMLButtonElement>(null);
   const close = useCallback((refocus = true) => {
     setOpen(false);
     if (refocus) button.current?.focus({ preventScroll: true });
+  }, []);
+  useEffect(() => {
+    let timer: ReturnType<typeof setTimeout>;
+    // If this fails (weak signal), opening the chat simply tries again.
+    const later = () => { timer = setTimeout(() => loadPanel().catch(() => {}), 300); };
+    if (document.readyState === "complete") later();
+    else window.addEventListener("load", later, { once: true });
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener("load", later);
+    };
   }, []);
   return (
     <>

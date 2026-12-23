@@ -18,6 +18,7 @@ import { MARK_PIECES } from "./Logo";
  *    then the progress line finishes once the page has loaded, and the loader fades out.
  * It leaves after about 5.8 s (once the page has loaded) and gives up after 7.5 s on slow
  * connections. Without JavaScript a CSS fallback hides it after 8 s.
+ * On phones the same animation plays at double speed, so visitors reach the site sooner.
  * Shown once per browser session; skipped for reduced-motion users (see introSkipScript).
  */
 
@@ -45,6 +46,18 @@ export function IntroLoader() {
       sessionStorage.setItem("tvq-intro", "1");
     } catch {}
 
+    // Phones: same animation, twice as fast, counting the part that already played before this code ran.
+    const animations = () => rootRef.current?.getAnimations({ subtree: true }) ?? [];
+    const phone = matchMedia("(max-width: 639px)").matches;
+    const speed = phone ? 2 : 1;
+    let played = 0;
+    if (phone) {
+      for (const a of animations()) {
+        played = Math.max(played, Number(a.currentTime) || 0);
+        a.playbackRate = speed;
+      }
+    }
+
     const start = performance.now();
     let loaded = false;
     let shown = 0;
@@ -61,7 +74,7 @@ export function IntroLoader() {
     // A plain interval (not requestAnimationFrame) so the exit still happens in a background tab.
     const timer = setInterval(() => {
       const now = performance.now();
-      const t = now - start;
+      const t = played + (now - start) * speed;
       const done = (loaded && t >= MIN_MS) || t >= MAX_MS;
       // Climb evenly with the animation (holding at 95% if the page is still loading), then finish.
       const target = done ? 100 : Math.min(95, (t / MIN_MS) * 100);
@@ -72,8 +85,9 @@ export function IntroLoader() {
 
       if (shown === 100) {
         if (!finishedAt) finishedAt = now;
-        if (now - finishedAt > 180) {
+        if (now - finishedAt > 180 / speed) {
           rootRef.current?.setAttribute("data-done", "");
+          if (phone) for (const a of animations()) a.playbackRate = speed;
           clearInterval(timer);
         }
       }

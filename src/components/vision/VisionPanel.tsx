@@ -96,7 +96,7 @@ export function VisionPanel({ greeting, starters, onClose }: VisionText & { onCl
     let finished = false;
     const onEvent = (e: ChatEvent) => {
       if (control.signal.aborted) return;
-      if (e.type === "start") show([], e.id);
+      if (e.type === "start") show(answer ? [{ role: "vision", text: answer }] : [], e.id);
       else if (e.type === "text") show([{ role: "vision", text: (answer += e.text) }]);
       else {
         finished = true;
