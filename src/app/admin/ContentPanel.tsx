@@ -93,6 +93,14 @@ function OneField({ field: f, value, onChange, upload }: { field: FieldDef; valu
       </div>
     );
   }
+  if (f.type === "toggle") {
+    return (
+      <label className="flex min-h-11 items-center gap-3 text-sm font-medium text-fg">
+        <input type="checkbox" checked={value === true} onChange={(e) => onChange(e.target.checked)} className="h-5 w-5 accent-burgundy" />
+        {f.label}
+      </label>
+    );
+  }
   if (f.type === "lines") {
     const lines = value as string[];
     return <Field label={f.label} hint={f.hint} value={lines.join("\n")} max={3000} rows={Math.min(10, Math.max(3, lines.length + 1))} onChange={(v) => onChange(v.split("\n"))} />;

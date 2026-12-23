@@ -4,7 +4,7 @@ export type EnquiryStatus = (typeof STATUSES)[number];
 export type Enquiry = {
   id: string;
   createdAt: string;
-  source: "contact" | "brief";
+  source: "contact" | "brief" | "chat";
   name: string;
   email: string;
   phone: string;
@@ -15,4 +15,5 @@ export type Enquiry = {
   message: string;
   status: EnquiryStatus;
   note: string;
+  chatId?: string; // the Vision chat it came from
 };

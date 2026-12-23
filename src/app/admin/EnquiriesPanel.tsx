@@ -27,12 +27,11 @@ export function download(name: string, body: string, type: string) {
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
 
-export function EnquiriesPanel({ enquiries, ready, setDirty }: { enquiries: Enquiry[]; ready: boolean; setDirty: (dirty: boolean) => void }) {
+export function EnquiriesPanel({ enquiries, ready, setDirty, openId, setOpenId, hasChat, openChat }: { enquiries: Enquiry[]; ready: boolean; setDirty: (dirty: boolean) => void; openId: string | null; setOpenId: (id: string | null) => void; hasChat: (id: string) => boolean; openChat: (id: string) => void }) {
   const [filter, setFilter] = useState<EnquiryStatus | "all">("all");
   const [query, setQuery] = useState("");
-  const [openId, setOpenId] = useState<string | null>(null);
   const open = enquiries.find((e) => e.id === openId);
-  if (open) return <Detail key={open.id} enquiry={open} setDirty={setDirty} onClose={() => { setDirty(false); setOpenId(null); window.scrollTo(0, 0); }} />;
+  if (open) return <Detail key={open.id} enquiry={open} setDirty={setDirty} onOpenChat={open.chatId && hasChat(open.chatId) ? () => openChat(open.chatId!) : undefined} onClose={() => { setDirty(false); setOpenId(null); window.scrollTo(0, 0); }} />;
 
   const q = query.trim().toLowerCase();
   const shown = enquiries.filter((e) => (filter === "all" || e.status === filter) && (!q || [e.name, e.email, e.phone, e.company, e.message].join(" ").toLowerCase().includes(q)));
@@ -60,7 +59,7 @@ export function EnquiriesPanel({ enquiries, ready, setDirty }: { enquiries: Enqu
       {shown.length === 0 ? (
         <div className="mt-6 rounded-2xl border border-dashed border-fg/25 bg-bg px-6 py-14 text-center">
           <p className="text-lg text-fg">{enquiries.length ? "Nothing matches" : "No enquiries yet"}</p>
-          <p className="mx-auto mt-2 max-w-md text-sm text-muted">{enquiries.length ? "Try another status or search." : "Messages from the contact form and the brief builder will appear here."}</p>
+          <p className="mx-auto mt-2 max-w-md text-sm text-muted">{enquiries.length ? "Try another status or search." : "Messages from the contact form, the brief builder and Vision will appear here."}</p>
         </div>
       ) : (
         <ul className="mt-6 divide-y divide-line overflow-hidden rounded-2xl border border-line bg-bg">
@@ -82,7 +81,7 @@ export function EnquiriesPanel({ enquiries, ready, setDirty }: { enquiries: Enqu
   );
 }
 
-function Detail({ enquiry: e, setDirty, onClose }: { enquiry: Enquiry; setDirty: (dirty: boolean) => void; onClose: () => void }) {
+function Detail({ enquiry: e, setDirty, onClose, onOpenChat }: { enquiry: Enquiry; setDirty: (dirty: boolean) => void; onClose: () => void; onOpenChat?: () => void }) {
   const [status, setStatus] = useState(e.status);
   const [note, setNote] = useState(e.note);
   const [message, setMessage] = useState("");
@@ -112,6 +111,7 @@ function Detail({ enquiry: e, setDirty, onClose }: { enquiry: Enquiry; setDirty:
       <div className="mt-5 flex flex-wrap gap-3">
         {e.email && <a className={primaryClass} href={`mailto:${e.email}?subject=${encodeURIComponent("Your enquiry to Tecviziq")}`}>Reply by email</a>}
         {digits.length >= 8 && <a className={quietClass} target="_blank" rel="noopener noreferrer" href={`https://wa.me/${digits}?text=${hello}`}>Reply on WhatsApp</a>}
+        {onOpenChat && <button type="button" className={quietClass} onClick={onOpenChat}>Read the chat</button>}
       </div>
       {e.source === "brief" && <p className="mt-4 text-sm text-muted">This visitor used the brief builder, which does not ask for contact details. Look for the same message in WhatsApp.</p>}
 

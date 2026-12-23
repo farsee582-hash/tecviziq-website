@@ -3,6 +3,7 @@
 import { randomUUID } from "node:crypto";
 import { refresh, updateTag } from "next/cache";
 import { headers } from "next/headers";
+import { deleteChat as removeChat, markChatSeen } from "@/lib/chat-store";
 import { cleanSection, sections, type SavedContent } from "@/lib/content-schema";
 import { CONTENT_TAG } from "@/lib/content";
 import { deleteEnquiry as removeEnquiry, updateEnquiry } from "@/lib/enquiry-store";
@@ -159,11 +160,28 @@ export async function saveSection(id: string, value: unknown): Promise<Result> {
   return { ok: true };
 }
 
-/** Everything except enquiries, which have their own export. */
+/** Everything except enquiries and chats, which have their own downloads. */
 export async function getBackup(): Promise<{ savedAt: string; works: WorksData; content: SavedContent } | null> {
   if (!(await isAdmin())) return null;
   const [works, content] = await Promise.all([readWorks(), readContent()]);
   return { savedAt: new Date().toISOString(), works, content };
+}
+
+/* ───────── Chats with Vision ───────── */
+
+/** Marks a chat as read up to the message shown on screen. */
+export async function openChat(id: string, at: string): Promise<Result> {
+  if (!(await isAdmin())) return SIGNED_OUT;
+  await markChatSeen(id, text(at, 30));
+  refresh();
+  return { ok: true };
+}
+
+export async function deleteChat(id: string): Promise<Result> {
+  if (!(await isAdmin())) return SIGNED_OUT;
+  await removeChat(id);
+  refresh();
+  return { ok: true };
 }
 
 /* ───────── Enquiries ───────── */

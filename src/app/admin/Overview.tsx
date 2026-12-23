@@ -1,14 +1,16 @@
 "use client";
 
+import type { AdminChat } from "@/lib/chat-types";
 import type { SavedContent } from "@/lib/content-schema";
 import type { Enquiry } from "@/lib/enquiry-types";
 import { services } from "@/lib/site";
 import type { Work } from "@/lib/work-types";
+import { chatTitle } from "./ChatsPanel";
 import { statusName, titleOf, when } from "./EnquiriesPanel";
 
 const month = (iso: string) => new Intl.DateTimeFormat("en-CA", { year: "numeric", month: "2-digit", timeZone: "Asia/Dubai" }).format(new Date(iso));
 
-export function Overview({ enquiries, works, content, now, go }: { enquiries: Enquiry[]; works: Work[]; content: SavedContent; now: string; go: (tab: string) => void }) {
+export function Overview({ enquiries, chats, works, content, now, go, openChat }: { enquiries: Enquiry[]; chats: AdminChat[]; openChat: (id: string) => void; works: Work[]; content: SavedContent; now: string; go: (tab: string) => void }) {
   const thisMonth = enquiries.filter((e) => month(e.createdAt) === month(now)).length;
   const numbers = [
     { label: "New enquiries", value: enquiries.filter((e) => e.status === "new").length, tab: "enquiries" },
@@ -67,6 +69,21 @@ export function Overview({ enquiries, works, content, now, go }: { enquiries: En
               </li>
             ))}
           </ul>
+        </section>
+        <section className="rounded-2xl border border-line bg-bg p-5 sm:p-6 xl:col-span-2">
+          <h2 className="text-lg font-medium text-fg">Latest chats with Vision</h2>
+          {chats.length === 0 ? <p className="mt-3 text-sm text-muted">None yet. They will appear here when a visitor asks Vision something.</p> : (
+            <ul className="mt-3 divide-y divide-line">
+              {chats.slice(0, 5).map((c) => (
+                <li key={c.id}>
+                  <button type="button" onClick={() => openChat(c.id)} className="flex min-h-12 w-full items-baseline justify-between gap-4 py-3 text-left text-sm hover:text-burgundy">
+                    <span className="min-w-0"><span dir="auto" className="block truncate font-medium text-fg">{chatTitle(c, enquiries.find((e) => e.chatId === c.id))}</span><span className="text-muted">{when(c.updatedAt)}</span></span>
+                    {c.unread && <span className="font-semibold text-burgundy">Unread</span>}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
         </section>
         {left.length > 0 && (
           <section className="rounded-2xl border border-line bg-bg p-5 sm:p-6 xl:col-span-2">

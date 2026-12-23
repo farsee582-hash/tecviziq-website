@@ -9,7 +9,7 @@ import type { Media } from "./work-types";
 export type Field = {
   key: string;
   label: string;
-  type: "text" | "area" | "lines" | "email" | "phone" | "url" | "image" | "video" | "list";
+  type: "text" | "area" | "lines" | "email" | "phone" | "url" | "image" | "video" | "toggle" | "list";
   required?: boolean;
   max?: number; // characters, or items for "lines" and "list"
   hint?: string;
@@ -100,6 +100,15 @@ export const sections: Section[] = [
     ],
   },
   {
+    id: "vision", group: "Settings", title: "Vision chatbot", intro: "Vision answers visitors using your services, projects, contact details and the notes below. Read the conversations under Chats.",
+    fields: [
+      { key: "on", label: "Show Vision on the website", type: "toggle" },
+      { key: "greeting", label: "First message", type: "area", required: true, max: 300 },
+      { key: "starters", label: "Questions to suggest, one per line", type: "lines", required: true, max: 4 },
+      { key: "knowledge", label: "Extra notes for Vision", type: "area", max: 6000, hint: "Prices, offers, delivery times, common questions and answers. Vision may tell visitors anything you write here, so leave out private information." },
+    ],
+  },
+  {
     id: "seo", group: "Settings", title: "Google search text", intro: "The title and description Google can show for each page.",
     fields: [...seoFields("home", "Home"), ...seoFields("services", "Services"), ...seoFields("work", "Work"), ...seoFields("about", "About"), ...seoFields("contact", "Contact")],
   },
@@ -148,6 +157,12 @@ export const defaults = {
     facebook: "",
     youtube: "",
   },
+  vision: {
+    on: true,
+    greeting: "Hi, I'm Vision, Tecviziq's AI assistant. Ask me anything about our services or your project, and I'll suggest what could work for you.",
+    starters: ["What services do you offer?", "I need more customers", "I need a new website", "Show me your work"],
+    knowledge: "",
+  },
   seo: {
     homeTitle: "Tecviziq | Digital Marketing, Content, Web & Production in the UAE",
     homeText: site.description,
@@ -163,6 +178,7 @@ export const defaults = {
   privacy: {
     items: [
       { title: "What we collect", text: "When you send the contact form, we save your name, email, message and anything else you choose to add, such as your phone number, company, services and budget. If you use the brief builder, we save the options you picked." },
+      { title: "Chat with Vision", text: "Vision is an AI assistant. When you chat with it, we save the conversation so we can improve our answers and follow up on your questions, and the Tecviziq team can read it. Your messages are processed by AI service providers, Anthropic and Vercel, to write the replies. Please do not share passwords, card numbers or other sensitive details in the chat." },
       { title: "Why we collect it", text: "We use these details to reply to you and prepare a proposal. We do not sell them." },
       { title: "Cookies and advertising", text: "This website uses the Meta Pixel, which tells us and Meta which pages are visited and when someone contacts us. It helps us measure and improve our advertising. You can limit this in your browser and in your Facebook and Instagram ad settings." },
       { title: "Services we use", text: "The website and the enquiries sent through it are stored with Vercel, our hosting provider. If you message us on WhatsApp, WhatsApp's own privacy policy also applies." },
@@ -195,7 +211,10 @@ export function cleanSection(section: Pick<Section, "fields">, input: unknown, c
     const text = typeof raw === "string" ? raw.trim() : "";
     let empty = !text;
     if (f.type === "text" || f.type === "area") value[f.key] = text.slice(0, f.max ?? 500);
-    else if (f.type === "email") {
+    else if (f.type === "toggle") {
+      value[f.key] = raw === true;
+      empty = false;
+    } else if (f.type === "email") {
       if (text && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(text)) return { error: `${f.label}: this does not look like an email address.` };
       value[f.key] = text.slice(0, 200);
     } else if (f.type === "phone") {

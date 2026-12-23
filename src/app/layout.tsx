@@ -8,6 +8,7 @@ import { Header } from "@/components/Header";
 import { IntroLoader, introSkipScript } from "@/components/IntroLoader";
 import { SiteOnly } from "@/components/SiteOnly";
 import { SiteDetails } from "@/components/SiteDetails";
+import { Vision } from "@/components/vision/Vision";
 import { getContent } from "@/lib/content";
 import { site } from "@/lib/site";
 import "./globals.css";
@@ -70,7 +71,7 @@ export const viewport: Viewport = {
 };
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
-  const { contact } = await getContent();
+  const { contact, vision } = await getContent();
   return (
     <html lang="en" suppressHydrationWarning className={`${poppins.variable} ${unbounded.variable} ${jetbrains.variable} antialiased`}>
       <body className="flex min-h-screen flex-col">
@@ -93,7 +94,8 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
           </SiteOnly>
           <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: await businessJsonLd() }} />
           <SiteOnly>
-            <FloatingWhatsApp />
+            <FloatingWhatsApp raised={vision.on} />
+            {vision.on && <Vision greeting={vision.greeting} starters={vision.starters} />}
             <Cursor />
             <Analytics />
           </SiteOnly>

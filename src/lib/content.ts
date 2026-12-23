@@ -36,6 +36,7 @@ export async function getContent() {
     logos: pick("logos").items,
     privacy: pick("privacy").items,
     seo: pick("seo"),
+    vision: pick("vision"),
     contact,
     socials,
     services,
