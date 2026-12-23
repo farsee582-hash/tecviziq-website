@@ -1,9 +1,8 @@
 import { getContent } from "@/lib/content";
 import { site, whatsappLink } from "@/lib/site";
-import { Brackets } from "./Brackets";
 import { GhostButton, PrimaryButton, WhatsAppIcon } from "./Buttons";
 import { Container } from "./Section";
-import { Reveal } from "./Reveal";
+import { ThreadEye } from "./ThreadEye";
 
 export async function CtaBand({
   title = "Have a project in mind?",
@@ -14,11 +13,9 @@ export async function CtaBand({
 }) {
   const { contact } = await getContent();
   return (
-    <section className="py-24 sm:py-32">
-      <Container>
-        <Reveal className="spotlight grain relative overflow-hidden rounded-3xl border border-line bg-surface px-6 py-16 text-center sm:px-16 sm:py-24">
-          <div aria-hidden="true" className="absolute left-1/2 top-1/2 h-[520px] w-[520px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-blush blur-[120px]" />
-          <Brackets size={22} className="absolute inset-5" />
+    <section className="relative overflow-hidden pt-24 sm:pt-36">
+        <ThreadEye mode="scroll" lift={0.7} density={0.8} />
+        <Container className="relative text-center">
           <div className="relative">
             <p className="font-mono text-[11px] uppercase tracking-[0.28em] text-bronze">{site.tagline}</p>
             <h2 className="mx-auto mt-6 max-w-3xl font-display text-4xl font-medium leading-[1.05] tracking-tight text-fg sm:text-6xl">
@@ -32,8 +29,11 @@ export async function CtaBand({
               <GhostButton href="/contact">Send a brief</GhostButton>
             </div>
           </div>
-        </Reveal>
-      </Container>
+          {/* the eye rises from the bottom edge, looking up at the question */}
+          <div className="mt-14 h-[62vw] sm:h-[min(44vw,520px)]">
+            <div data-eye className="mx-auto aspect-square w-[92vw] max-w-none sm:w-[min(66vw,780px)] max-sm:-ml-[calc((92vw-100%)/2)]" />
+          </div>
+        </Container>
     </section>
   );
 }

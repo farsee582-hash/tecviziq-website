@@ -34,13 +34,13 @@ export default async function ContactPage() {
               <div className="relative space-y-8">
                 <div>
                   <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-bronze">WhatsApp</p>
-                  <a href={whatsappLink(contact.whatsapp)} target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex items-center gap-2 font-display text-xl text-fg hover:text-burgundy">
+                  <a href={whatsappLink(contact.whatsapp)} target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex items-center gap-2 font-display text-xl text-fg hover:text-bronze">
                     <WhatsAppIcon className="h-5 w-5" /> {contact.phone}
                   </a>
                 </div>
                 <div>
                   <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-bronze">Email</p>
-                  <a href={`mailto:${contact.email}`} className="mt-2 block break-words font-display text-xl text-fg hover:text-burgundy">
+                  <a href={`mailto:${contact.email}`} className="mt-2 block break-words font-display text-xl text-fg hover:text-bronze">
                     {contact.email}
                   </a>
                 </div>

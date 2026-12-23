@@ -36,7 +36,7 @@ export default async function ServicePage(props: PageProps<"/services/[slug]">) 
 
   return (
     <>
-      <PageHero eyebrow={`Service ${service.number}`} title={service.title} intro={service.intro}>
+      <PageHero shape={slug} eyebrow={`Service ${service.number}`} title={service.title} intro={service.intro}>
         <ul className="mt-10 flex flex-wrap gap-2">
           {service.tools.map((t) => (
             <li key={t} className="rounded-full border border-line bg-surface/60 px-4 py-1.5 font-mono text-xs text-cream/80">

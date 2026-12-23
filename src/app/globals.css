@@ -6,7 +6,7 @@
   --color-bg: #ffffff;           /* page background */
   --color-surface: #f6f6fb;      /* raised sections and cards */
   --color-surface-2: #ececf6;    /* hover state */
-  --color-fg: #0e0d33;           /* headings, primary buttons (deep navy-black) */
+  --color-fg: #2c2a7e;           /* headings, primary buttons (logo navy) */
   --color-cream: #2b2a45;        /* body text */
   --color-muted: #5f5e7a;        /* secondary text */
   --color-burgundy: #2c2a7e;     /* brand primary: logo navy (name kept so existing classes still work) */
@@ -16,7 +16,7 @@
   --color-line: rgb(44 42 126 / 0.12);
 
   --font-sans: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-unbounded), var(--font-poppins), sans-serif;
+  --font-display: var(--font-poppins), ui-sans-serif, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, monospace;
 
   --animate-glow: glow 9s ease-in-out infinite alternate;
@@ -70,6 +70,12 @@ body {
   color: #fff;
 }
 
+/* Headlines: Poppins, tight, as in the logo. The admin keeps its calmer spacing. */
+#main .font-display {
+  font-weight: 600;
+  letter-spacing: -0.045em;
+}
+
 /* Faint technical grid used behind heroes */
 .bg-grid {
   background-image:
@@ -90,7 +96,7 @@ body {
 }
 
 .text-gradient {
-  background: linear-gradient(100deg, var(--color-burgundy) 0%, #3b39a6 45%, var(--color-bronze) 100%);
+  background: linear-gradient(100deg, #4a47c9 0%, #6b69e8 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -270,6 +276,33 @@ body {
 }
 .cursor-ring[data-down="true"] > span { transform: scale(0.8); }
 
+/* Over a project the ring becomes a looking eye. */
+.cursor-ring > span { display: grid; place-items: center; color: var(--color-fg); }
+.cursor-ring svg { opacity: 0; transition: opacity 0.25s; }
+.cursor-ring[data-eye="true"] > span { transform: scale(2); background-color: rgb(255 255 255 / 0.94); border-color: transparent; }
+.cursor-ring[data-eye="true"] svg { opacity: 1; }
+
+/* ───────── Vision: ways of seeing used across the site ───────── */
+/* Headings and numbers pull into focus, like a lens finding its subject. */
+.reveal.focus-pull {
+  filter: blur(14px);
+  transform: scale(1.03);
+  transform-origin: left center;
+  transition-property: opacity, transform, filter;
+}
+.reveal.focus-pull.is-visible { filter: none; transform: none; }
+/* Pictures open like an eyelid. */
+.reveal .eyelid {
+  clip-path: ellipse(56% 1.5% at 50% 50%);
+  transition: clip-path 1.3s cubic-bezier(0.6, 0, 0.15, 1) 0.15s;
+}
+.reveal.is-visible .eyelid { clip-path: ellipse(76% 76% at 50% 50%); }
+.eye-glyph { animation: eye-blink 6s linear infinite; }
+@keyframes eye-blink {
+  0%, 94%, 100% { transform: scaleY(1); }
+  97% { transform: scaleY(0.08); }
+}
+
 /* ───────── Spotlight: soft peach glow that follows the mouse ───────── */
 .spotlight { position: relative; isolation: isolate; }
 .spotlight::before {
@@ -293,5 +326,6 @@ body {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
-  .reveal { opacity: 1; transform: none; }
+  .reveal, .reveal.focus-pull { opacity: 1; transform: none; filter: none; }
+  .reveal .eyelid { clip-path: none; }
 }

@@ -1,18 +1,17 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { Brackets } from "@/components/Brackets";
 import { GhostButton, PrimaryButton } from "@/components/Buttons";
-import { HeroCanvas } from "@/components/HeroCanvas";
 import { CtaBand } from "@/components/CtaBand";
 import { MouseQ } from "@/components/Logo";
 import { ProjectCard } from "@/components/ProjectCard";
+import { EyeGlyph } from "@/components/EyeGlyph";
 import { Reveal } from "@/components/Reveal";
 import { Container, SectionHeading } from "@/components/Section";
+import { ServicesVision } from "@/components/ServicesVision";
 import { StatusTicker } from "@/components/StatusTicker";
 import { BriefBuilder } from "@/components/BriefBuilder";
 import { CountUp } from "@/components/CountUp";
-import { HoverVideo } from "@/components/HoverVideo";
 import { RotatingWord } from "@/components/RotatingWord";
+import { ThreadEye } from "@/components/ThreadEye";
 import { WorkStrip } from "@/components/WorkStrip";
 import { getProjects } from "@/lib/projects";
 import { ClientLogos, Reviews } from "@/components/Trust";
@@ -42,7 +41,7 @@ export default function Home() {
 async function Hero() {
   const { home, services } = await getContent();
   return (
-    <section className="grain relative flex min-h-[100svh] items-center overflow-hidden pb-20 pt-32">
+    <section className="relative overflow-hidden pb-10 pt-[4.5rem] max-lg:pt-28">
       {home.video ? (
         <>
           <video
@@ -59,36 +58,34 @@ async function Hero() {
           <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-bg via-bg/80 to-bg/30" />
         </>
       ) : (
-        <HeroCanvas className="absolute inset-0 h-full w-full" />
+        <ThreadEye />
       )}
-      <div aria-hidden="true" className="bg-grid absolute inset-0" />
-      <div aria-hidden="true" className="animate-glow absolute left-[8%] top-[12%] h-[560px] w-[560px] rounded-full bg-blush blur-[140px]" />
-      <div aria-hidden="true" className="animate-glow absolute bottom-[-10%] right-[2%] h-[420px] w-[520px] rounded-full bg-bronze/15 blur-[140px] [animation-delay:-4s]" />
 
-      <Container className="relative">
-        <div className="relative mx-auto max-w-6xl px-2 py-10 sm:px-10 sm:py-16">
-          <Brackets size={26} className="absolute inset-0 hidden sm:block" />
-
+      <Container className="relative flex min-h-[calc(100svh-7rem)] flex-col lg:justify-end">
+        {/* where the thread eye sits: under the words on phones, beside them on computers */}
+        {!home.video && (
+          <div
+            data-eye
+            className="order-2 mx-auto mt-10 aspect-square w-[92vw] max-w-[560px] shrink-0 lg:absolute lg:right-[min(-6vw,calc((100vw-80rem)/-2-5vw))] lg:top-[calc(50%-1rem)] lg:mt-0 lg:w-[min(54vw,86svh,880px)] lg:max-w-none lg:-translate-y-1/2"
+          />
+        )}
+        <div className="relative lg:w-[50%]">
           <StatusTicker items={[...services.map((s) => s.status + "..."), "Building brands..."]} />
 
-          <h1 className="mt-8 font-display text-[13vw] font-medium leading-[0.95] tracking-tighter text-fg sm:text-7xl lg:text-[104px]">
-            {home.line1}
+          <h1 className="mt-6 font-display text-[11.3vw] font-medium leading-[1] text-fg sm:text-7xl lg:text-[min(5vw,12svh,90px)]">
+            <span className="lg:whitespace-nowrap">{home.line1}</span>
             <br />
-            {home.line2} <RotatingWord words={home.words} className="text-gradient" />
+            {home.line2} <RotatingWord words={home.words} className="text-gradient pr-[0.06em]" />
           </h1>
 
-          <div className="mt-10 grid gap-10 lg:grid-cols-12 lg:items-end">
-            <p className="max-w-xl text-lg leading-relaxed text-muted lg:col-span-7">
-              {home.intro}
-            </p>
-            <div className="flex flex-col gap-3 sm:flex-row lg:col-span-5 lg:justify-end">
-              <PrimaryButton href="/contact">Start a project</PrimaryButton>
-              <GhostButton href="/work">See our work</GhostButton>
-            </div>
+          <p className="mt-7 max-w-md text-base leading-relaxed text-muted sm:text-lg">{home.intro}</p>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <PrimaryButton href="/contact">Start a project</PrimaryButton>
+            <GhostButton href="/work">See our work</GhostButton>
           </div>
         </div>
 
-        <div className="mt-6 flex items-center justify-between px-2 font-mono text-[11px] uppercase tracking-[0.25em] text-muted sm:px-10">
+        <div className="order-3 relative mt-10 flex items-center gap-8 font-mono text-[11px] uppercase tracking-[0.25em] text-muted">
           <span>{site.tagline}</span>
           <a href="#services" className="hidden items-center gap-3 transition-colors hover:text-fg sm:flex">
             Scroll
@@ -109,7 +106,7 @@ function Marquee() {
         {row.map((w, i) => (
           <span key={i} className="flex items-center gap-10 font-display text-xl text-fg/70 sm:text-2xl">
             {w}
-            <span className="h-2 w-2 rotate-45 bg-bronze" />
+            <EyeGlyph className="h-4 w-6 text-bronze" delay={-(i * 1.7) % 6} />
           </span>
         ))}
       </div>
@@ -120,7 +117,7 @@ function Marquee() {
 async function Services() {
   const { services } = await getContent();
   return (
-    <section id="services" className="scroll-mt-20 py-24 sm:py-32">
+    <section id="services" className="scroll-mt-20 pt-24 sm:pt-32">
       <Container>
         <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
           <SectionHeading
@@ -138,45 +135,10 @@ async function Services() {
             <GhostButton href="/services">All services</GhostButton>
           </Reveal>
         </div>
-
-        <div className="mt-16 grid gap-px overflow-hidden rounded-3xl border border-line bg-line md:grid-cols-2">
-          {services.map((s, i) => (
-            <Reveal key={s.slug} delay={i * 80} className="bg-bg md:last:odd:col-span-2">
-              <Link href={`/services/${s.slug}`} className="spotlight group relative flex h-full flex-col overflow-hidden p-8 transition-colors duration-500 hover:bg-surface-2 sm:p-12">
-                {s.video && (
-                  // -z-10 keeps the clip behind the card text (the card is its own stacking context)
-                  <div aria-hidden="true" className="absolute inset-0 -z-10">
-                    <HoverVideo src={s.video} />
-                    <div className="pointer-events-none absolute inset-0 bg-bg/75 opacity-0 transition-opacity duration-700 group-hover:opacity-100" />
-                  </div>
-                )}
-                <Brackets className="absolute inset-5 opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-                <div className="flex items-start justify-between">
-                  <span className="font-mono text-sm text-bronze">{s.number}</span>
-                  <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-muted opacity-0 transition-opacity duration-500 group-hover:opacity-100">
-                    {s.status}...
-                  </span>
-                </div>
-                <h3 className="mt-12 font-display text-2xl text-fg sm:text-4xl">{s.title}</h3>
-                <p className="mt-4 max-w-md leading-relaxed text-muted">{s.short}</p>
-                <ul className="mt-8 flex flex-wrap gap-2">
-                  {s.deliverables.slice(0, 3).map((d) => (
-                    <li key={d} className="rounded-full border border-line px-3 py-1 text-xs text-cream/80">
-                      {d}
-                    </li>
-                  ))}
-                </ul>
-                <span className="mt-10 inline-flex items-center gap-2 text-sm text-fg">
-                  Explore
-                  <svg viewBox="0 0 16 16" className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" fill="none" aria-hidden="true">
-                    <path d="M2 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                </span>
-              </Link>
-            </Reveal>
-          ))}
-        </div>
       </Container>
+      <ServicesVision
+        items={services.map(({ slug, number, title, status, short, deliverables, video }) => ({ slug, number, title, status, short, deliverables, video: video ?? null }))}
+      />
     </section>
   );
 }
@@ -188,7 +150,7 @@ async function Stats() {
       <Container>
         <dl className="grid grid-cols-2 gap-y-12 lg:grid-cols-4">
           {home.stats.map((s, i) => (
-            <Reveal key={i} delay={i * 80} className="border-l border-line pl-6">
+            <Reveal key={i} delay={i * 80} className="focus-pull border-l border-line pl-6">
               <dd className="font-display text-3xl font-medium text-fg sm:text-6xl">
                 <CountUp value={s.value} />
               </dd>
@@ -232,13 +194,15 @@ async function Work() {
 async function Process() {
   const { home } = await getContent();
   return (
-    <section className="relative overflow-hidden py-24 sm:py-32">
-      <div aria-hidden="true" className="absolute right-[-15%] top-1/3 h-[480px] w-[480px] rounded-full bg-blush/80 blur-[140px]" />
+    <section className="relative overflow-hidden py-24 sm:py-32 lg:pt-40">
+      {/* computers only: an eye peeking over the steps, looking down at them */}
+      <ThreadEye mode="scroll" lift={-0.6} density={0.7} />
       <Container className="relative">
+        <div data-eye className="absolute -top-24 right-10 hidden aspect-square w-[440px] lg:block" />
         <SectionHeading eyebrow="How we work" title="A clear process, no surprises." />
-        <ol className="mt-16 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+        <ol className="relative mt-16 grid gap-6 md:grid-cols-2 lg:mt-44 lg:grid-cols-4">
           {home.steps.map((p, i) => (
-            <Reveal as="li" key={p.step} delay={i * 100} className="spotlight relative rounded-2xl border border-line bg-surface/70 p-7 backdrop-blur">
+            <Reveal as="li" key={p.step} delay={i * 100} className="spotlight relative rounded-2xl border border-line bg-bg p-7">
               <span className="font-mono text-sm text-bronze">{p.step}</span>
               <h3 className="mt-8 font-display text-xl text-fg">{p.title}</h3>
               <p className="mt-3 text-sm leading-relaxed text-muted">{p.text}</p>

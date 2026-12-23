@@ -8,7 +8,8 @@ export function ProjectCard({ project, index, large = false }: { project: Projec
   return (
     <Link href={`/work/${project.slug}`} className="group block">
       <div
-        className={`grain relative overflow-hidden rounded-2xl border border-line bg-surface ${large ? "aspect-[16/10]" : "aspect-[4/3]"}`}
+        data-cursor="eye"
+        className={`eyelid grain relative overflow-hidden rounded-2xl border border-line bg-surface ${large ? "aspect-[16/10]" : "aspect-[4/3]"}`}
       >
         <div
           aria-hidden="true"
@@ -45,7 +46,7 @@ export function ProjectCard({ project, index, large = false }: { project: Projec
       <div className="mt-5 flex items-start justify-between gap-6">
         <div>
           <p className="text-xs uppercase tracking-[0.2em] text-bronze">{project.concept ? `Concept · ${project.client}` : project.client}</p>
-          <h3 className="mt-2 font-display text-lg leading-snug text-fg transition-colors group-hover:text-burgundy sm:text-xl">
+          <h3 className="mt-2 font-display text-lg leading-snug text-fg transition-colors group-hover:text-bronze sm:text-xl">
             {project.title}
           </h3>
         </div>

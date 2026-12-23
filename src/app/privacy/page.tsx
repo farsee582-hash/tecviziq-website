@@ -13,7 +13,7 @@ export default async function PrivacyPage() {
   const { privacy, contact } = await getContent();
   return (
     <>
-      <PageHero eyebrow="Privacy" title="Privacy policy" intro="How we handle the details you share with us." />
+      <PageHero eye={false} eyebrow="Privacy" title="Privacy policy" intro="How we handle the details you share with us." />
       <section className="pb-24 sm:pb-32">
         <Container>
           <div className="max-w-2xl space-y-12">

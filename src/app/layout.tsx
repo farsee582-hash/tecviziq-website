@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { JetBrains_Mono, Poppins, Unbounded } from "next/font/google";
+import { JetBrains_Mono, Poppins } from "next/font/google";
 import { Analytics } from "@/components/Analytics";
 import { Cursor } from "@/components/Cursor";
 import { FloatingWhatsApp } from "@/components/FloatingWhatsApp";
@@ -14,7 +14,6 @@ import { site } from "@/lib/site";
 import "./globals.css";
 
 const poppins = Poppins({ variable: "--font-poppins", subsets: ["latin"], weight: ["300", "400", "500", "600"] });
-const unbounded = Unbounded({ variable: "--font-unbounded", subsets: ["latin"], weight: ["400", "500", "600"] });
 const jetbrains = JetBrains_Mono({ variable: "--font-jetbrains", subsets: ["latin"], weight: ["400", "500"] });
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -73,7 +72,7 @@ export const viewport: Viewport = {
 export default async function RootLayout({ children }: LayoutProps<"/">) {
   const { contact, vision } = await getContent();
   return (
-    <html lang="en" suppressHydrationWarning className={`${poppins.variable} ${unbounded.variable} ${jetbrains.variable} antialiased`}>
+    <html lang="en" suppressHydrationWarning className={`${poppins.variable} ${jetbrains.variable} antialiased`}>
       <body className="flex min-h-screen flex-col">
         <SiteDetails whatsapp={contact.whatsapp} email={contact.email}>
           <SiteOnly>

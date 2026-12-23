@@ -56,7 +56,7 @@ export function Header() {
             href={whatsappLink(whatsapp)}
             target="_blank"
             rel="noopener noreferrer"
-            className="rounded-full border border-bronze/50 px-5 py-2.5 text-sm text-fg transition-colors hover:border-fg hover:bg-fg hover:text-bg"
+            className="rounded-full border border-bronze/50 bg-bg px-5 py-2.5 text-sm text-fg transition-colors hover:border-fg hover:bg-fg hover:text-bg"
           >
             Start a project
           </a>

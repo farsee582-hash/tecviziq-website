@@ -1,23 +1,22 @@
 import Link from "next/link";
 import { Brackets } from "@/components/Brackets";
 import { GhostButton, PrimaryButton } from "@/components/Buttons";
-import { MouseQ } from "@/components/Logo";
 import { Container } from "@/components/Section";
+import { ThreadEye } from "@/components/ThreadEye";
 import { StatusTicker } from "@/components/StatusTicker";
 import { services } from "@/lib/site";
 
 export default function NotFound() {
   return (
     <section className="grain relative flex min-h-[90vh] items-center overflow-hidden pb-20 pt-32">
-      <div aria-hidden="true" className="bg-grid absolute inset-0" />
-      <div aria-hidden="true" className="animate-glow absolute left-1/3 top-1/4 h-[480px] w-[480px] rounded-full bg-blush blur-[140px]" />
+      <ThreadEye density={0.6} />
       <Container className="relative">
         <div className="relative mx-auto max-w-3xl px-6 py-14 text-center sm:px-12">
           <Brackets size={22} className="absolute inset-0" />
 
-          <div aria-hidden="true" className="flex items-center justify-center gap-[0.08em] font-display text-[28vw] font-semibold leading-none tracking-tighter text-fg/10 sm:text-[180px]">
+          <div aria-hidden="true" className="flex items-center justify-center gap-[0.08em] font-display text-[28vw] font-semibold leading-none tracking-tighter text-fg sm:text-[180px]">
             4
-            <MouseQ className="animate-wiggle h-[0.78em] w-[0.6em] text-burgundy/70" />
+            <span data-eye className="block h-[0.86em] w-[0.86em]" />
             4
           </div>
 
@@ -25,7 +24,7 @@ export default function NotFound() {
             <StatusTicker items={["Searching the archive...", "Checking the brief...", "Asking the editor...", "Page not found..."]} />
           </div>
 
-          <h1 className="mt-6 font-display text-4xl text-fg sm:text-6xl">This page went off-brief.</h1>
+          <h1 className="mt-6 font-display text-4xl text-fg sm:text-5xl">This page went <span className="whitespace-nowrap">off-brief.</span></h1>
           <p className="mx-auto mt-5 max-w-md text-muted">It doesn&apos;t exist, or it moved. Here&apos;s where you might have been heading.</p>
 
           <div className="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
