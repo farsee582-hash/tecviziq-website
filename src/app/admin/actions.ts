@@ -10,7 +10,7 @@ import { deleteEnquiry as removeEnquiry, updateEnquiry } from "@/lib/enquiry-sto
 import { STATUSES, type EnquiryStatus } from "@/lib/enquiry-types";
 import { checkPassword, endSession, isAdmin, startSession } from "@/lib/admin-auth";
 import { WORKS_TAG } from "@/lib/projects";
-import { projects as concepts, services } from "@/lib/site";
+import { biProject, projects as concepts, services } from "@/lib/site";
 import type { Media, Work, WorkInput, WorksData } from "@/lib/work-types";
 import { cleanMedia, deleteMedia, readContent, readWorks, storageReady, writeContent, writeWorks } from "@/lib/works-store";
 
@@ -51,7 +51,7 @@ const filesOf = (w: Work) => [w.cover, w.before, w.after, ...w.media].flatMap((m
 
 function makeSlug(title: string, works: Work[]) {
   const base = title.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60) || "project";
-  const taken = new Set([...works, ...concepts].map((w) => w.slug));
+  const taken = new Set([...works, biProject, ...concepts].map((w) => w.slug));
   let slug = base;
   for (let i = 2; taken.has(slug); i++) slug = `${base}-${i}`;
   return slug;

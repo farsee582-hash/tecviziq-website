@@ -33,7 +33,7 @@ export function ProjectCard({ project, index, large = false }: { project: Projec
           </span>
         )}
         {project.concept && (
-          <span className="absolute right-5 top-4 rounded-full border border-bronze/40 bg-bg/70 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.2em] text-bronze backdrop-blur">
+          <span className={`absolute right-5 top-4 rounded-full border border-bronze/40 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.2em] text-bronze ${project.cover ? "bg-bg/90 max-sm:hidden" : "bg-bg/70 backdrop-blur"}`}>
             Concept
           </span>
         )}

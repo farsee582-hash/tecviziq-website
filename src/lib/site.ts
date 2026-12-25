@@ -219,6 +219,26 @@ export type Project = {
   beforeAfter?: { before: string; after: string; caption?: string };
 };
 
+// Our own interactive BI demo, with invented data. It has its own page in app/work/one-dashboard-four-views
+// and stays under Work even when the concept projects below are switched off.
+export const biProject: Project = {
+  slug: "one-dashboard-four-views",
+  client: "Sales team",
+  title: "One dashboard, four views",
+  category: "Business Intelligence",
+  services: ["Business Intelligence"],
+  year: "2026",
+  concept: true,
+  summary: "One set of sales numbers, rearranged for each person who needs them. Pick a role and watch the data move.",
+  challenge:
+    "A sales team keeps a year of customer visits in one long sheet. The Vice President, the regional managers and the account managers each need a different answer from it, so each of them ends up building their own report.",
+  approach:
+    "Start with the question each person asks, then give each one a single screen that answers it. Every screen reads the same numbers, so a healthy total can be followed down to the region, the team and the person behind it.",
+  focus: [],
+  accent: "#2c2a7e",
+  cover: { url: "/work/bi-cover.webp", type: "image", width: 1600, height: 1200 },
+};
+
 // These are CONCEPT projects that show how Tecviziq would approach a brief.
 // They make no claims about real clients or results. Real projects are added in /admin.
 export const projects: Project[] = [

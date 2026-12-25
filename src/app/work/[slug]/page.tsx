@@ -9,12 +9,14 @@ import { Container, Eyebrow } from "@/components/Section";
 import { ProjectGallery } from "@/components/ProjectGallery";
 import { ProjectMedia } from "@/components/ProjectMedia";
 import { getProjects } from "@/lib/projects";
+import { biProject } from "@/lib/site";
 
 // Pages are built in full before they are served, so unknown addresses return a real 404.
 export const ensureStatic = "navigation";
 
 export async function generateStaticParams() {
-  return (await getProjects()).map((p) => ({ slug: p.slug }));
+  // The BI demo has a page of its own.
+  return (await getProjects()).filter((p) => p.slug !== biProject.slug).map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata(props: PageProps<"/work/[slug]">): Promise<Metadata> {

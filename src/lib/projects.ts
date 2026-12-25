@@ -1,6 +1,6 @@
 import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
-import { projects as concepts, type Project } from "./site";
+import { biProject, projects as concepts, type Project } from "./site";
 import type { Work } from "./work-types";
 import { readWorks } from "./works-store";
 
@@ -25,7 +25,7 @@ const toProject = (w: Work): Project => ({
 });
 
 /**
- * Everything shown under Work: published uploads first, then the concept projects
+ * Everything shown under Work: published uploads first, then the BI demo and the concept projects
  * from site.ts (unless they are switched off in /admin). Cached until a work is saved.
  */
 export async function getProjects(): Promise<Project[]> {
@@ -34,5 +34,5 @@ export async function getProjects(): Promise<Project[]> {
   cacheLife("max");
   const { works, showConcepts } = await readWorks();
   const live = works.filter((w) => w.published).map(toProject);
-  return live.length && !showConcepts ? live : [...live, ...concepts];
+  return live.length && !showConcepts ? [...live, biProject] : [...live, biProject, ...concepts];
 }
