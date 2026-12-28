@@ -23,6 +23,8 @@
   -webkit-backdrop-filter: blur(22px) saturate(170%);
   backdrop-filter: blur(22px) saturate(170%);
 }
+/* the header: one sheet of glass from edge to edge */
+.glass-bar { border-bottom: 1px solid rgb(255 255 255 / 0.08); background: rgb(9 9 18 / 0.5); -webkit-backdrop-filter: blur(40px) saturate(160%); backdrop-filter: blur(40px) saturate(160%); }
 .glass-link { transition: border-color 0.4s, background-color 0.4s; }
 .glass-link:hover { border-color: rgb(161 158 255 / 0.6); background-color: rgb(138 135 255 / 0.09); }
 
@@ -43,26 +45,26 @@
   html:not(.intro-seen) body:has(.intro:not([data-done])) :is(.rise > span, .fade) { animation-play-state: paused; }
   /* then the page arrives through the t: the film settles, the menu drops in, the words rise */
   html:not(.intro-seen) body:has(.intro[data-done]) {
-    --in: 1.05s;
+    --in: 0.3s;
     .rise > span { animation-delay: calc(var(--in) + var(--d, 0.1s)); }
     .fade { animation-delay: calc(var(--in) + var(--d, 0.6s)); }
     .hero-film { animation: arrive 2.9s cubic-bezier(0.45, 0, 0.2, 1) both; }
-    .ask { animation: turn 6s linear infinite, appear 0.6s ease calc(var(--in) + 0.7s) both; }
-    a.site-ui { animation: appear 0.6s ease calc(var(--in) + 0.7s) both; }
+    .ask { animation: turn 6s linear infinite, appear 0.6s ease calc(var(--in) + 0.9s) both; }
+    a.site-ui { animation: appear 0.6s ease calc(var(--in) + 0.9s) both; }
     .site-ui > header { animation: drop 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--in) + 0.1s) both; }
   }
-  @media (max-width: 639px) { html:not(.intro-seen) body:has(.intro[data-done]) { --in: 0.65s; .hero-film { animation: arrive-phone 2.1s cubic-bezier(0.45, 0, 0.2, 1) both; } } }
+  @media (max-width: 639px) { html:not(.intro-seen) body:has(.intro[data-done]) { --in: 0.1s; .hero-film { animation: arrive-phone 2.1s cubic-bezier(0.45, 0, 0.2, 1) both; } } }
 }
 /* the film starts behind the window, then moves to its place */
-@keyframes arrive { from { transform: translateX(-21%) scale(1.5); } 40% { transform: translateX(-17%) scale(1.3); } }
-@keyframes arrive-phone { from { transform: translateY(17%) scale(1.35); } 40% { transform: translateY(13%) scale(1.2); } }
+@keyframes arrive { from { transform: translateX(-28%) scale(1.4); } 40% { transform: translateX(-25%) scale(1.25); } }
+@keyframes arrive-phone { from { transform: translateY(21%) scale(1.3); } 40% { transform: translateY(19%) scale(1.2); } }
 @keyframes appear { from { opacity: 0; } }
 @keyframes drop { from { opacity: 0; transform: translateY(-120%); } }
 @keyframes rise { from { transform: translateY(110%); } }
 @keyframes fade { from { opacity: 0; transform: translateY(16px); } }
-.hero-film { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; -webkit-mask-image: linear-gradient(#000 62%, transparent); mask-image: linear-gradient(#000 62%, transparent); }
+.hero-film { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: url(/media/hero-angles.webp) center / cover; -webkit-mask-image: linear-gradient(#000 76%, transparent); mask-image: linear-gradient(#000 76%, transparent); }
 
-@media (max-width: 767px) { .hero-film { top: -13svh; -webkit-mask-image: linear-gradient(#000 46%, transparent 66%); mask-image: linear-gradient(#000 46%, transparent 66%); } }
+@media (max-width: 767px) { .hero-film { top: -13svh; background-image: url(/media/hero-angles-phone.webp); -webkit-mask-image: linear-gradient(#000 56%, transparent 70%); mask-image: linear-gradient(#000 56%, transparent 70%); } }
 
 
 

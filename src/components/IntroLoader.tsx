@@ -96,19 +96,23 @@ export function IntroLoader() {
     let finishedAt = 0;
     let stopFlight = () => {};
 
+    // The film waits at its first frame, so it is ready and moving when the visitor flies in.
+    const film = document.querySelector<HTMLVideoElement>("[data-hero]");
+    film?.pause();
+
     const onLoad = () => {
       Promise.race([document.fonts?.ready ?? Promise.resolve(), new Promise((r) => setTimeout(r, 800))]).then(() => {
         loaded = true;
       });
     };
-    if (document.readyState === "complete") onLoad();
-    else window.addEventListener("load", onLoad, { once: true });
+    // Only what the first screen needs: not the pictures further down the page.
+    onLoad();
 
     // A plain interval (not requestAnimationFrame) so the exit still happens in a background tab.
     const timer = setInterval(() => {
       const now = performance.now();
       const t = played + (now - start) * speed;
-      const done = (loaded && t >= MIN_MS) || t >= MAX_MS;
+      const done = (loaded && (!film || film.readyState >= 3) && t >= MIN_MS) || t >= MAX_MS;
       // Climb evenly with the animation (holding at 95% if the page is still loading), then finish.
       const target = done ? 100 : Math.min(95, (t / MIN_MS) * 100);
       shown += (target - shown) * (done ? 0.3 : 0.25);
@@ -119,6 +123,10 @@ export function IntroLoader() {
       if (shown === 100) {
         if (!finishedAt) finishedAt = now;
         if (now - finishedAt > 180 / speed) {
+          if (film) {
+            film.currentTime = 0;
+            film.play().catch(() => {});
+          }
           // Measured before the page reacts, so the window starts exactly where the t is.
           if (rootRef.current) stopFlight = flyThrough(rootRef.current, phone ? 1300 : 1900);
           rootRef.current?.setAttribute("data-done", "");
@@ -130,7 +138,7 @@ export function IntroLoader() {
     return () => {
       clearInterval(timer);
       stopFlight();
-      window.removeEventListener("load", onLoad);
+      film?.play().catch(() => {});
     };
   }, []);
 

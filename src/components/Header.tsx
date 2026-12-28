@@ -39,7 +39,8 @@ export function Header() {
         </a>
       </nav>
 
-      <header className="glass-dark fixed inset-x-3 top-3 z-50 mx-auto flex h-16 max-w-[1360px] items-center justify-between rounded-2xl pe-2.5 ps-4 sm:inset-x-6 sm:ps-6">
+      <header className="glass-bar fixed inset-x-0 top-0 z-50">
+        <div className="wrap relative flex h-16 items-center justify-between md:h-[72px]">
         <Logo />
         <nav aria-label="Main" className="absolute left-1/2 hidden -translate-x-1/2 gap-1 md:flex">
           {nav.map((item) => {
@@ -56,6 +57,7 @@ export function Header() {
           <span className={`absolute left-3 right-3 h-px bg-white transition-all duration-300 ${open ? "top-1/2 rotate-45" : "top-[18px]"}`} />
           <span className={`absolute left-3 right-3 h-px bg-white transition-all duration-300 ${open ? "top-1/2 -rotate-45" : "top-[26px]"}`} />
         </button>
+        </div>
       </header>
     </div>
   );

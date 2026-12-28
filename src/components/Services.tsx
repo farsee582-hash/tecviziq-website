@@ -44,7 +44,7 @@ export function Services({ items }: { items: ServiceItem[] }) {
       <video src={s.video} autoPlay muted loop playsInline aria-hidden="true" className={className} />
     ) : (
       // eslint-disable-next-line @next/next/no-img-element
-      <img src={`/media/${s.slug}.webp`} alt="" width={900} height={900} className={className} />
+      <img src={`/media/${s.slug}.webp`} alt="" loading="lazy" width={900} height={900} className={className} />
     );
   const current = items[now.at];
 
@@ -95,7 +95,7 @@ export function Services({ items }: { items: ServiceItem[] }) {
           {items.map((s, i) => (
             <button key={s.slug} type="button" aria-label={s.title} aria-pressed={i === now.at} onClick={() => pick(i)} className={`glass aspect-square overflow-hidden rounded-2xl transition-opacity duration-300 ${i === now.at ? "border-bronze!" : "opacity-60"}`}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={`/media/${s.slug}.webp`} alt="" width={900} height={900} className="h-full w-full scale-110 object-cover" />
+              <img src={`/media/${s.slug}.webp`} alt="" loading="lazy" width={900} height={900} className="h-full w-full scale-110 object-cover" />
             </button>
           ))}
         </div>

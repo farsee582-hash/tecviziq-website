@@ -9,6 +9,7 @@ export function Showreel({ src, small, poster }: { src: string; small?: string; 
   const video = useRef<HTMLVideoElement>(null);
   const stopped = useRef(false); // paused by the visitor
   const [playing, setPlaying] = useState(false);
+  const [near, setNear] = useState(false); // the still picture waits until the visitor comes closer
 
   useEffect(() => {
     const v = video.current!;
@@ -18,7 +19,9 @@ export function Showreel({ src, small, poster }: { src: string; small?: string; 
       else v.pause();
     }, { threshold: 0.2 });
     io.observe(v);
-    return () => io.disconnect();
+    const soon = new IntersectionObserver(([e]) => e.isIntersecting && setNear(true), { rootMargin: "120% 0px" });
+    soon.observe(v);
+    return () => { io.disconnect(); soon.disconnect(); };
   }, []);
 
   const toggle = () => {
@@ -32,7 +35,7 @@ export function Showreel({ src, small, poster }: { src: string; small?: string; 
     <div data-grow-in className="glass relative mx-auto max-w-[1720px] rounded-[1.75rem] p-2 sm:rounded-[2.25rem] sm:p-3">
       <video
         ref={video}
-        poster={poster}
+        poster={near ? poster : undefined}
         muted
         loop
         playsInline

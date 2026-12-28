@@ -46,11 +46,11 @@ export default async function Home() {
     <div data-home>
       <HomeMotion />
 
-      {/* opening: the camera travels around the mark */}
+      {/* opening: the mark turns from one angle to the next */}
       <section className="relative flex min-h-svh items-end overflow-hidden">
-        <video data-hero className="hero-film" poster="/media/hero.webp" autoPlay muted loop playsInline aria-hidden="true">
-          <source src="/media/hero.mp4" type="video/mp4" media="(min-width: 768px)" />
-          <source src="/media/hero-phone.mp4" type="video/mp4" />
+        <video data-hero className="hero-film" preload="auto" autoPlay muted loop playsInline aria-hidden="true">
+          <source src="/media/hero-angles.mp4" type="video/mp4" media="(min-width: 768px)" />
+          <source src="/media/hero-angles-phone.mp4" type="video/mp4" />
         </video>
         <Container className="relative flex flex-col gap-8 pb-28 sm:gap-10 lg:flex-row lg:items-end lg:justify-between">
           <div>
