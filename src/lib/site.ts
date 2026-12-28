@@ -206,6 +206,7 @@ export type Project = {
   services: string[];
   year: string;
   concept: boolean; // true = sample concept, not a real client project
+  label?: string; // shown instead of "Concept"
   summary: string;
   challenge: string;
   approach: string;
@@ -229,6 +230,7 @@ export const biProject: Project = {
   services: ["Business Intelligence"],
   year: "2026",
   concept: true,
+  label: "Interactive demo",
   summary: "One set of sales numbers, rearranged for each person who needs them. Pick a role and watch the data move.",
   challenge:
     "A sales team keeps a year of customer visits in one long sheet. The Vice President, the regional managers and the account managers each need a different answer from it, so each of them ends up building their own report.",

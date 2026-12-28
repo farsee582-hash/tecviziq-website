@@ -7,36 +7,29 @@ const arrow = (
   </svg>
 );
 
-export function PrimaryButton({ href, children, external }: { href: string; children: ReactNode; external?: boolean }) {
-  const cls =
-    "group inline-flex items-center justify-center gap-3 rounded-full bg-fg px-6 py-3.5 text-sm font-medium text-bg transition-all duration-300 hover:bg-burgundy-bright hover:shadow-[0_12px_30px_-12px_rgb(74_71_201/0.55)]";
+const shape = "group inline-flex items-center justify-center gap-2.5 rounded-full px-5 py-3.5 sm:gap-3 sm:px-6 text-sm font-medium";
+type Props = { href: string; children: ReactNode; external?: boolean; className?: string };
+
+function Button({ href, children, external, className }: Props) {
   return external ? (
-    <a href={href} target="_blank" rel="noopener noreferrer" className={cls}>
+    <a href={href} target="_blank" rel="noopener noreferrer" className={className}>
       {children}
       {arrow}
     </a>
   ) : (
-    <Link href={href} className={cls}>
+    <Link href={href} className={className}>
       {children}
       {arrow}
     </Link>
   );
 }
 
-export function GhostButton({ href, children, external }: { href: string; children: ReactNode; external?: boolean }) {
-  const cls =
-    "group inline-flex items-center justify-center gap-3 rounded-full border border-bronze/50 bg-bg px-6 py-3.5 text-sm font-medium text-fg transition-colors duration-300 hover:border-fg hover:bg-surface";
-  return external ? (
-    <a href={href} target="_blank" rel="noopener noreferrer" className={cls}>
-      {children}
-      {arrow}
-    </a>
-  ) : (
-    <Link href={href} className={cls}>
-      {children}
-      {arrow}
-    </Link>
-  );
+export function PrimaryButton({ className = "", ...p }: Props) {
+  return <Button {...p} className={`${shape} bg-white text-bg transition-colors duration-300 hover:bg-[#c9c8ff] ${className}`} />;
+}
+
+export function GhostButton({ className = "", ...p }: Props) {
+  return <Button {...p} className={`${shape} glass glass-link text-white ${className}`} />;
 }
 
 export function WhatsAppIcon({ className = "h-4 w-4" }: { className?: string }) {

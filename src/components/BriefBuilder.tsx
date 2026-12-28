@@ -5,7 +5,6 @@ import { useRef, useState } from "react";
 import { sendEnquiry } from "@/lib/send-enquiry";
 import { services, whatsappLink } from "@/lib/site";
 import { trackLead } from "@/lib/track";
-import { Brackets } from "./Brackets";
 import { WhatsAppIcon } from "./Buttons";
 import { useSiteDetails } from "./SiteDetails";
 
@@ -36,7 +35,7 @@ export function BriefBuilder() {
 
   const chip = (on: boolean) =>
     `rounded-full border px-5 py-3 text-sm transition-all duration-300 ${
-      on ? "border-fg bg-fg text-bg" : "border-line bg-bg text-cream/80 hover:-translate-y-0.5 hover:border-bronze"
+      on ? "border-white bg-white text-bg" : "border-white/20 bg-white/6 text-white hover:border-bronze hover:bg-white/12"
     }`;
 
   const reset = () => {
@@ -47,23 +46,21 @@ export function BriefBuilder() {
   };
 
   return (
-    <div className="spotlight grain relative overflow-hidden rounded-3xl border border-line bg-surface p-6 sm:p-12">
-      <Brackets size={20} className="absolute inset-5" />
-
+    <div className="spotlight glass overflow-hidden rounded-[2rem] p-6 sm:p-12">
       {/* progress */}
       <div className="relative flex items-center gap-3">
         {[0, 1, 2, 3].map((i) => (
-          <span key={i} className={`h-1 flex-1 rounded-full transition-colors duration-500 ${i <= step ? "bg-burgundy" : "bg-line"}`} />
+          <span key={i} className={`h-1 flex-1 rounded-full transition-colors duration-500 ${i <= step ? "bg-bronze" : "bg-line"}`} />
         ))}
-        <span className="ml-2 font-mono text-[11px] uppercase tracking-[0.25em] text-bronze">
-          {step < 3 ? `0${step + 1} / 03` : "Ready"}
+        <span className="ml-2 text-sm tabular-nums text-muted">
+          {step < 3 ? `${step + 1} of 3` : "Ready"}
         </span>
       </div>
 
       <div className="relative mt-10 min-h-[220px]" aria-live="polite">
         {step < 3 ? (
           <div key={step} className="animate-step">
-            <h3 className="font-display text-2xl text-fg sm:text-4xl">{steps[step].q}</h3>
+            <h3 className="h2">{steps[step].q}</h3>
             <p className="mt-2 text-sm text-muted">{steps[step].hint}</p>
 
             <div className="mt-8 flex flex-wrap gap-2">
@@ -107,7 +104,7 @@ export function BriefBuilder() {
                   type="button"
                   disabled={need.length === 0}
                   onClick={() => setStep(1)}
-                  className="rounded-full bg-fg px-6 py-3 text-sm font-medium text-bg transition-all hover:bg-burgundy disabled:cursor-not-allowed disabled:opacity-30"
+                  className="rounded-full bg-white px-6 py-3 text-sm font-medium text-bg transition-colors hover:bg-[#c9c8ff] disabled:cursor-not-allowed disabled:opacity-30"
                 >
                   Next →
                 </button>
@@ -116,9 +113,9 @@ export function BriefBuilder() {
           </div>
         ) : (
           <div className="animate-step">
-            <h3 className="font-display text-2xl text-fg sm:text-4xl">Your brief is ready.</h3>
+            <h3 className="h2">Your brief is ready.</h3>
             <p className="mt-2 text-sm text-muted">This is what we&apos;ll receive on WhatsApp. You can add to it before sending.</p>
-            <pre className="mt-6 whitespace-pre-wrap rounded-2xl border border-line bg-bg p-5 font-sans text-sm leading-relaxed text-cream">{message}</pre>
+            <pre className="mt-6 whitespace-pre-wrap rounded-2xl border border-line bg-black/25 p-5 font-sans text-sm leading-relaxed text-cream">{message}</pre>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
               <a
                 href={whatsappLink(whatsapp, message)}
@@ -131,7 +128,7 @@ export function BriefBuilder() {
                   // WhatsApp opens either way, so a failed save must not get in the visitor's way.
                   sendEnquiry({ source: "brief", services: need, budget, timing: when }).catch(() => {});
                 }}
-                className="inline-flex items-center justify-center gap-3 rounded-full bg-fg px-7 py-4 text-sm font-medium text-bg transition-all hover:bg-burgundy hover:shadow-[0_12px_30px_-12px_rgb(108_21_30/0.55)]"
+                className="inline-flex items-center justify-center gap-3 rounded-full bg-fg px-7 py-4 text-sm font-medium text-bg transition-colors hover:bg-[#c9c8ff]"
               >
                 <WhatsAppIcon /> Send on WhatsApp
               </a>

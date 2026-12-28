@@ -1,10 +1,9 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { EyeGlyph } from "./EyeGlyph";
 
 /**
- * Bronze ring that trails the mouse and grows over links and buttons.
+ * Light ring that trails the mouse and grows over links and buttons.
  * Also feeds the pointer position to any `.spotlight` element for the soft glow.
  * Mouse and trackpad only: touch screens and reduced-motion users never see it.
  * The normal cursor stays visible, so nothing about clicking changes.
@@ -52,7 +51,6 @@ export function Cursor() {
       }
       const hot = (e.target as HTMLElement | null)?.closest?.("a, button, [role='button'], input, textarea, label");
       el.dataset.hover = hot ? "true" : "false";
-      el.dataset.eye = (e.target as HTMLElement | null)?.closest?.("[data-cursor=eye]") ? "true" : "false";
       if (!raf) raf = requestAnimationFrame(loop);
     };
     const onLeave = () => {
@@ -78,9 +76,7 @@ export function Cursor() {
 
   return (
     <div ref={ring} aria-hidden="true" className="cursor-ring pointer-events-none fixed left-0 top-0 z-[65]">
-      <span>
-        <EyeGlyph className="h-4 w-6" />
-      </span>
+      <span />
     </div>
   );
 }

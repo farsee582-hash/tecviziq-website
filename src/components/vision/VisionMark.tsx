@@ -1,11 +1,13 @@
-/** Vision's face: an eye that is also a camera lens. */
+import { MARK_PIECES } from "../Logo";
+
+/** Vision's badge: the Tecviziq mark on brand indigo. */
 export function VisionMark({ className = "h-9 w-9" }: { className?: string }) {
   return (
     <svg viewBox="0 0 36 36" className={className} aria-hidden="true">
-      <circle cx="18" cy="18" r="18" fill="#2c2a7e" />
-      <path d="M5.5 18S10 9.5 18 9.5 30.5 18 30.5 18 26 26.5 18 26.5 5.5 18 5.5 18Z" fill="none" stroke="#fff" strokeWidth="2.2" strokeLinejoin="round" />
-      <circle cx="18" cy="18" r="4.6" fill="#fff" />
-      <circle cx="19.7" cy="16.3" r="1.5" fill="#4a47c9" />
+      <circle cx="18" cy="18" r="18" fill="#4a47c9" />
+      <g fill="#fff" transform="translate(18 18) scale(0.0475) translate(-418.4 -400.3)">
+        {MARK_PIECES.map((d) => <path key={d} d={d} />)}
+      </g>
     </svg>
   );
 }

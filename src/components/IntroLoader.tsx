@@ -15,7 +15,9 @@ import { MARK_PIECES } from "./Logo";
  *      2.95–4.30 s   "tecviziq" writes in, letter by letter
  *      4.30–4.90 s   the tagline appears
  *      4.60–5.50 s   a light sweeps across the logo
- *    then the progress line finishes once the page has loaded, and the loader fades out.
+ *    then the progress line finishes once the page has loaded.
+ * 3. The way into the site: everything but the t fades, the t becomes a window onto the page
+ *    behind it, and the camera flies through that window (see flyThrough).
  * It leaves after about 5.8 s (once the page has loaded) and gives up after 7.5 s on slow
  * connections. Without JavaScript a CSS fallback hides it after 8 s.
  * On phones the same animation plays at double speed, so visitors reach the site sooner.
@@ -34,6 +36,36 @@ const PIECE_NODES: [number, number][][] = [
   [[325.7, 261.22], [418.38, 261.22], [387.25, 323.5], [511.07, 261.22], [511.07, 353.91], [325.7, 446.6]],
   [[325.7, 446.6], [418.38, 446.6], [511.07, 539.28], [511.07, 631.97]],
 ];
+
+// The widest part of the t: the camera flies through this point, which has FOCUS_ROOM clear on every side.
+const FOCUS = [420, 353];
+const FOCUS_ROOM = 38;
+const clamp = (x: number) => Math.min(1, Math.max(0, x));
+const smooth = (x: number) => x * x * (3 - 2 * x);
+
+/** Opens the t in the dark sheet and scales it, frame by frame, until it is larger than the screen. */
+function flyThrough(root: HTMLElement, ms: number) {
+  const mark = root.querySelector<SVGGElement>("[data-mark]");
+  const sheet = root.querySelector<SVGSVGElement>("[data-sheet]");
+  const from = mark?.getScreenCTM();
+  if (!mark || !sheet || !from) return () => {};
+  const hole = sheet.querySelector("g")!, white = sheet.querySelector<SVGElement>("[data-white]")!, edge = sheet.querySelector<SVGElement>("[data-edge]")!;
+  const x0 = from.a * FOCUS[0] + from.e, y0 = from.d * FOCUS[1] + from.f;
+  const x1 = innerWidth / 2, y1 = innerHeight / 2;
+  const grow = Math.hypot(x1, y1) / FOCUS_ROOM / from.a;
+  const start = performance.now();
+  let raf = 0;
+  const draw = () => {
+    const k = clamp((performance.now() - start) / ms);
+    const move = smooth(clamp(k / 0.5)), zoom = k ** 1.9;
+    hole.setAttribute("transform", `translate(${x0 + (x1 - x0) * move} ${y0 + (y1 - y0) * move}) rotate(${zoom * -16}) scale(${from.a * grow ** zoom}) translate(${-FOCUS[0]} ${-FOCUS[1]})`);
+    white.style.opacity = String(1 - smooth(clamp((k - 0.2) / 0.36)));
+    edge.style.opacity = String(smooth(clamp((k - 0.14) / 0.2)) * (1 - smooth(clamp((k - 0.68) / 0.28))));
+    if (k < 1) raf = requestAnimationFrame(draw);
+  };
+  draw();
+  return () => cancelAnimationFrame(raf);
+}
 
 export function IntroLoader() {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -62,6 +94,7 @@ export function IntroLoader() {
     let loaded = false;
     let shown = 0;
     let finishedAt = 0;
+    let stopFlight = () => {};
 
     const onLoad = () => {
       Promise.race([document.fonts?.ready ?? Promise.resolve(), new Promise((r) => setTimeout(r, 800))]).then(() => {
@@ -86,8 +119,9 @@ export function IntroLoader() {
       if (shown === 100) {
         if (!finishedAt) finishedAt = now;
         if (now - finishedAt > 180 / speed) {
+          // Measured before the page reacts, so the window starts exactly where the t is.
+          if (rootRef.current) stopFlight = flyThrough(rootRef.current, phone ? 1300 : 1900);
           rootRef.current?.setAttribute("data-done", "");
-          if (phone) for (const a of animations()) a.playbackRate = speed;
           clearInterval(timer);
         }
       }
@@ -95,12 +129,21 @@ export function IntroLoader() {
 
     return () => {
       clearInterval(timer);
+      stopFlight();
       window.removeEventListener("load", onLoad);
     };
   }, []);
 
   return (
     <div ref={rootRef} aria-hidden="true" className="intro fixed inset-0 z-[70] flex items-center justify-center">
+      {/* The dark sheet with a t-shaped window in it, used on the way into the site. */}
+      <svg data-sheet className="intro-sheet">
+        <g>
+          <path fillRule="evenodd" fill="#07070c" d={`M-90000 -90000H90000V90000H-90000Z${MARK_PIECES.join("")}`} />
+          <path data-white fill="#fff" d={MARK_PIECES.join("")} />
+          <path data-edge fill="none" stroke="#a19eff" strokeWidth={2.5} vectorEffect="non-scaling-stroke" d={MARK_PIECES.join("")} />
+        </g>
+      </svg>
       {/* Glass gradient background: soft colour blobs, a frosted glass sheet, and fine grain. */}
       <span className="intro-blobs" />
       <span className="intro-glass" />
@@ -125,7 +168,7 @@ export function IntroLoader() {
 
           {/* 1. The t, built in the centre (unchanged from the t-only version). */}
           <g className="pl-move">
-            <g transform={MARK_TRANSFORM}>
+            <g data-mark transform={MARK_TRANSFORM}>
               {MARK_PIECES.map((d, i) => {
                 const s = PIECE_START(i);
                 return (

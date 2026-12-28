@@ -2,18 +2,19 @@
 
 /* ───────────────── Tecviziq brand tokens ───────────────── */
 @theme {
-  /* Light theme. Names describe the role, not the colour. */
-  --color-bg: #ffffff;           /* page background */
-  --color-surface: #f6f6fb;      /* raised sections and cards */
-  --color-surface-2: #ececf6;    /* hover state */
-  --color-fg: #2c2a7e;           /* headings, primary buttons (logo navy) */
-  --color-cream: #2b2a45;        /* body text */
-  --color-muted: #5f5e7a;        /* secondary text */
-  --color-burgundy: #2c2a7e;     /* brand primary: logo navy (name kept so existing classes still work) */
-  --color-burgundy-bright: #3d3aa8;
-  --color-bronze: #4a47c9;       /* brand accent: indigo, legible on white */
-  --color-blush: #dcdcf7;        /* soft lavender, used for glows */
-  --color-line: rgb(44 42 126 / 0.12);
+  /* The website is dark. The admin panel sets its own light values further down.
+     Names describe the role, not the colour. */
+  --color-bg: #07070c;           /* page background */
+  --color-surface: #0e0e18;      /* raised areas */
+  --color-surface-2: #1c1c2d;    /* hover state */
+  --color-fg: #ffffff;           /* headings, primary buttons */
+  --color-cream: #d6d6e2;        /* body text */
+  --color-muted: #a3a2b8;        /* secondary text */
+  --color-burgundy: #4a47c9;     /* brand indigo, for fills with white text (name kept so existing classes still work) */
+  --color-burgundy-bright: #5c59dd;
+  --color-bronze: #a19eff;       /* light indigo, for accents and small text on black */
+  --color-blush: #2c2a7e;        /* logo navy, used for glows */
+  --color-line: rgb(255 255 255 / 0.12);
 
   --font-sans: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-poppins), ui-sans-serif, sans-serif;
@@ -54,15 +55,34 @@
 
 html {
   background: var(--color-bg);
-  color-scheme: light;
+  color-scheme: dark;
   scroll-behavior: smooth;
 }
 
 body {
-  background: var(--color-bg);
   color: var(--color-cream);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
+}
+
+/* The admin panel stays light. */
+[data-admin] {
+  --color-bg: #ffffff;
+  --color-surface: #f6f6fb;
+  --color-surface-2: #ececf6;
+  --color-fg: #2c2a7e;
+  --color-cream: #2b2a45;
+  --color-muted: #5f5e7a;
+  --color-burgundy: #2c2a7e;
+  --color-burgundy-bright: #3d3aa8;
+  --color-bronze: #4a47c9;
+  --color-blush: #dcdcf7;
+  --color-line: rgb(44 42 126 / 0.12);
+  color: var(--color-cream);
+}
+html:has([data-admin]) {
+  background: #f6f6fb;
+  color-scheme: light;
 }
 
 ::selection {
@@ -70,33 +90,14 @@ body {
   color: #fff;
 }
 
-/* Headlines: Poppins, tight, as in the logo. The admin keeps its calmer spacing. */
-#main .font-display {
-  font-weight: 600;
-  letter-spacing: -0.045em;
-}
-
-/* Faint technical grid used behind heroes */
-.bg-grid {
-  background-image:
-    linear-gradient(to right, rgb(44 42 126 / 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(44 42 126 / 0.06) 1px, transparent 1px);
-  background-size: 64px 64px;
-  mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
-}
-
-/* Film grain overlay, a nod to the production side */
-.grain::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0.035;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+/* Headlines: light Poppins. The admin keeps its own weights. */
+#main :not([data-admin] *).font-display {
+  font-weight: 300;
+  letter-spacing: -0.035em;
 }
 
 .text-gradient {
-  background: linear-gradient(100deg, #4a47c9 0%, #6b69e8 100%);
+  background: linear-gradient(100deg, #8a87ff 0%, #d5d4ff 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -115,34 +116,29 @@ body {
 
 /* ───────── Preloader: the t builds, then the rest of the logo (first visit per session) ───────── */
 .intro {
-  background: #0b0a3a;
+  background: #07070c;
   overflow: hidden;
   /* Fallback if JavaScript never runs: leave after 8 s. */
   animation: intro-out 0.7s cubic-bezier(0.7, 0, 0.2, 1) 8s forwards;
 }
-/* Reveal: the logo lifts away into a soft blur, then the glass opens from the centre
-   in a widening circle with a feathered, glowing edge to show the website. */
-@property --reveal {
-  syntax: "<length>";
-  inherits: false;
-  initial-value: 0px;
+/* The way in: everything but the t fades, then the camera flies through the t (IntroLoader). */
+.intro-sheet {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  visibility: hidden;
 }
 .intro[data-done] {
+  --fly: 1.9s;
   pointer-events: none; /* taps reach the website as soon as it starts to open */
-  --reveal: -22vmax; /* closed until the opening starts */
-  -webkit-mask-image: radial-gradient(circle at 50% 50%, transparent var(--reveal), #000 calc(var(--reveal) + 22vmax));
-  mask-image: radial-gradient(circle at 50% 50%, transparent var(--reveal), #000 calc(var(--reveal) + 22vmax));
-  animation:
-    exit-open 1.6s cubic-bezier(0.45, 0, 0.2, 1) 0.35s both,
-    intro-out 0.2s linear 1.85s forwards;
+  background: none;
+  animation: intro-gone 0.01s linear var(--fly) forwards; /* its own name: "intro-out" would continue the 8 s fallback and end at once */
 }
-.intro[data-done] .intro-inner {
-  animation: exit-logo 0.6s cubic-bezier(0.5, 0, 0.75, 0) forwards;
-}
-.intro[data-done] .intro-glass {
-  /* The glass catches a little more light as it opens. */
-  animation: exit-glass 1.2s ease-out 0.2s forwards;
-}
+.intro[data-done] .intro-sheet { visibility: visible; }
+.intro[data-done] :is(.intro-blobs, .intro-glass, .intro-noise) { animation: exit-fade 0.3s ease-out forwards; }
+.intro[data-done] [data-mark] { visibility: hidden; } /* the sheet has its own t in the same place */
+.intro[data-done] .intro-inner { animation: exit-fade 0.35s ease-out forwards; }
 .intro-seen .intro {
   display: none;
 }
@@ -158,22 +154,21 @@ body {
 .intro-blobs {
   inset: -10%;
   background:
-    radial-gradient(38% 42% at 22% 28%, #4a47c9 0%, transparent 70%),
-    radial-gradient(34% 40% at 80% 22%, #6b69e0 0%, transparent 70%),
-    radial-gradient(45% 45% at 70% 82%, #2c2a7e 0%, transparent 70%),
-    radial-gradient(40% 40% at 18% 85%, #3d3aa8 0%, transparent 70%),
-    linear-gradient(160deg, #1b1a5e 0%, #0b0a3a 60%, #010522 100%);
+    radial-gradient(42% 46% at 12% 8%, rgb(74 71 201 / 0.42) 0%, transparent 70%),
+    radial-gradient(40% 46% at 92% 78%, rgb(74 71 201 / 0.36) 0%, transparent 70%),
+    radial-gradient(34% 30% at 50% 54%, rgb(44 42 126 / 0.4) 0%, transparent 72%),
+    #07070c;
   filter: blur(40px);
 }
 .intro-glass {
   /* A frosted sheet: light from the top-left, a fine edge highlight. */
-  background: linear-gradient(135deg, rgb(255 255 255 / 0.12) 0%, rgb(255 255 255 / 0.03) 45%, rgb(255 255 255 / 0.07) 100%);
+  background: linear-gradient(135deg, rgb(255 255 255 / 0.05) 0%, transparent 45%, rgb(255 255 255 / 0.03) 100%);
   backdrop-filter: blur(24px) saturate(140%);
   -webkit-backdrop-filter: blur(24px) saturate(140%);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.18), inset 0 0 120px rgb(1 5 34 / 0.35);
+  box-shadow: inset 0 0 160px rgb(0 0 0 / 0.6);
 }
 .intro-noise {
-  opacity: 0.16;
+  opacity: 0.1;
   mix-blend-mode: overlay;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.4 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   background-size: 160px 160px;
@@ -239,19 +234,13 @@ body {
   from { visibility: visible; transform: none; }
   to { visibility: visible; transform: translateX(800px); }
 }
-@keyframes exit-logo {
-  to { opacity: 0; transform: scale(1.08) translateY(-12px); filter: blur(10px); }
-}
-@keyframes exit-open {
-  from { --reveal: -22vmax; }
-  to { --reveal: 95vmax; }
-}
-@keyframes exit-glass {
-  to { box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.3), inset 0 0 160px rgb(200 199 255 / 0.25); }
-}
+@keyframes exit-fade { to { opacity: 0; } }
+@keyframes intro-gone { to { opacity: 0; visibility: hidden; } }
 @keyframes intro-out {
   to { opacity: 0; visibility: hidden; }
 }
+
+@media (max-width: 639px) { .intro[data-done] { --fly: 1.3s; } }
 
 /* ───────── Cursor ring ───────── */
 .cursor-ring {
@@ -266,44 +255,17 @@ body {
   width: 36px;
   height: 36px;
   border-radius: 9999px;
-  border: 1.5px solid rgb(74 71 201 / 0.75);
+  border: 1.5px solid rgb(161 158 255 / 0.7);
   transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), background-color 0.35s, border-color 0.35s;
 }
 .cursor-ring[data-hover="true"] > span {
   transform: scale(1.7);
-  background-color: rgb(220 220 247 / 0.35);
-  border-color: rgb(44 42 126 / 0.5);
+  background-color: rgb(255 255 255 / 0.08);
+  border-color: rgb(255 255 255 / 0.45);
 }
 .cursor-ring[data-down="true"] > span { transform: scale(0.8); }
 
-/* Over a project the ring becomes a looking eye. */
-.cursor-ring > span { display: grid; place-items: center; color: var(--color-fg); }
-.cursor-ring svg { opacity: 0; transition: opacity 0.25s; }
-.cursor-ring[data-eye="true"] > span { transform: scale(2); background-color: rgb(255 255 255 / 0.94); border-color: transparent; }
-.cursor-ring[data-eye="true"] svg { opacity: 1; }
-
-/* ───────── Vision: ways of seeing used across the site ───────── */
-/* Headings and numbers pull into focus, like a lens finding its subject. */
-.reveal.focus-pull {
-  filter: blur(14px);
-  transform: scale(1.03);
-  transform-origin: left center;
-  transition-property: opacity, transform, filter;
-}
-.reveal.focus-pull.is-visible { filter: none; transform: none; }
-/* Pictures open like an eyelid. */
-.reveal .eyelid {
-  clip-path: ellipse(56% 1.5% at 50% 50%);
-  transition: clip-path 1.3s cubic-bezier(0.6, 0, 0.15, 1) 0.15s;
-}
-.reveal.is-visible .eyelid { clip-path: ellipse(76% 76% at 50% 50%); }
-.eye-glyph { animation: eye-blink 6s linear infinite; }
-@keyframes eye-blink {
-  0%, 94%, 100% { transform: scaleY(1); }
-  97% { transform: scaleY(0.08); }
-}
-
-/* ───────── Spotlight: soft peach glow that follows the mouse ───────── */
+/* ───────── Spotlight: soft glow that follows the mouse ───────── */
 .spotlight { position: relative; isolation: isolate; }
 .spotlight::before {
   content: "";
@@ -314,7 +276,7 @@ body {
   border-radius: inherit;
   opacity: 0;
   transition: opacity 0.5s;
-  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgb(220 220 247 / 0.75), transparent 65%);
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgb(138 135 255 / 0.2), transparent 65%);
 }
 .spotlight:hover::before { opacity: 1; }
 
@@ -326,6 +288,5 @@ body {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
-  .reveal, .reveal.focus-pull { opacity: 1; transform: none; filter: none; }
-  .reveal .eyelid { clip-path: none; }
+  .reveal { opacity: 1; transform: none; }
 }

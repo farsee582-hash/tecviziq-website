@@ -51,7 +51,7 @@ export function visionPrompt(c: Content, projects: Project[]) {
   );
   const work = projects.map((p) =>
     [
-      `### ${p.title} (page: /work/${p.slug})${p.concept ? " [concept]" : ""}`,
+      `### ${p.title} (page: /work/${p.slug})${p.concept ? ` [${p.label ? `${p.label.toLowerCase()} with invented data, not a client project` : "concept"}]` : ""}`,
       `Client: ${p.client}. Year: ${p.year}. Services: ${p.services.join(", ")}.`,
       p.summary,
       p.approach && `What was done: ${p.approach}`,

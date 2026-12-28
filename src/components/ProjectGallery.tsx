@@ -29,7 +29,7 @@ export function ProjectGallery({ media, title }: { media: Media[]; title: string
           {row.map((m, i) => (
             <div
               key={m.url}
-              className={`min-w-0 shrink-0 basis-auto overflow-hidden rounded-2xl border border-line sm:rounded-3xl md:shrink ${row.length > 1 ? "md:basis-0" : ""} ${row.length === 1 && ratio(m) < 1 ? "mx-auto w-full max-w-xl" : ""}`}
+              className={`min-w-0 shrink-0 basis-auto overflow-hidden rounded-2xl border border-white/15 sm:rounded-[1.75rem] md:shrink ${row.length > 1 ? "md:basis-0" : ""} ${row.length === 1 && ratio(m) < 1 ? "mx-auto w-full max-w-xl" : ""}`}
               style={{ flexGrow: ratio(m) }}
             >
               <ProjectMedia media={m} alt={`${title}, image ${rows.slice(0, r).flat().length + i + 1}`} />

@@ -1,8 +1,8 @@
 import { getContent } from "@/lib/content";
-import { site, whatsappLink } from "@/lib/site";
+import { whatsappLink } from "@/lib/site";
 import { GhostButton, PrimaryButton, WhatsAppIcon } from "./Buttons";
+import { Reveal } from "./Reveal";
 import { Container } from "./Section";
-import { ThreadEye } from "./ThreadEye";
 
 export async function CtaBand({
   title = "Have a project in mind?",
@@ -13,27 +13,23 @@ export async function CtaBand({
 }) {
   const { contact } = await getContent();
   return (
-    <section className="relative overflow-hidden pt-24 sm:pt-36">
-        <ThreadEye mode="scroll" lift={0.7} density={0.8} />
-        <Container className="relative text-center">
-          <div className="relative">
-            <p className="font-mono text-[11px] uppercase tracking-[0.28em] text-bronze">{site.tagline}</p>
-            <h2 className="mx-auto mt-6 max-w-3xl font-display text-4xl font-medium leading-[1.05] tracking-tight text-fg sm:text-6xl">
-              {title}
-            </h2>
-            <p className="mx-auto mt-6 max-w-xl text-muted">{text}</p>
-            <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
+    <section className="py-24 sm:py-36">
+      <Container>
+        <Reveal className="glass relative overflow-hidden rounded-[2rem] px-6 py-16 sm:px-14 sm:py-24">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/media/mark.webp" alt="" loading="lazy" className="drift absolute -top-10 right-[4%] h-[130%] w-auto opacity-25 sm:opacity-90" />
+          <div className="relative max-w-2xl">
+            <h2 className="h2 text-balance">{title}</h2>
+            <p className="mt-6 max-w-md leading-relaxed text-cream">{text}</p>
+            <div className="mt-9 flex flex-wrap gap-3">
               <PrimaryButton href={whatsappLink(contact.whatsapp)} external>
                 <WhatsAppIcon /> Chat on WhatsApp
               </PrimaryButton>
               <GhostButton href="/contact">Send a brief</GhostButton>
             </div>
           </div>
-          {/* the eye rises from the bottom edge, looking up at the question */}
-          <div className="mt-14 h-[62vw] sm:h-[min(44vw,520px)]">
-            <div data-eye className="mx-auto aspect-square w-[92vw] max-w-none sm:w-[min(66vw,780px)] max-sm:-ml-[calc((92vw-100%)/2)]" />
-          </div>
-        </Container>
+        </Reveal>
+      </Container>
     </section>
   );
 }

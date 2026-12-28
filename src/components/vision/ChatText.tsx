@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 
 const INLINE = /\*\*([^*\n]+)\*\*|\[([^\]\n]+)\]\(([^)\s]+)\)|(https:\/\/[^\s)<>]+[^\s)<>.,!?;:])/g;
-const linkClass = "font-medium text-burgundy underline underline-offset-2 hover:text-fg";
+const linkClass = "font-medium text-bronze underline underline-offset-2 hover:text-fg";
 
 /** Only our own pages, https and email links become links. Anything else stays plain text. */
 function anchor(label: string, href: string, key: number, onNavigate?: () => void) {

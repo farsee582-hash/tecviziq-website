@@ -4,93 +4,59 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { nav, whatsappLink } from "@/lib/site";
+import { WhatsAppIcon } from "./Buttons";
 import { Logo } from "./Logo";
 import { useSiteDetails } from "./SiteDetails";
 
 export function Header() {
   const pathname = usePathname();
   const { whatsapp } = useSiteDetails();
-  const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    addEventListener("keydown", onKey);
+    return () => removeEventListener("keydown", onKey);
   }, [open]);
 
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
-        scrolled || open ? "border-b border-line bg-bg/80 backdrop-blur-xl" : "border-b border-transparent"
-      }`}
-    >
-      <div className="relative mx-auto flex h-18 max-w-7xl items-center justify-between px-5 sm:px-8">
-        <Logo />
+    <div className="site-ui">
+      {/* Beside the header, not inside it: glass inside glass cannot blur the page behind. */}
+      <nav
+        id="mobile-menu"
+        aria-label="Mobile"
+        inert={!open}
+        onClick={(e) => (e.target as HTMLElement).closest("a") && setOpen(false)}
+        className={`glass-panel fixed inset-0 z-[49] flex flex-col justify-center gap-5 px-7 pb-10 pt-24 transition-opacity duration-300 md:hidden ${open ? "opacity-100" : "pointer-events-none opacity-0"}`}
+      >
+        {nav.map((item) => (
+          <Link key={item.href} href={item.href} className="text-5xl font-light tracking-tight text-white">{item.label}</Link>
+        ))}
+        <a href={whatsappLink(whatsapp)} target="_blank" rel="noopener noreferrer" className="mt-8 inline-flex items-center justify-center gap-3 rounded-full bg-white py-4 text-sm font-medium text-bg">
+          <WhatsAppIcon /> Start a project on WhatsApp
+        </a>
+      </nav>
 
-        <nav aria-label="Main" className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-1 md:flex">
+      <header className="glass-dark fixed inset-x-3 top-3 z-50 mx-auto flex h-16 max-w-[1360px] items-center justify-between rounded-2xl pe-2.5 ps-4 sm:inset-x-6 sm:ps-6">
+        <Logo />
+        <nav aria-label="Main" className="absolute left-1/2 hidden -translate-x-1/2 gap-1 md:flex">
           {nav.map((item) => {
             const active = pathname === item.href || pathname.startsWith(item.href + "/");
             return (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={`relative rounded-full px-4 py-2 text-sm transition-colors ${
-                  active ? "text-fg" : "text-muted hover:text-fg"
-                }`}
-              >
+              <Link key={item.href} href={item.href} aria-current={active ? "page" : undefined} className={`rounded-full px-4 py-2 text-[13px] transition-colors ${active ? "bg-white/12 text-white" : "text-white/70 hover:text-white"}`}>
                 {item.label}
-                {active && <span className="absolute inset-x-4 -bottom-0.5 h-px bg-bronze" />}
               </Link>
             );
           })}
         </nav>
-
-        <div className="hidden md:block">
-          <a
-            href={whatsappLink(whatsapp)}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="rounded-full border border-bronze/50 bg-bg px-5 py-2.5 text-sm text-fg transition-colors hover:border-fg hover:bg-fg hover:text-bg"
-          >
-            Start a project
-          </a>
-        </div>
-
-        <button
-          type="button"
-          onClick={() => setOpen((o) => !o)}
-          aria-expanded={open}
-          aria-controls="mobile-menu"
-          aria-label={open ? "Close menu" : "Open menu"}
-          className="relative h-10 w-10 md:hidden"
-        >
-          <span className={`absolute left-2 right-2 h-px bg-fg transition-all duration-300 ${open ? "top-1/2 rotate-45" : "top-[15px]"}`} />
-          <span className={`absolute left-2 right-2 h-px bg-fg transition-all duration-300 ${open ? "top-1/2 -rotate-45" : "top-[24px]"}`} />
+        <Link href="/contact" className="hidden rounded-xl bg-white px-5 py-3 text-[13px] font-medium text-bg transition-colors hover:bg-[#c9c8ff] md:block">Start a project</Link>
+        <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-controls="mobile-menu" aria-label={open ? "Close menu" : "Open menu"} className="relative h-11 w-11 rounded-xl bg-white/10 md:hidden">
+          <span className={`absolute left-3 right-3 h-px bg-white transition-all duration-300 ${open ? "top-1/2 rotate-45" : "top-[18px]"}`} />
+          <span className={`absolute left-3 right-3 h-px bg-white transition-all duration-300 ${open ? "top-1/2 -rotate-45" : "top-[26px]"}`} />
         </button>
-      </div>
-
-      <div
-        id="mobile-menu"
-        className={`overflow-hidden transition-[max-height] duration-500 md:hidden ${open ? "max-h-[80vh]" : "max-h-0"}`}
-      >
-        <nav aria-label="Mobile" className="flex flex-col gap-1 px-5 pb-8 pt-2" onClick={(e) => (e.target as HTMLElement).closest("a") && setOpen(false)}>
-          {nav.map((item, i) => (
-            <Link key={item.href} href={item.href} className="flex items-baseline gap-4 border-b border-line py-4 font-display text-2xl text-fg">
-              <span className="font-mono text-xs text-bronze">0{i + 1}</span>
-              {item.label}
-            </Link>
-          ))}
-          <a href={whatsappLink(whatsapp)} target="_blank" rel="noopener noreferrer" className="mt-6 rounded-full bg-fg py-3.5 text-center text-sm font-medium text-bg">
-            Start a project on WhatsApp
-          </a>
-        </nav>
-      </div>
-    </header>
+      </header>
+    </div>
   );
 }

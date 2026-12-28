@@ -1,81 +1,43 @@
 import Link from "next/link";
 import { getContent } from "@/lib/content";
+import { getProjects } from "@/lib/projects";
 import { nav, services, site, whatsappLink } from "@/lib/site";
+import { DubaiTime } from "./DubaiTime";
+import { BrandMark } from "./Logo";
 import { Container } from "./Section";
-import { Logo } from "./Logo";
 
 export async function Footer() {
-  const { contact, socials } = await getContent();
+  const [{ contact, socials }, projects] = await Promise.all([getContent(), getProjects()]);
+  const works = projects.filter((p) => !p.concept || p.label).slice(0, 6);
+  const columns = [
+    { title: "Studio", links: [...nav, { label: "Privacy policy", href: "/privacy" }] },
+    { title: "Services", links: services.map((s) => ({ label: s.title, href: `/services/${s.slug}` })) },
+    { title: "Work", links: works.map((w) => ({ label: w.concept ? w.title : w.client || w.title, href: `/work/${w.slug}` })) },
+    { title: "Contact", links: [{ label: contact.email, href: `mailto:${contact.email}` }, { label: `WhatsApp ${contact.phone}`, href: whatsappLink(contact.whatsapp) }, ...socials.map((s) => ({ label: s.label, href: s.href }))] },
+  ];
   return (
-    <footer className="relative overflow-hidden border-t border-line bg-surface">
-      <Container className="grid gap-12 py-16 md:grid-cols-12">
-        <div className="md:col-span-4">
-          <Logo size="lg" />
-          
-          <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted">{site.description}</p>
-        </div>
-
-        <div className="md:col-span-3">
-          <h3 className="mb-4 font-mono text-[11px] uppercase tracking-[0.28em] text-bronze">Services</h3>
-          <ul className="space-y-2.5 text-sm">
-            {services.map((s) => (
-              <li key={s.slug}>
-                <Link href={`/services/${s.slug}`} className="text-cream/80 transition-colors hover:text-fg">
-                  {s.title}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div className="md:col-span-2">
-          <h3 className="mb-4 font-mono text-[11px] uppercase tracking-[0.28em] text-bronze">Studio</h3>
-          <ul className="space-y-2.5 text-sm">
-            {[...nav, { label: "Privacy policy", href: "/privacy" }].map((n) => (
-              <li key={n.href}>
-                <Link href={n.href} className="text-cream/80 transition-colors hover:text-fg">
-                  {n.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div className="md:col-span-3">
-          <h3 className="mb-4 font-mono text-[11px] uppercase tracking-[0.28em] text-bronze">Contact</h3>
-          <ul className="space-y-2.5 text-sm text-cream/80">
-            <li>
-              <a href={`mailto:${contact.email}`} className="hover:text-fg">{contact.email}</a>
-            </li>
-            <li>
-              <a href={whatsappLink(contact.whatsapp)} target="_blank" rel="noopener noreferrer" className="hover:text-fg">
-                WhatsApp {contact.phone}
-              </a>
-            </li>
-            <li className="text-muted">{contact.location}</li>
-          </ul>
-          <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm">
-            {socials.map((s) => (
-              <li key={s.label}>
-                <a href={s.href} target="_blank" rel="noopener noreferrer" className="text-cream/80 underline-offset-4 hover:text-fg hover:underline">
-                  {s.label}
-                </a>
-              </li>
-            ))}
-          </ul>
+    <footer className="site-ui relative overflow-hidden">
+      <Container>
+        <div className="glass grid grid-cols-2 gap-x-6 gap-y-10 rounded-[2rem] p-7 text-sm sm:p-12 lg:grid-cols-4">
+          {columns.filter((c) => c.links.length).map((c) => (
+            <div key={c.title} className={`min-w-0 ${/Work|Contact/.test(c.title) ? "max-lg:col-span-2" : ""}`}>
+              <h3 className="serif text-xl text-bronze">{c.title}</h3>
+              <ul className={`mt-4 gap-x-6 gap-y-1 ${c.title === "Work" ? "grid max-lg:grid-cols-2" : "grid"}`}>
+                {c.links.map((l) => (
+                  <li key={l.label}><Link href={l.href} className="block break-words py-1 text-white/80 transition-colors hover:text-white">{l.label}</Link></li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
       </Container>
-
-      <div aria-hidden="true" className="pointer-events-none select-none overflow-hidden">
-        <p className="translate-y-[18%] whitespace-nowrap text-center font-display text-[18.5vw] font-semibold leading-none tracking-tighter text-burgundy/[0.07]">
-          tecviziq
-        </p>
+      <p aria-hidden="true" className="giant"><BrandMark className="h-[0.8em] w-auto" />tecviziq</p>
+      <div className="relative bg-blush">
+        <Container className="flex flex-wrap justify-between gap-x-8 gap-y-1 pb-24 pt-5 text-xs text-white/80 sm:pb-7 sm:pe-28! sm:pt-7 min-[1700px]:pe-0!">
+          <p>© 2026 {site.name}</p>
+          <DubaiTime />
+        </Container>
       </div>
-
-      <Container className="flex flex-col gap-2 border-t border-line py-6 text-xs text-muted sm:flex-row sm:justify-between">
-        <p>© 2026 {site.name}. All rights reserved.</p>
-        <p className="font-mono uppercase tracking-[0.2em]">Built in the UAE</p>
-      </Container>
     </footer>
   );
 }

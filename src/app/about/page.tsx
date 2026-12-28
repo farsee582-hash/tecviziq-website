@@ -1,10 +1,9 @@
-import { Brackets } from "@/components/Brackets";
 import { CtaBand } from "@/components/CtaBand";
-import { MouseQ } from "@/components/Logo";
+import { BrandMark } from "@/components/Logo";
 import { PageHero } from "@/components/PageHero";
+import { ProjectMedia } from "@/components/ProjectMedia";
 import { Reveal } from "@/components/Reveal";
 import { Container, SectionHeading } from "@/components/Section";
-import { ProjectMedia } from "@/components/ProjectMedia";
 import { getContent, pageMetadata } from "@/lib/content";
 
 export const generateMetadata = () => pageMetadata("about");
@@ -19,68 +18,52 @@ export default async function AboutPage() {
   const { about, home } = await getContent();
   return (
     <>
-      <PageHero
-        eyebrow="About"
-        title={
-          <>
-            Marketers who can shoot. Designers who read <span className="text-gradient">dashboards.</span>
-          </>
-        }
-        intro={about.intro}
-      />
+      <PageHero art="mark" title="Marketers who can shoot. Designers who read dashboards." intro={about.intro} />
 
-      <section className="py-16 sm:py-24">
-        <Container className="grid gap-16 lg:grid-cols-12">
-          <Reveal className="lg:col-span-5">
-            <div className="grain relative aspect-[4/5] overflow-hidden rounded-3xl border border-line bg-surface">
-              {about.portrait ? (
-                <ProjectMedia media={about.portrait} alt={`Portrait of ${about.name}`} fill eager />
-              ) : (
-                <>
-                  <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(80%_70%_at_30%_20%,#2c2a7e33,transparent_60%),radial-gradient(70%_60%_at_80%_100%,#6b69e040,transparent_60%)]" />
-                  <Brackets size={20} className="absolute inset-5" />
-                  <MouseQ className="absolute left-1/2 top-1/2 h-32 w-24 -translate-x-1/2 -translate-y-1/2 text-burgundy/20" />
-                  <p className="absolute bottom-6 left-6 font-mono text-[11px] uppercase tracking-[0.25em] text-fg/70">Founder portrait</p>
-                </>
-              )}
-            </div>
-          </Reveal>
-          <div className="lg:col-span-6 lg:col-start-7">
-            <SectionHeading eyebrow={about.role} title={about.name} />
-            <Reveal className="mt-8 space-y-5 text-lg leading-relaxed text-cream/85">
-              {about.bio.split(/\n\s*\n/).map((p, i) => (
-                <p key={i} className="whitespace-pre-line">{p}</p>
-              ))}
-            </Reveal>
-          </div>
+      <section className="py-14 sm:py-20">
+        <Container>
+          <SectionHeading title="What guides our work" />
+          <ul className="panes mt-12" data-cols="3">
+            {values.map((v, i) => (
+              <Reveal as="li" key={v.title} delay={i * 100} className="glass spotlight rounded-3xl p-8 sm:p-10">
+                <h3 className="h2">{v.title}</h3>
+                <p className="mt-6 leading-relaxed text-white/80 lg:mt-24">{v.text}</p>
+              </Reveal>
+            ))}
+          </ul>
         </Container>
       </section>
 
-      <section className="border-y border-line bg-surface py-20">
+      {home.stats.length > 0 && (
         <Container>
-          <dl className="grid grid-cols-2 gap-y-12 lg:grid-cols-4">
+          <dl className="glass grid grid-cols-2 gap-8 rounded-3xl p-8 lg:grid-cols-4">
             {home.stats.map((s, i) => (
-              <Reveal key={i} delay={i * 80} className="border-l border-line pl-6">
-                <dd className="font-display text-4xl font-medium text-fg sm:text-5xl">{s.value}</dd>
-                <dt className="mt-3 text-sm text-muted">{s.label}</dt>
-              </Reveal>
+              <div key={i} className="flex flex-col-reverse justify-end gap-2"><dt className="text-sm text-muted">{s.label}</dt><dd className="h2">{s.value}</dd></div>
             ))}
           </dl>
         </Container>
-      </section>
+      )}
 
-      <section className="py-24 sm:py-32">
+      <section className="pt-14 sm:pt-20">
         <Container>
-          <SectionHeading eyebrow="What we stand for" title="Technology. Vision. Intelligence." />
-          <div className="mt-16 grid gap-6 md:grid-cols-3">
-            {values.map((v, i) => (
-              <Reveal key={v.title} delay={i * 100} className="relative rounded-2xl border border-line bg-surface p-8">
-                <span className="font-mono text-sm text-bronze">0{i + 1}</span>
-                <h3 className="mt-10 font-display text-2xl text-fg">{v.title}</h3>
-                <p className="mt-4 leading-relaxed text-muted">{v.text}</p>
-              </Reveal>
-            ))}
-          </div>
+          <Reveal className="glass grid gap-8 rounded-[2rem] p-3 sm:p-4 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] lg:gap-14">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-[1.4rem] bg-surface">
+              {about.portrait ? (
+                <ProjectMedia media={about.portrait} alt={`Portrait of ${about.name}`} fill />
+              ) : (
+                <BrandMark className="absolute left-1/2 top-1/2 h-40 w-auto -translate-x-1/2 -translate-y-1/2 text-white/15" />
+              )}
+            </div>
+            <div className="px-4 pb-6 lg:self-center lg:py-10 lg:pe-14 lg:ps-0">
+              <h2 className="h2">{about.name}</h2>
+              <p className="mt-2 text-bronze">{about.role}</p>
+              <div className="mt-8 max-w-2xl space-y-5 leading-relaxed text-cream sm:text-lg">
+                {about.bio.split(/\n\s*\n/).map((p, i) => (
+                  <p key={i} className="whitespace-pre-line">{p}</p>
+                ))}
+              </div>
+            </div>
+          </Reveal>
         </Container>
       </section>
 

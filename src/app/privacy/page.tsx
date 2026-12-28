@@ -13,18 +13,18 @@ export default async function PrivacyPage() {
   const { privacy, contact } = await getContent();
   return (
     <>
-      <PageHero eye={false} eyebrow="Privacy" title="Privacy policy" intro="How we handle the details you share with us." />
+      <PageHero title="Privacy policy" intro="How we handle the details you share with us." />
       <section className="pb-24 sm:pb-32">
         <Container>
-          <div className="max-w-2xl space-y-12">
+          <div className="glass max-w-4xl space-y-10 rounded-[2rem] p-7 sm:p-12">
             {privacy.map((p, i) => (
               <section key={i}>
-                <h2 className="font-display text-xl font-medium text-fg sm:text-2xl">{p.title}</h2>
+                <h2 className="h3">{p.title}</h2>
                 <p className="mt-4 whitespace-pre-line break-words leading-relaxed text-cream/85">{p.text}</p>
               </section>
             ))}
             <p className="text-cream/85">
-              Contact: <a href={`mailto:${contact.email}`} className="text-fg underline underline-offset-4 hover:text-burgundy">{contact.email}</a>
+              Contact: <a href={`mailto:${contact.email}`} className="text-fg underline underline-offset-4 hover:text-bronze">{contact.email}</a>
             </p>
           </div>
         </Container>

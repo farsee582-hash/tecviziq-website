@@ -9,7 +9,7 @@ const VisionPanel = dynamic(loadPanel, { ssr: false });
 
 export type VisionText = { greeting: string; starters: string[] };
 
-/** The round Vision button. The chat window is fetched quietly once the page has loaded, so a tap opens it at once. */
+/** The Vision chat bar at the bottom of every page. The chat window is fetched quietly once the page has loaded, so a tap opens it at once. */
 export function Vision(text: VisionText) {
   const [open, setOpen] = useState(false);
   const button = useRef<HTMLButtonElement>(null);
@@ -36,10 +36,10 @@ export function Vision(text: VisionText) {
         aria-label="Ask Vision, our AI assistant"
         aria-expanded={open}
         onClick={() => setOpen(true)}
-        className="fixed bottom-5 right-5 z-40 flex items-center gap-2.5 rounded-full border border-line bg-bg p-1.5 text-fg shadow-[0_14px_40px_-12px_rgb(14_13_51/0.45)] transition-colors duration-300 hover:border-bronze sm:bottom-7 sm:right-7 sm:pr-5"
+        className={`site-ui ask fixed bottom-4 left-4 z-40 flex h-[3.25rem] w-[calc(100vw-6rem)] items-center gap-3 rounded-full pe-5 ps-2 text-left text-[0.82rem] text-white/80 transition-opacity duration-300 hover:text-white sm:bottom-5 sm:left-1/2 sm:w-[27rem] sm:-translate-x-1/2 ${open ? "pointer-events-none opacity-0" : ""}`}
       >
-        <VisionMark className="h-12 w-12" />
-        <span className="hidden text-sm font-medium sm:inline">Ask Vision</span>
+        <VisionMark className="h-9 w-9 shrink-0" />
+        <span className="truncate">Ask about <span className="max-sm:hidden">services, timing or </span>your project</span>
       </button>
       {open && <VisionPanel {...text} onClose={close} />}
     </>

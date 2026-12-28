@@ -144,9 +144,9 @@ export function VisionPanel({ greeting, starters, onClose }: VisionText & { onCl
       lang={lang}
       dir={lang === "ar" ? "rtl" : "ltr"}
       aria-label="Chat with Vision"
-      className="fixed inset-0 z-[62] flex h-dvh animate-step flex-col overflow-hidden bg-bg sm:inset-auto sm:bottom-7 sm:right-7 sm:h-[min(680px,calc(100dvh-3.5rem))] sm:w-[410px] sm:rounded-3xl sm:border sm:border-line sm:shadow-[0_30px_80px_-20px_rgb(14_13_51/0.5)]"
+      className="fixed inset-0 z-[62] flex h-dvh animate-step flex-col overflow-hidden glass-panel site-ui sm:inset-auto sm:bottom-7 sm:right-7 sm:h-[min(680px,calc(100dvh-3.5rem))] sm:w-[410px] sm:rounded-3xl sm:border sm:border-white/20 sm:shadow-[0_30px_80px_-20px_rgb(0_0_0/0.9)]"
     >
-      <header className="flex items-center gap-3 bg-fg py-3 pe-2 ps-4 text-white">
+      <header className="flex items-center gap-3 border-b border-line bg-white/5 py-3 pe-2 ps-4 text-white">
         <VisionMark className="h-10 w-10 shrink-0" />
         <div className="min-w-0 flex-1">
           <h2 className="font-display text-base font-medium leading-tight">Vision</h2>
@@ -183,7 +183,7 @@ export function VisionPanel({ greeting, starters, onClose }: VisionText & { onCl
           m.role === "visitor" ? (
             <div key={i} className="flex justify-end"><p dir="auto" className="max-w-[85%] whitespace-pre-line break-words rounded-2xl rounded-ee-md bg-burgundy px-4 py-2.5 text-white"><span className="sr-only">You: </span>{m.text}</p></div>
           ) : m.role === "error" ? (
-            <p key={i} role="alert" className="rounded-2xl border border-red-700/30 px-4 py-2.5 text-sm text-red-700">{m.text}</p>
+            <p key={i} role="alert" className="rounded-2xl border border-red-400/40 px-4 py-2.5 text-sm text-red-300">{m.text}</p>
           ) : (
             <Bubble key={i}><ChatText text={m.text} onNavigate={onNavigate} /></Bubble>
           ),
@@ -196,12 +196,12 @@ export function VisionPanel({ greeting, starters, onClose }: VisionText & { onCl
         )}
 
         {showForm && <ContactCard t={t} chatId={chat.id} items={items} onSent={(name) => setChat((c) => ({ ...c, sentTo: name }))} />}
-        {chat.sentTo && !busy && <p role="status" className="rounded-2xl border border-line bg-surface px-4 py-3 text-fg">{t.thanks(chat.sentTo)}</p>}
+        {chat.sentTo && !busy && <p role="status" className="rounded-2xl border border-line bg-white/8 px-4 py-3 text-fg">{t.thanks(chat.sentTo)}</p>}
 
         {suggestions.length > 0 && (
           <div className="flex flex-wrap gap-2 pt-1">
             {suggestions.map((s) => (
-              <button key={s} type="button" dir="auto" onClick={() => ask(s)} className="min-h-10 rounded-2xl border border-bronze/40 bg-bg px-4 py-1.5 text-start text-sm text-burgundy transition-colors hover:border-burgundy hover:bg-surface">{s}</button>
+              <button key={s} type="button" dir="auto" onClick={() => ask(s)} className="min-h-10 rounded-2xl border border-white/20 bg-white/8 px-4 py-1.5 text-start text-sm text-white transition-colors hover:border-bronze hover:bg-white/15">{s}</button>
             ))}
           </div>
         )}
@@ -210,7 +210,7 @@ export function VisionPanel({ greeting, starters, onClose }: VisionText & { onCl
       <div className="border-t border-line px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3">
         <form
           onSubmit={(e) => { e.preventDefault(); ask(draft); }}
-          className="flex items-end gap-2 rounded-3xl border border-fg/25 bg-bg py-1 pe-1 ps-4 focus-within:border-bronze focus-within:outline-2 focus-within:outline-offset-1 focus-within:outline-bronze"
+          className="flex items-end gap-2 rounded-3xl border border-white/20 bg-white/8 py-1 pe-1 ps-4 focus-within:border-bronze focus-within:outline-2 focus-within:outline-offset-1 focus-within:outline-bronze"
         >
           <textarea
             ref={input}
@@ -233,13 +233,13 @@ export function VisionPanel({ greeting, starters, onClose }: VisionText & { onCl
             }}
             className="max-h-[120px] min-w-0 flex-1 resize-none bg-transparent py-2.5 text-base leading-6 text-fg placeholder:text-muted focus:outline-none"
           />
-          <button type="submit" aria-label="Send" disabled={busy || !draft.trim()} className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-burgundy text-white transition-colors hover:bg-fg disabled:bg-surface-2 disabled:text-muted">
+          <button type="submit" aria-label="Send" disabled={busy || !draft.trim()} className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-burgundy text-white transition-colors hover:bg-burgundy-bright disabled:bg-surface-2 disabled:text-muted">
             <svg viewBox="0 0 20 20" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M10 16V4M4.5 9.5 10 4l5.5 5.5" /></svg>
           </button>
         </form>
         <div className="mt-1 flex flex-wrap items-center justify-between gap-x-4 px-1 text-sm">
-          <button type="button" disabled={busy || Boolean(chat.sentTo)} onClick={() => { stick.current = true; setForm(true); }} className="min-h-10 font-medium text-burgundy hover:underline disabled:opacity-50">{t.team}</button>
-          <a href={whatsappLink(whatsapp)} target="_blank" rel="noopener noreferrer" onClick={() => trackLead("vision_whatsapp")} className="inline-flex min-h-10 items-center gap-1.5 font-medium text-burgundy hover:underline"><WhatsAppIcon /> WhatsApp</a>
+          <button type="button" disabled={busy || Boolean(chat.sentTo)} onClick={() => { stick.current = true; setForm(true); }} className="min-h-10 font-medium text-bronze hover:underline disabled:opacity-50">{t.team}</button>
+          <a href={whatsappLink(whatsapp)} target="_blank" rel="noopener noreferrer" onClick={() => trackLead("vision_whatsapp")} className="inline-flex min-h-10 items-center gap-1.5 font-medium text-bronze hover:underline"><WhatsAppIcon /> WhatsApp</a>
         </div>
         <p className="px-1 text-xs text-muted">{t.note} <Link href="/privacy" onClick={onNavigate} className="underline underline-offset-2 hover:text-fg">{t.privacy}</Link></p>
       </div>
@@ -248,10 +248,10 @@ export function VisionPanel({ greeting, starters, onClose }: VisionText & { onCl
 }
 
 function Bubble({ children }: { children: React.ReactNode }) {
-  return <div className="w-fit max-w-[92%] rounded-2xl rounded-es-md bg-surface px-4 py-2.5">{children}</div>;
+  return <div className="w-fit max-w-[92%] rounded-2xl rounded-es-md bg-white/8 px-4 py-2.5">{children}</div>;
 }
 
-const field = "mt-1 block w-full rounded-xl border border-fg/25 bg-bg px-3 py-2.5 text-base text-fg focus:border-bronze focus:outline-2 focus:outline-offset-1 focus:outline-bronze";
+const field = "mt-1 block w-full rounded-xl border border-white/20 bg-white/8 px-3 py-2.5 text-base text-fg focus:border-bronze focus:outline-2 focus:outline-offset-1 focus:outline-bronze";
 
 /** Name plus an email or phone number. It arrives under Enquiries in the admin panel, linked to this chat. */
 function ContactCard({ t, chatId, items, onSent }: { t: (typeof ui)[Lang]; chatId: string; items: Item[]; onSent: (name: string) => void }) {
@@ -282,15 +282,15 @@ function ContactCard({ t, chatId, items, onSent }: { t: (typeof ui)[Lang]; chatI
   };
 
   return (
-    <form onSubmit={submit} className="space-y-3 rounded-2xl border border-line bg-surface p-4 text-sm font-medium text-fg">
+    <form onSubmit={submit} className="space-y-3 rounded-2xl border border-line bg-white/5 p-4 text-sm font-medium text-fg">
       <p className="text-base">{t.formTitle}</p>
       <input name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
       <label className="block">{t.name}<input name="name" required maxLength={100} autoComplete="name" className={field} /></label>
       <label className="block">{t.email}<input name="email" type="email" maxLength={200} autoComplete="email" className={field} /></label>
       <label className="block">{t.phone}<input name="phone" type="tel" dir="auto" maxLength={40} autoComplete="tel" className={field} /></label>
       <label className="block">{t.more}<textarea name="note" rows={2} maxLength={2000} className={`${field} resize-none`} /></label>
-      {error && <p role="alert" className="font-normal text-red-700">{error}</p>}
-      <button type="submit" disabled={sending} className="min-h-11 w-full rounded-full bg-burgundy px-5 text-white transition-colors hover:bg-fg disabled:opacity-60">{sending ? t.sending : t.send}</button>
+      {error && <p role="alert" className="font-normal text-red-300">{error}</p>}
+      <button type="submit" disabled={sending} className="min-h-11 w-full rounded-full bg-burgundy px-5 text-white transition-colors hover:bg-burgundy-bright disabled:opacity-60">{sending ? t.sending : t.send}</button>
     </form>
   );
 }

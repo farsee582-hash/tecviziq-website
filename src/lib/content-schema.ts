@@ -130,7 +130,7 @@ export const defaults = {
     line1: "We build brands",
     line2: "that",
     words: heroWords,
-    intro: "Tecviziq is a UAE digital studio that runs branding, performance marketing, content, websites, film production and business intelligence under one roof, so strategy and execution stay with the same team.",
+    intro: "A digital studio in the UAE, working with brands anywhere. Strategy and execution stay with the same team, from the first idea to the final report.",
     video: null as Media | null,
     poster: null as Media | null,
     stats,

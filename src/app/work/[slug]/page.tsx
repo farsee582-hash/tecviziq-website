@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BeforeAfter } from "@/components/BeforeAfter";
-import { Brackets } from "@/components/Brackets";
 import { CtaBand } from "@/components/CtaBand";
 import { Reveal } from "@/components/Reveal";
-import { Container, Eyebrow } from "@/components/Section";
+import { Container } from "@/components/Section";
+import { NextProject } from "@/components/NextProject";
 import { ProjectGallery } from "@/components/ProjectGallery";
 import { ProjectMedia } from "@/components/ProjectMedia";
 import { getProjects } from "@/lib/projects";
@@ -42,16 +42,12 @@ export default async function CaseStudy(props: PageProps<"/work/[slug]">) {
 
   return (
     <>
-      <section className="relative overflow-hidden pb-12 pt-40 sm:pt-48">
-        <Container className="relative">
-          <Link href="/work" className="font-mono text-xs uppercase tracking-[0.25em] text-muted transition-colors hover:text-fg">
-            ← All work
-          </Link>
-          <div className="mt-10">
-            <Eyebrow>{project.concept ? `Concept project · ${project.client}` : project.client || "Project"}</Eyebrow>
-            <h1 className="max-w-5xl font-display text-4xl font-medium leading-[1.05] tracking-tight text-fg sm:text-6xl">{project.title}</h1>
-          </div>
-          <dl className="mt-12 grid grid-cols-2 gap-6 border-y border-line py-6 text-sm sm:grid-cols-4">
+      <section className="pb-8 pt-32 sm:pt-40">
+        <Container>
+          <Link href="/work" className="glass glass-link inline-block rounded-full px-5 py-2.5 text-sm text-white">← All work</Link>
+          <p className="mt-10 text-bronze">{project.concept ? `Concept project, ${project.client}` : project.client || "Project"}</p>
+          <h1 className="h1 mt-3 max-w-5xl text-balance"><span className="rise"><span>{project.title}</span></span></h1>
+          <dl className="glass mt-10 grid grid-cols-2 gap-6 rounded-3xl p-6 text-sm sm:grid-cols-4 sm:p-8">
             {[
               [project.concept ? "Client type" : "Client", project.client],
               ["Category", project.category],
@@ -61,8 +57,8 @@ export default async function CaseStudy(props: PageProps<"/work/[slug]">) {
               ([label, value]) =>
                 value && (
                   <div key={label}>
-                    <dt className="font-mono text-[11px] uppercase tracking-[0.25em] text-bronze">{label}</dt>
-                    <dd className="mt-2 text-cream">{value}</dd>
+                    <dt className="text-muted">{label}</dt>
+                    <dd className="mt-1.5 text-base text-white">{value}</dd>
                   </div>
                 ),
             )}
@@ -70,49 +66,39 @@ export default async function CaseStudy(props: PageProps<"/work/[slug]">) {
         </Container>
       </section>
 
-      <section>
-        <Container>
-          {project.cover ? (
-            <div className="overflow-hidden rounded-3xl border border-line">
-              <ProjectMedia media={project.cover} alt={project.title} eager />
-            </div>
-          ) : (
-          <Reveal className="grain relative aspect-[16/8] overflow-hidden rounded-3xl border border-line">
-            <div
-              aria-hidden="true"
-              className="absolute inset-0"
-              style={{
-                background: `radial-gradient(90% 90% at 25% 20%, ${project.accent}40 0%, transparent 62%), radial-gradient(70% 80% at 85% 90%, #6b69e033 0%, transparent 60%), linear-gradient(160deg, #f8f8fd, #e7e7f6)`,
-              }}
-            />
-            <div aria-hidden="true" className="bg-grid absolute inset-0 opacity-70" />
-            <Brackets size={22} className="absolute inset-6" />
-            <p className="absolute bottom-11 left-12 font-mono text-[11px] uppercase tracking-[0.25em] text-fg/70">
+      <Container>
+        {project.cover ? (
+          <div className="glass overflow-hidden rounded-[1.75rem] p-2 sm:rounded-[2.25rem] sm:p-3">
+            <div className="overflow-hidden rounded-[1.35rem] sm:rounded-[1.6rem]"><ProjectMedia media={project.cover} alt={project.title} eager /></div>
+          </div>
+        ) : (
+          <div className="glass relative aspect-[4/3] overflow-hidden rounded-[2rem] sm:aspect-[16/8]" style={{ background: `radial-gradient(90% 90% at 20% 0%, ${project.accent}, transparent 65%), radial-gradient(70% 80% at 90% 100%, #4a47c9, transparent 62%)` }}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/media/mark.webp" alt="" className="drift absolute left-1/2 top-[8%] h-[84%] w-auto -translate-x-1/2" />
+            <p className="absolute bottom-6 left-6 right-6 text-sm text-white/85 sm:bottom-8 sm:left-9">
               {project.concept ? "Concept project: an example of how we would approach this brief" : "Project visuals coming soon"}
             </p>
-          </Reveal>
-          )}
-        </Container>
-      </section>
+          </div>
+        )}
+      </Container>
 
       <section className="py-20 sm:py-28">
         <Container className="grid gap-12 lg:grid-cols-12">
           {project.summary && (
-            <Reveal className="lg:col-span-4">
-              <p className="font-mono text-[11px] uppercase tracking-[0.28em] text-bronze">Overview</p>
-              <p className="mt-4 font-display text-2xl leading-snug text-fg">{project.summary}</p>
+            <Reveal className="lg:col-span-5">
+              <p className="h3 text-balance">{project.summary}</p>
             </Reveal>
           )}
-          <div className="space-y-12 lg:col-span-7 lg:col-start-6">
+          <div className="space-y-5 lg:col-span-7">
             {[
               ["The challenge", project.challenge],
               ["Our approach", project.approach],
             ].map(
               ([title, body]) =>
                 body && (
-                  <Reveal key={title}>
-                    <h2 className="font-mono text-[11px] uppercase tracking-[0.28em] text-bronze">{title}</h2>
-                    <p className="mt-4 whitespace-pre-line text-lg leading-relaxed text-cream/90">{body}</p>
+                  <Reveal key={title} className="glass rounded-3xl p-7 sm:p-10">
+                    <h2 className="h3">{title}</h2>
+                    <p className="mt-4 whitespace-pre-line leading-relaxed text-cream sm:text-lg">{body}</p>
                   </Reveal>
                 ),
             )}
@@ -132,7 +118,7 @@ export default async function CaseStudy(props: PageProps<"/work/[slug]">) {
         <section className="pb-20 sm:pb-28">
           <Container>
             <Reveal>
-              <p className="mb-6 font-mono text-[11px] uppercase tracking-[0.28em] text-bronze">Before / After</p>
+              <h2 className="h2 mb-10">Before and after</h2>
               <BeforeAfter {...project.beforeAfter} />
             </Reveal>
           </Container>
@@ -140,33 +126,19 @@ export default async function CaseStudy(props: PageProps<"/work/[slug]">) {
       )}
 
       {project.focus.length > 0 && (
-      <section className="border-y border-line bg-surface py-20">
-        <Container>
-          <p className="font-mono text-[11px] uppercase tracking-[0.28em] text-bronze">{project.concept ? "What we'd measure" : "Highlights"}</p>
-          <ul className="mt-10 grid gap-10 sm:grid-cols-3">
-            {project.focus.map((f, i) => (
-              <Reveal as="li" key={f} delay={i * 100} className="border-l border-line pl-6">
-                <span className="font-mono text-sm text-bronze">{String(i + 1).padStart(2, "0")}</span>
-                <p className="mt-3 font-display text-2xl text-fg sm:text-3xl">{f}</p>
-              </Reveal>
-            ))}
-          </ul>
-        </Container>
-      </section>
+        <section className="pb-20 sm:pb-28">
+          <Container>
+            <h2 className="h2">{project.concept ? "What we'd measure" : "Highlights"}</h2>
+            <ul className="panes mt-10" data-cols="3">
+              {project.focus.map((f, i) => (
+                <Reveal as="li" key={f} delay={i * 100} className="glass h3 rounded-3xl p-8">{f}</Reveal>
+              ))}
+            </ul>
+          </Container>
+        </section>
       )}
 
-      {next.slug !== project.slug && (
-      <section className="py-20">
-        <Container>
-          <Link href={`/work/${next.slug}`} className="group block border-b border-line pb-10">
-            <p className="font-mono text-[11px] uppercase tracking-[0.28em] text-bronze">Next project</p>
-            <p className="mt-4 font-display text-3xl text-fg transition-transform duration-500 group-hover:translate-x-3 sm:text-5xl">
-              {next.title} →
-            </p>
-          </Link>
-        </Container>
-      </section>
-      )}
+      {next.slug !== project.slug && <Container><NextProject project={next} /></Container>}
 
       <CtaBand />
     </>

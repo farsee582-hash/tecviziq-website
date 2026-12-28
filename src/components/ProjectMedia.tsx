@@ -7,7 +7,7 @@ export function ProjectMedia({ media, alt, fill = false, eager = false, classNam
     return fill ? (
       <video src={`${media.url}#t=0.1`} preload="metadata" muted playsInline aria-label={alt} className={`${shape} ${className}`} />
     ) : (
-      <video src={`${media.url}#t=0.1`} preload="metadata" controls playsInline aria-label={alt} width={media.width} height={media.height} className={`${shape} max-h-[85vh] bg-fg ${className}`} />
+      <video src={`${media.url}#t=0.1`} preload="metadata" controls playsInline aria-label={alt} width={media.width} height={media.height} className={`${shape} max-h-[85vh] bg-surface ${className}`} />
     );
   }
   // eslint-disable-next-line @next/next/no-img-element

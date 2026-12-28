@@ -1,43 +1,29 @@
 import Link from "next/link";
-import { Brackets } from "@/components/Brackets";
 import { GhostButton, PrimaryButton } from "@/components/Buttons";
 import { Container } from "@/components/Section";
-import { ThreadEye } from "@/components/ThreadEye";
-import { StatusTicker } from "@/components/StatusTicker";
 import { services } from "@/lib/site";
 
 export default function NotFound() {
   return (
-    <section className="grain relative flex min-h-[90vh] items-center overflow-hidden pb-20 pt-32">
-      <ThreadEye density={0.6} />
-      <Container className="relative">
-        <div className="relative mx-auto max-w-3xl px-6 py-14 text-center sm:px-12">
-          <Brackets size={22} className="absolute inset-0" />
-
-          <div aria-hidden="true" className="flex items-center justify-center gap-[0.08em] font-display text-[28vw] font-semibold leading-none tracking-tighter text-fg sm:text-[180px]">
+    <section className="flex min-h-svh items-center pb-32 pt-28">
+      <Container>
+        <div className="glass relative overflow-hidden rounded-[2rem] px-5 py-12 text-center sm:px-12 sm:py-16">
+          <div aria-hidden="true" className="flex items-center justify-center text-[34vw] font-light leading-none tracking-tighter text-white/90 sm:text-[230px]">
             4
-            <span data-eye className="block h-[0.86em] w-[0.86em]" />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/media/mark.webp" alt="" className="drift mx-[0.04em] h-[0.92em] w-auto" />
             4
           </div>
-
-          <div className="mt-6">
-            <StatusTicker items={["Searching the archive...", "Checking the brief...", "Asking the editor...", "Page not found..."]} />
-          </div>
-
-          <h1 className="mt-6 font-display text-4xl text-fg sm:text-5xl">This page went <span className="whitespace-nowrap">off-brief.</span></h1>
-          <p className="mx-auto mt-5 max-w-md text-muted">It doesn&apos;t exist, or it moved. Here&apos;s where you might have been heading.</p>
-
-          <div className="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
+          <h1 className="h2 mt-6">This page went <span className="whitespace-nowrap">off-brief.</span></h1>
+          <p className="mx-auto mt-5 max-w-md text-cream">It doesn&apos;t exist, or it moved. Here&apos;s where you might have been heading.</p>
+          <div className="mt-9 flex flex-wrap justify-center gap-3">
             <PrimaryButton href="/">Back home</PrimaryButton>
             <GhostButton href="/contact">Talk to us</GhostButton>
           </div>
-
-          <ul className="mt-12 flex flex-wrap justify-center gap-2">
+          <ul className="mt-10 flex flex-wrap justify-center gap-2">
             {services.map((s) => (
               <li key={s.slug}>
-                <Link href={`/services/${s.slug}`} className="block rounded-full border border-line px-4 py-2 text-sm text-cream/80 transition-colors hover:border-bronze hover:text-fg">
-                  {s.title}
-                </Link>
+                <Link href={`/services/${s.slug}`} className="block rounded-full border border-white/15 px-4 py-2.5 text-sm text-white/80 transition-colors hover:border-bronze hover:text-white">{s.title}</Link>
               </li>
             ))}
           </ul>

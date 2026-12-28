@@ -8,11 +8,11 @@ export async function ClientLogos() {
   const { logos } = await getContent();
   if (!logos.length) return null;
   return (
-    <section aria-label="Clients" className="border-b border-line py-12">
+    <section aria-label="Clients" className="py-12">
       <Container>
-        <ul className="flex flex-wrap items-center justify-center gap-x-12 gap-y-8 sm:gap-x-16">
+        <ul className="flex flex-wrap items-center justify-center gap-4">
           {logos.map((l, i) => l.image && (
-            <li key={i}>
+            <li key={i} className="rounded-2xl bg-white/92 px-6 py-4">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={l.image.url} alt={l.name} width={l.image.width} height={l.image.height} loading="lazy" className="h-10 w-auto max-w-36 object-contain sm:h-12 sm:max-w-44" />
             </li>
@@ -28,12 +28,12 @@ export async function Reviews() {
   const { reviews } = await getContent();
   if (!reviews.length) return null;
   return (
-    <section className="border-t border-line bg-surface py-24 sm:py-32">
+    <section className="py-24 sm:py-32">
       <Container>
-        <SectionHeading eyebrow="Reviews" title="What clients say." />
+        <SectionHeading title="What clients say." center />
         <ul className="mt-16 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {reviews.map((r, i) => (
-            <Reveal as="li" key={i} delay={(i % 3) * 80} className="rounded-2xl border border-line bg-bg p-7">
+            <Reveal as="li" key={i} delay={(i % 3) * 80} className="glass rounded-3xl p-7">
               <figure className="flex h-full flex-col justify-between gap-8">
                 <blockquote className="whitespace-pre-line break-words leading-relaxed text-cream">“{r.quote}”</blockquote>
                 <figcaption className="flex items-center gap-4">

@@ -20,8 +20,6 @@ export function BrandMark({ className = "" }: { className?: string }) {
   );
 }
 
-/** Older name, kept so existing imports keep working. */
-export const MouseQ = BrandMark;
 
 /**
  * Official Tecviziq logo: Q mark, "tecviziq" wordmark and tagline.
@@ -31,11 +29,11 @@ export const MouseQ = BrandMark;
 export function Logo({ size = "md" }: { size?: "md" | "lg" }) {
   const big = size === "lg";
   return (
-    <Link href="/" aria-label="Tecviziq home" className="inline-block select-none text-burgundy">
+    <Link href="/" aria-label="Tecviziq home" className="inline-block select-none text-white">
       <svg
         viewBox="138 306 586 176"
         aria-hidden="true"
-        className={big ? "h-20 w-auto" : "h-10 w-auto sm:h-12"}
+        className={big ? "h-20 w-auto" : "h-9 w-auto sm:h-10"}
         fill="currentColor"
         style={{ fontFamily: "var(--font-poppins), Poppins, sans-serif" }}
       >

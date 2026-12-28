@@ -12,7 +12,7 @@ export const metadata: Metadata = { title: "Admin", robots: { index: false, foll
 
 export default function AdminPage() {
   return (
-    <div className="min-h-screen bg-surface">
+    <div data-admin className="min-h-screen bg-surface">
       <Suspense fallback={<p className="p-10 text-muted">Loading…</p>}>
         <Gate />
       </Suspense>

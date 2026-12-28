@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { JetBrains_Mono, Poppins } from "next/font/google";
+import { Cormorant_Garamond, JetBrains_Mono, Poppins } from "next/font/google";
 import { Analytics } from "@/components/Analytics";
 import { Cursor } from "@/components/Cursor";
 import { FloatingWhatsApp } from "@/components/FloatingWhatsApp";
@@ -12,9 +12,11 @@ import { Vision } from "@/components/vision/Vision";
 import { getContent } from "@/lib/content";
 import { site } from "@/lib/site";
 import "./globals.css";
+import "./site.css";
 
 const poppins = Poppins({ variable: "--font-poppins", subsets: ["latin"], weight: ["300", "400", "500", "600"] });
 const jetbrains = JetBrains_Mono({ variable: "--font-jetbrains", subsets: ["latin"], weight: ["400", "500"] });
+const cormorant = Cormorant_Garamond({ variable: "--font-serif-display", subsets: ["latin"], weight: ["400"] });
 
 export async function generateMetadata(): Promise<Metadata> {
   const { seo } = await getContent();
@@ -66,18 +68,19 @@ async function businessJsonLd() {
 }
 
 export const viewport: Viewport = {
-  themeColor: "#ffffff",
+  themeColor: "#07070c",
 };
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
   const { contact, vision } = await getContent();
   return (
-    <html lang="en" suppressHydrationWarning className={`${poppins.variable} ${jetbrains.variable} antialiased`}>
-      <body className="flex min-h-screen flex-col">
+    <html lang="en" suppressHydrationWarning className={`${poppins.variable} ${jetbrains.variable} ${cormorant.variable} antialiased`}>
+      <body suppressHydrationWarning className="flex min-h-screen flex-col">
         <SiteDetails whatsapp={contact.whatsapp} email={contact.email}>
           <SiteOnly>
             <script dangerouslySetInnerHTML={{ __html: introSkipScript }} />
             <IntroLoader />
+            <div aria-hidden="true" className="ambient" />
           </SiteOnly>
           <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-fg focus:px-4 focus:py-2 focus:text-bg">
             Skip to content
@@ -93,7 +96,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
           </SiteOnly>
           <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: await businessJsonLd() }} />
           <SiteOnly>
-            <FloatingWhatsApp raised={vision.on} />
+            <FloatingWhatsApp />
             {vision.on && <Vision greeting={vision.greeting} starters={vision.starters} />}
             <Cursor />
             <Analytics />

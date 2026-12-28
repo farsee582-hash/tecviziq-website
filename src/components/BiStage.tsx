@@ -80,8 +80,8 @@ export function BiStage() {
       <div className="mt-10 grid gap-10 lg:grid-cols-[minmax(0,4fr)_minmax(0,9fr)] lg:gap-16">
         <div className="flex min-h-[290px] flex-col lg:min-h-0 lg:justify-between">
           <div key={view} className="animate-step motion-reduce:animate-none" aria-live="polite">
-            <h2 className="font-display text-2xl leading-tight text-fg sm:text-3xl">{now.question}</h2>
-            <p className="mt-6 whitespace-nowrap text-6xl font-semibold tracking-tight text-fg lg:mt-10 xl:text-7xl">{value}</p>
+            <h2 className="h3">{now.question}</h2>
+            <p className="mt-6 whitespace-nowrap text-6xl font-light tracking-tight text-fg lg:mt-10 xl:text-7xl">{value}</p>
             <p className="mt-2 text-muted">{now.unit}</p>
             <p className="mt-6 max-w-sm leading-relaxed text-cream">{note}</p>
           </div>
@@ -95,7 +95,7 @@ export function BiStage() {
                   setTip(null);
                   setPerson(Number(e.target.value));
                 }}
-                className="mt-2 block w-full max-w-60 cursor-pointer rounded-lg border border-fg/30 bg-bg px-4 py-3 text-base text-fg"
+                className="mt-2 block w-full max-w-60 cursor-pointer rounded-lg border border-white/25 bg-surface-2 px-4 py-3 text-base text-fg"
               >
                 {PEOPLE.map((p, i) => (
                   <option key={p.name} value={i}>{`${p.name}, ${REGIONS[p.region]}`}</option>
@@ -105,7 +105,7 @@ export function BiStage() {
           ) : (
             view !== "sheet" && (
               <ul className="mt-6 space-y-2 text-sm text-muted">
-                <li className="flex items-center gap-3"><span className="h-2.5 w-2.5 rounded-full bg-bronze" />One dot is 10 customer visits</li>
+                <li className="flex items-center gap-3"><span className="h-2.5 w-2.5 rounded-full bg-[#8a87ff]" />One dot is 10 customer visits</li>
                 {view !== "vp" && <li className="flex items-center gap-3"><span className="h-2.5 w-2.5 rounded-full bg-[#e0703a]" />Below target</li>}
               </ul>
             )
@@ -126,7 +126,7 @@ export function BiStage() {
           />
           {tip && (
             <div
-              className="pointer-events-none absolute z-10 w-max -translate-x-1/2 -translate-y-full rounded-lg bg-fg px-3.5 py-2.5 text-sm text-white"
+              className="pointer-events-none absolute z-10 w-max -translate-x-1/2 -translate-y-full glass-dark rounded-xl px-3.5 py-2.5 text-sm text-white"
               style={{ left: `clamp(80px, ${tip.x}px, calc(100% - 80px))`, top: Math.max(tip.y - 6, 70) }}
             >
               <p className="font-semibold">{tip.value}</p>

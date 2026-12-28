@@ -1,250 +1,194 @@
 import type { Metadata } from "next";
-import { GhostButton, PrimaryButton } from "@/components/Buttons";
-import { CtaBand } from "@/components/CtaBand";
-import { MouseQ } from "@/components/Logo";
-import { ProjectCard } from "@/components/ProjectCard";
-import { EyeGlyph } from "@/components/EyeGlyph";
-import { Reveal } from "@/components/Reveal";
-import { Container, SectionHeading } from "@/components/Section";
-import { ServicesVision } from "@/components/ServicesVision";
-import { StatusTicker } from "@/components/StatusTicker";
+import Link from "next/link";
 import { BriefBuilder } from "@/components/BriefBuilder";
-import { CountUp } from "@/components/CountUp";
+import { GhostButton, PrimaryButton, WhatsAppIcon } from "@/components/Buttons";
+import { HomeMotion } from "@/components/HomeMotion";
+import { ProjectMedia } from "@/components/ProjectMedia";
+import { Reveal } from "@/components/Reveal";
 import { RotatingWord } from "@/components/RotatingWord";
-import { ThreadEye } from "@/components/ThreadEye";
-import { WorkStrip } from "@/components/WorkStrip";
-import { getProjects } from "@/lib/projects";
+import { Container, SectionHeading } from "@/components/Section";
+import { Services } from "@/components/Services";
+import { Showreel } from "@/components/Showreel";
 import { ClientLogos, Reviews } from "@/components/Trust";
+import { WorkCard } from "@/components/WorkCard";
 import { getContent } from "@/lib/content";
-import { site } from "@/lib/site";
+import { getProjects } from "@/lib/projects";
+import { whatsappLink } from "@/lib/site";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
-export default function Home() {
+const order = ["branding", "web-development", "digital-marketing", "content-creation", "production", "business-intelligence"];
+// The six services are named in full only in the Services section. Elsewhere they appear as
+// what a client wants (the strip) and what they receive (the giant list).
+const wants: Record<string, string> = { branding: "Look the part", "web-development": "Sell online", "digital-marketing": "Get more leads", "content-creation": "Stay in the feed", production: "Tell your story", "business-intelligence": "Know your numbers" };
+const results: Record<string, string> = { branding: "Logos & packaging", "web-development": "Online stores", "digital-marketing": "Ad campaigns", "content-creation": "Posts & reels", production: "Brand films", "business-intelligence": "Live dashboards" };
+
+const statement = "Good work starts with one clear brief. We plan it, make it and measure it, so nothing gets lost on the way.";
+
+const faqs = [
+  { q: "Can I hire you for just one thing?", a: "Yes. Start with a logo, a website or a single campaign, and add more later if you need it." },
+  { q: "Who will I work with?", a: "One team from start to finish. The people who plan the work also make it, so nothing gets lost between agencies." },
+  { q: "Do you work with clients outside the UAE?", a: "Yes. We are based in the UAE and can run a project online, wherever you are." },
+  { q: "How does a project start?", a: "Send us a WhatsApp message or build a short brief on this page. We learn your business, agree on what success looks like, then send you a plan." },
+  { q: "How much does a project cost?", a: "It depends on what you need. Tell us your goal, budget and timing, and we will prepare a proposal for you." },
+  { q: "How long does it take?", a: "Every plan comes with a timeline, agreed with you before any work begins." },
+];
+
+const delay = (d: string) => ({ "--d": d }) as React.CSSProperties;
+
+export default async function Home() {
+  const [{ home, services, about, contact }, projects] = await Promise.all([getContent(), getProjects()]);
+  const real = projects.filter((p) => !p.concept || p.label);
+  const works = (real.length ? real : projects).slice(0, 6);
+  const list = order.flatMap((slug) => services.filter((s) => s.slug === slug)).map((s) => ({ slug: s.slug, title: s.title.replace("E-c", "E\u2011c"), short: s.short, video: s.video ?? null }));
+
   return (
-    <>
-      {/* One set of threads for the hero and the services: it stays with the screen, above the page on phones
-          (where the services slide under the eye) and behind the words on computers. */}
-      <div data-journey className="relative">
-        <div className="pointer-events-none sticky top-0 z-20 -mb-[100lvh] h-lvh lg:z-0">
-          <ThreadEye travel />
-        </div>
-        <div className="relative lg:z-10">
-          <Hero />
-          <Marquee />
-          <ClientLogos />
-          <Services />
-        </div>
-      </div>
-      <Stats />
-      <Work />
-      <WorkStrip />
-      <Reviews />
-      <Process />
-      <Brief />
-      <CtaBand />
-    </>
-  );
-}
+    <div data-home>
+      <HomeMotion />
 
-async function Hero() {
-  const { home, services } = await getContent();
-  return (
-    <section className="relative overflow-hidden pb-10 pt-[4.5rem] max-lg:pt-28">
-      {home.video && (
-        <>
-          <video
-            className="absolute inset-0 h-full w-full object-cover"
-            src={home.video.url}
-            poster={home.poster?.url}
-            autoPlay
-            muted
-            loop
-            playsInline
-            aria-hidden="true"
-          />
-          {/* light wash so the headline stays readable over footage */}
-          <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-bg via-bg/80 to-bg/30" />
-        </>
-      )}
-
-      <Container className="relative flex min-h-[calc(100svh-7rem)] flex-col">
-        {/* where the thread eye sits: under the words on phones, beside them on computers */}
-        {!home.video && (
-          <div
-            data-eye
-            className="order-2 mx-auto mt-10 aspect-square w-[92vw] max-w-[560px] shrink-0 lg:absolute lg:right-[calc(2.5vw-clamp(0px,(100vw-80rem)/2,20rem))] lg:top-[calc(50%-1.75rem)] lg:mt-0 lg:w-[min(49vw,78svh,800px)] lg:max-w-none lg:-translate-y-1/2"
-          />
-        )}
-        <div className="relative lg:my-auto lg:w-[50%]">
-          <StatusTicker items={[...services.map((s) => s.status + "..."), "Building brands..."]} />
-
-          <h1 className="mt-6 font-display text-[11.3vw] font-medium leading-[1] text-fg sm:text-7xl lg:text-[min(5vw,12svh,90px)]">
-            <span className="lg:whitespace-nowrap">{home.line1}</span>
-            <br />
-            {home.line2} <RotatingWord words={home.words} className="text-gradient pr-[0.06em]" />
-          </h1>
-
-          <p className="mt-7 max-w-md text-base leading-relaxed text-muted sm:text-lg">{home.intro}</p>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <PrimaryButton href="/contact">Start a project</PrimaryButton>
-            <GhostButton href="/work">See our work</GhostButton>
+      {/* opening: the camera travels around the mark */}
+      <section className="relative flex min-h-svh items-end overflow-hidden">
+        <video data-hero className="hero-film" poster="/media/hero.webp" autoPlay muted loop playsInline aria-hidden="true">
+          <source src="/media/hero.mp4" type="video/mp4" media="(min-width: 768px)" />
+          <source src="/media/hero-phone.mp4" type="video/mp4" />
+        </video>
+        <Container className="relative flex flex-col gap-8 pb-28 sm:gap-10 lg:flex-row lg:items-end lg:justify-between">
+          <div>
+            <h1 className="h1">
+              <span className="rise"><span style={delay("0.25s")}>{home.line1}</span></span>
+              <span className="rise"><span style={delay("0.4s")}>{home.line2} <RotatingWord words={home.words} className="text-gradient pr-[0.06em]" /></span></span>
+            </h1>
+            <div className="fade mt-8 flex flex-wrap gap-2 sm:gap-3" style={delay("0.8s")}>
+              <PrimaryButton href="/contact">Start a project</PrimaryButton>
+              <GhostButton href="/work">See our work</GhostButton>
+            </div>
           </div>
-        </div>
+          <p className="fade max-w-[23rem] text-sm leading-relaxed text-white/85 lg:rounded-2xl lg:border lg:border-white/15 lg:bg-[#0b0b16]/65 lg:p-5 lg:backdrop-blur-xl" style={delay("1s")}>{home.intro}</p>
+        </Container>
+      </section>
 
-        <div className="order-3 relative mt-10 flex items-center gap-8 font-mono text-[11px] uppercase tracking-[0.25em] text-muted">
-          <span>{site.tagline}</span>
-          <a href="#services" className="hidden items-center gap-3 transition-colors hover:text-fg sm:flex">
-            Scroll
-            <MouseQ className="h-5 w-4 text-bronze" />
-          </a>
-        </div>
+      <Container>
+        <ul className="cells glass" aria-label="What brings you here?">
+          {list.map((s) => <li key={s.slug}><Link href={`/services/${s.slug}`}>{wants[s.slug] ?? s.title}</Link></li>)}
+        </ul>
       </Container>
-    </section>
-  );
-}
+      <ClientLogos />
 
-function Marquee() {
-  const words = ["Branding", "Performance Marketing", "Content", "Websites", "E-commerce", "Brand Films", "Product Shoots", "AI Imagery", "Social Media", "Dashboards"];
-  const row = [...words, ...words];
-  return (
-    <div aria-hidden="true" className="overflow-hidden border-y border-line bg-surface py-5 lg:bg-surface/70">
-      <div className="animate-marquee flex w-max gap-10">
-        {row.map((w, i) => (
-          <span key={i} className="flex items-center gap-10 font-display text-xl text-fg/70 sm:text-2xl">
-            {w}
-            <EyeGlyph className="h-4 w-6 text-bronze" delay={-(i * 1.7) % 6} />
-          </span>
-        ))}
+      {/* statement, lit word by word */}
+      <section data-words className="relative h-[210svh]">
+        <div className="sticky top-0 flex h-svh items-center justify-center overflow-hidden">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img data-stone src="/media/stone.webp" alt="" className="absolute left-1/2 top-1/2 w-[min(120vw,860px)] max-w-none -translate-x-1/2 -translate-y-1/2 opacity-60" />
+          <p className="h2 relative mx-6 max-w-[21em] text-balance text-center">
+            {statement.split(" ").map((w, i) => <span key={i} data-w>{w} </span>)}
+          </p>
+        </div>
+      </section>
+
+      {/* a showreel uploaded in the admin panel is used instead of ours */}
+      <section id="showreel" data-grow className="relative scroll-mt-24 px-3 sm:px-6">
+        <Showreel src={home.video?.url ?? "/media/showreel.mp4"} small={home.video ? undefined : "/media/showreel-phone.mp4"} poster={home.video ? home.poster?.url ?? "" : "/media/showreel.webp"} />
+      </section>
+
+      <section className="relative overflow-hidden py-40 sm:py-60">
+        <div aria-hidden="true" className="pass">
+          {[0, 1].map((k) => <span key={k}>Think · Design · Build · Film · Launch · Measure ·&nbsp;</span>)}
+        </div>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img data-float src="/media/mark.webp" alt="" loading="lazy" className="absolute left-1/2 top-1/2 h-[380px] w-auto max-w-none -translate-x-1/2 -translate-y-1/2 sm:h-[520px]" />
+      </section>
+
+      <section id="services" className="scroll-mt-24 pb-28 sm:pb-40">
+        <Container>
+          <div className="mb-10 flex flex-col justify-between gap-6 sm:mb-14 lg:flex-row lg:items-end">
+            <h2 className="h2">Six disciplines.<br />One team.</h2>
+            <p className="max-w-[21rem] text-sm leading-relaxed text-white/70">Pick one, or combine a few.</p>
+          </div>
+          <Services items={list} />
+        </Container>
+      </section>
+
+      {/* work, sideways, while the page turns from black to the brand colour */}
+      <div data-tint>
+        <section data-side className="relative">
+          <div className="side">
+            <div data-track className="track">
+              <div className="side-intro">
+                <h2 className="h2">Work you<br />can look at.</h2>
+                <p className="mt-6 max-w-[19rem] text-sm leading-relaxed text-white/75">Brands, stores, packaging and dashboards, from the first sketch to the finished thing.</p>
+              </div>
+              {works.map((p) => (
+                <WorkCard key={p.slug} slug={p.slug} name={p.concept ? p.title : p.client || p.title} tag={p.concept ? p.label ?? "Concept" : p.category} summary={p.summary} pictures={[p.cover, ...(p.media ?? [])].flatMap((m) => (m && m.type === "image" ? [m.url] : [])).filter((u, i, a) => a.indexOf(u) === i).slice(0, 3)} />
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section data-caps className="relative h-[230svh]">
+          <div className="sticky top-0 flex h-svh items-center justify-center overflow-hidden">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img data-engrave src="/media/engraving.webp" alt="" loading="lazy" className="absolute h-[92svh] w-auto max-w-none opacity-0" />
+            <ul className="relative text-center">
+              {list.map((s) => (
+                <li key={s.slug} data-c><Link href={`/services/${s.slug}`} className="caps">{results[s.slug] ?? s.title}</Link></li>
+              ))}
+            </ul>
+          </div>
+        </section>
       </div>
-    </div>
-  );
-}
 
-async function Services() {
-  const { services } = await getContent();
-  return (
-    <section id="services" className="scroll-mt-20 pt-24 sm:pt-32">
-      <Container>
-        <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
-          <SectionHeading
-            eyebrow="What we do"
-            title={
-              <>
-                Six disciplines.
-                <br />
-                One team.
-              </>
-            }
-            intro="Most brands juggle a branding studio, a marketing agency, a content team, a web developer, a production house and a data analyst. We do all six, and they share one brief."
-          />
-          <Reveal>
-            <GhostButton href="/services">All services</GhostButton>
-          </Reveal>
-        </div>
-      </Container>
-      <ServicesVision
-        items={services.map(({ slug, number, title, status, short, deliverables, video }) => ({ slug, number, title, status, short, deliverables, video: video ?? null }))}
-      />
-    </section>
-  );
-}
-
-async function Stats() {
-  const { home } = await getContent();
-  return (
-    <section className="border-y border-line bg-surface py-20">
-      <Container>
-        <dl className="grid grid-cols-2 gap-y-12 lg:grid-cols-4">
-          {home.stats.map((s, i) => (
-            <Reveal key={i} delay={i * 80} className="focus-pull border-l border-line pl-6">
-              <dd className="font-display text-3xl font-medium text-fg sm:text-6xl">
-                <CountUp value={s.value} />
-              </dd>
-              <dt className="mt-3 max-w-[14rem] text-sm text-muted">{s.label}</dt>
-            </Reveal>
-          ))}
-        </dl>
-      </Container>
-    </section>
-  );
-}
-
-async function Work() {
-  const projects = await getProjects();
-  const real = projects.some((p) => !p.concept);
-  return (
-    <section className="py-24 sm:py-32">
-      <Container>
-        <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
-          {real ? (
-            <SectionHeading eyebrow="Work" title="Selected projects." intro="A few of the projects we have designed for our clients." />
-          ) : (
-            <SectionHeading eyebrow="Concept work" title="How we would tackle it." intro="Sample briefs that show our approach. Client case studies are coming soon." />
+      <section className="pt-28 sm:pt-40">
+        <Container>
+          <SectionHeading title={<>A clear process,<br />no surprises.</>} center />
+          <ol className="panes mt-14 sm:mt-20" data-cols="4">
+            {home.steps.map((s, i) => (
+              <Reveal as="li" key={i} delay={i * 90} className="glass spotlight rounded-3xl p-7">
+                <span className="text-sm text-bronze">{s.step}</span>
+                <h3 className="h3 mt-8 lg:mt-20">{s.title}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-white/75">{s.text}</p>
+              </Reveal>
+            ))}
+          </ol>
+          {home.stats.length > 0 && (
+            <dl className="glass mt-4 grid grid-cols-2 gap-8 rounded-3xl p-8 lg:grid-cols-4">
+              {home.stats.map((s, i) => (
+                <div key={i} className="flex flex-col-reverse justify-end gap-2"><dt className="text-sm text-muted">{s.label}</dt><dd className="h2">{s.value}</dd></div>
+              ))}
+            </dl>
           )}
-          <Reveal>
-            <GhostButton href="/work">{real ? "All work" : "All concepts"}</GhostButton>
-          </Reveal>
-        </div>
-        <div className="mt-16 grid gap-x-8 gap-y-16 md:grid-cols-2">
-          {projects.slice(0, 4).map((p, i) => (
-            <Reveal key={p.slug} delay={(i % 2) * 120} className={i % 2 === 1 ? "md:mt-24" : ""}>
-              <ProjectCard project={p} index={i} />
-            </Reveal>
-          ))}
-        </div>
-      </Container>
-    </section>
-  );
-}
+        </Container>
+      </section>
 
-async function Process() {
-  const { home } = await getContent();
-  return (
-    <section className="relative overflow-hidden py-24 sm:py-32 lg:pt-40">
-      {/* computers only: an eye peeking over the steps, looking down at them */}
-      <ThreadEye mode="scroll" lift={-0.6} density={0.7} />
-      <Container className="relative">
-        <div data-eye className="absolute -top-24 right-10 hidden aspect-square w-[440px] lg:block" />
-        <SectionHeading eyebrow="How we work" title="A clear process, no surprises." />
-        <ol className="relative mt-16 grid gap-6 md:grid-cols-2 lg:mt-44 lg:grid-cols-4">
-          {home.steps.map((p, i) => (
-            <Reveal as="li" key={p.step} delay={i * 100} className="spotlight relative rounded-2xl border border-line bg-bg p-7">
-              <span className="font-mono text-sm text-bronze">{p.step}</span>
-              <h3 className="mt-8 font-display text-xl text-fg">{p.title}</h3>
-              <p className="mt-3 text-sm leading-relaxed text-muted">{p.text}</p>
-              {i < home.steps.length - 1 && <span aria-hidden="true" className="absolute -right-3 top-1/2 hidden h-px w-6 bg-bronze/50 lg:block" />}
-            </Reveal>
-          ))}
-        </ol>
-      </Container>
-    </section>
-  );
-}
+      <Reviews />
 
-function Brief() {
-  return (
-    <section id="brief" className="scroll-mt-20 pb-8">
-      <Container>
-        <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
-          <div className="lg:col-span-4">
-            <SectionHeading
-              eyebrow="Build your brief"
-              title={
-                <>
-                  Three taps.
-                  <br />
-                  One message.
-                </>
-              }
-              intro="Tell us what you need, your budget and your timing. We turn it into a WhatsApp message you can send in one click."
-            />
+      <section id="brief" className="scroll-mt-24 py-28 sm:py-40">
+        <Container className="grid gap-12 lg:grid-cols-[22rem_1fr] lg:items-center lg:gap-20">
+          <SectionHeading title={<>Three taps.<br />One message.</>} intro="Tell us what you need, your budget and your timing. We turn it into a WhatsApp message you can send in one click." />
+          <Reveal><BriefBuilder /></Reveal>
+        </Container>
+      </section>
+
+      <section className="pb-28 sm:pb-40">
+        <Container className="grid gap-12 lg:grid-cols-[22rem_1fr] lg:gap-20">
+          <div>
+            <h2 className="h2">What people<br />often ask</h2>
+            <div className="glass mt-10 rounded-3xl p-7 text-center max-lg:hidden">
+              {about.portrait && <span className="relative mx-auto block h-24 w-24 overflow-hidden rounded-full"><ProjectMedia media={about.portrait} alt={about.name} fill className="object-top" /></span>}
+              <p className="h3 mt-5">{about.name}</p>
+              <p className="mt-1 text-sm text-muted">{about.role}</p>
+              <a href={whatsappLink(contact.whatsapp)} target="_blank" rel="noopener noreferrer" className="mt-6 flex items-center justify-center gap-2.5 rounded-full bg-white py-3.5 text-sm font-medium text-bg transition-colors hover:bg-[#c9c8ff]"><WhatsAppIcon /> Send a message</a>
+            </div>
           </div>
-          <Reveal className="lg:col-span-8">
-            <BriefBuilder />
-          </Reveal>
-        </div>
-      </Container>
-    </section>
+          <div className="space-y-3 self-start">
+            {faqs.map((f) => (
+              <details key={f.q} className="faq glass">
+                <summary>{f.q}<span aria-hidden="true" /></summary>
+                <p>{f.a}</p>
+              </details>
+            ))}
+          </div>
+        </Container>
+      </section>
+    </div>
   );
 }

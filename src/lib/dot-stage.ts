@@ -12,12 +12,15 @@ type Spot = { x: number; y: number; r: number; c: RGB };
 type Zone = { x: number; y: number; w: number; h: number; tip: Omit<Tip, "x" | "y"> };
 type Layout = { spots: Spot[]; zones: Zone[]; decor: (g: CanvasRenderingContext2D) => void };
 
-const INDIGO: RGB = [74, 71, 201];
+const INDIGO: RGB = [138, 135, 255];
 const ORANGE: RGB = [224, 112, 58];
-const PALE: RGB = [212, 211, 241];
-const INK = "#2c2a7e";
-const MUTED = "#5f5e7a";
-const RULE = "rgb(44 42 126 / 0.14)";
+const PALE: RGB = [58, 57, 98];
+const INK = "#ffffff";
+const MUTED = "#a3a2b8";
+const RULE = "rgb(255 255 255 / 0.14)";
+
+/** Gap around the target lines, in the colour of the panel behind. */
+const GAP = "#12121f";
 
 const DOTS = PEOPLE.flatMap((p, person) => p.months.flatMap((n, month) => Array.from({ length: n }, () => ({ person, month }))));
 
@@ -173,7 +176,7 @@ export class DotStage {
           this.text(g, p.name, 2, rh * (i + 1.5), { size });
           p.months.forEach((n, m) => {
             const a = at(i, m);
-            this.text(g, visits(n), a.x, a.y, { size, align: "center", color: "#2b2a45" });
+            this.text(g, visits(n), a.x, a.y, { size, align: "center", color: "#d6d6e2" });
           });
         });
       },
@@ -210,7 +213,7 @@ export class DotStage {
         MONTHS.forEach((m, i) => {
           this.text(g, this.small ? m[0] : m, cw * (i + 0.5), base + 22, { size: this.small ? 12 : 13, align: "center" });
           const y = lastY(i);
-          this.line(g, left(i) - 3, y, left(i) + cols * s + 3, y, "#ffffff", 6);
+          this.line(g, left(i) - 3, y, left(i) + cols * s + 3, y, GAP, 6);
           this.line(g, left(i) - 3, y, left(i) + cols * s + 3, y, INK, 2);
         });
         this.line(g, 1, 10, 19, 10, INK, 2);
@@ -219,7 +222,7 @@ export class DotStage {
     };
   }
 
-  /** Regional Manager: four irises. The ring is the target. */
+  /** Regional Manager: four circles. The ring is the target. */
   private region(): Layout {
     const cw = this.w / 2;
     const ch = this.h / 2;
@@ -244,7 +247,7 @@ export class DotStage {
       decor: (g) => {
         REGION_TOTALS.forEach((r, i) => {
           const m = mid(i);
-          for (const [color, width] of [["#ffffff", 5], [INK, 1.75]] as const) {
+          for (const [color, width] of [[GAP, 5], [INK, 1.75]] as const) {
             g.strokeStyle = color;
             g.lineWidth = width;
             g.beginPath();
@@ -286,7 +289,7 @@ export class DotStage {
           this.text(g, p.name, 0, y(i), { size: this.small ? 12 : 14, color: INK, weight: 500 });
           this.text(g, percent(p.total, p.target), this.w, y(i), { size: this.small ? 12 : 14, align: "right" });
           const x = left + (p.target / 2) * s;
-          this.line(g, x, y(i) - s - 2, x, y(i) + s + 2, "#ffffff", 6);
+          this.line(g, x, y(i) - s - 2, x, y(i) + s + 2, GAP, 6);
           this.line(g, x, y(i) - s - 2, x, y(i) + s + 2, INK, 2);
         });
         this.line(g, left + 1, 5, left + 1, 17, INK, 2);
