@@ -12,8 +12,8 @@ export const site = {
     "Tecviziq is a digital studio in the UAE for branding, performance marketing, content, websites, film production and business intelligence, built under one roof.",
   url: "https://www.tecviziq.com", // live domain (tecviziq.com redirects here)
   email: "admin@tecviziq.com",
-  whatsapp: "917558909644", // digits only, with country code
-  phoneDisplay: "+91 75589 09644",
+  whatsapp: "971589507113", // digits only, with country code
+  phoneDisplay: "+971 58 950 7113",
   location: "UAE",
   socials: [
     { label: "Instagram", href: "https://www.instagram.com/tecviziq/" },

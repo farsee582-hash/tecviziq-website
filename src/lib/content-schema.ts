@@ -87,7 +87,7 @@ export const sections: Section[] = [
   {
     id: "contact", group: "Settings", title: "Contact details", path: "/contact",
     fields: [
-      { key: "whatsapp", label: "WhatsApp number", type: "phone", required: true, hint: "With country code, for example +91 75589 09644." },
+      { key: "whatsapp", label: "WhatsApp number", type: "phone", required: true, hint: "With country code, for example +971 58 950 7113." },
       { key: "phone", label: "Phone number to show", type: "text", required: true, max: 30 },
       { key: "email", label: "Email", type: "email", required: true },
       { key: "location", label: "Location", type: "text", required: true, max: 120 },
