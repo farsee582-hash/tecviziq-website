@@ -19,6 +19,7 @@ export const site = {
     { label: "Instagram", href: "https://www.instagram.com/tecviziq/" },
     { label: "LinkedIn", href: "https://www.linkedin.com/company/tecviziq/" },
     { label: "X", href: "https://x.com/Tecviziq" },
+    { label: "Facebook", href: "https://www.facebook.com/profile.php?id=61597433312558" },
   ],
 };
 

@@ -154,7 +154,7 @@ export const defaults = {
     instagram: social("Instagram"),
     linkedin: social("LinkedIn"),
     x: social("X"),
-    facebook: "",
+    facebook: social("Facebook"),
     youtube: "",
   },
   vision: {
