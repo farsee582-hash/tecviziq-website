@@ -5,6 +5,7 @@ import { nav, services, site, whatsappLink } from "@/lib/site";
 import { DubaiTime } from "./DubaiTime";
 import { BrandMark } from "./Logo";
 import { Container } from "./Section";
+import { SocialIcon } from "./SocialIcon";
 
 export async function Footer() {
   const [{ contact, socials }, projects] = await Promise.all([getContent(), getProjects()]);
@@ -13,8 +14,9 @@ export async function Footer() {
     { title: "Studio", links: [...nav, { label: "Privacy policy", href: "/privacy" }] },
     { title: "Services", links: services.map((s) => ({ label: s.title, href: `/services/${s.slug}` })) },
     { title: "Work", links: works.map((w) => ({ label: w.concept ? w.title : w.client || w.title, href: `/work/${w.slug}` })) },
-    { title: "Contact", links: [{ label: contact.email, href: `mailto:${contact.email}` }, { label: `WhatsApp ${contact.phone}`, href: whatsappLink(contact.whatsapp) }, ...socials.map((s) => ({ label: s.label, href: s.href }))] },
+    { title: "Contact", links: [{ label: contact.email, href: `mailto:${contact.email}` }, { label: contact.phone, href: `tel:${contact.phone.replace(/[^+\d]/g, "")}` }] },
   ];
+  const icons = [{ label: "WhatsApp", href: whatsappLink(contact.whatsapp) }, ...socials.filter((s) => s.label !== "WhatsApp")];
   return (
     <footer className="site-ui relative overflow-hidden">
       <Container>
@@ -27,6 +29,13 @@ export async function Footer() {
                   <li key={l.label}><Link href={l.href} className="block break-words py-1 text-white/80 transition-colors hover:text-white">{l.label}</Link></li>
                 ))}
               </ul>
+              {c.title === "Contact" && (
+                <ul className="mt-4 flex flex-wrap gap-2.5">
+                  {icons.map((s) => (
+                    <li key={s.label}><a href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label} title={s.label} className="grid h-11 min-w-11 place-items-center rounded-full border border-white/20 bg-white/5 text-white transition-colors hover:bg-white hover:text-bg"><SocialIcon name={s.label} /></a></li>
+                  ))}
+                </ul>
+              )}
             </div>
           ))}
         </div>

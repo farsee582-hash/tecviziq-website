@@ -3,7 +3,6 @@ import Link from "next/link";
 import { BriefBuilder } from "@/components/BriefBuilder";
 import { GhostButton, PrimaryButton, WhatsAppIcon } from "@/components/Buttons";
 import { HomeMotion } from "@/components/HomeMotion";
-import { ProjectMedia } from "@/components/ProjectMedia";
 import { Reveal } from "@/components/Reveal";
 import { RotatingWord } from "@/components/RotatingWord";
 import { Container, SectionHeading } from "@/components/Section";
@@ -37,7 +36,7 @@ const faqs = [
 const delay = (d: string) => ({ "--d": d }) as React.CSSProperties;
 
 export default async function Home() {
-  const [{ home, services, about, contact }, projects] = await Promise.all([getContent(), getProjects()]);
+  const [{ home, services, contact }, projects] = await Promise.all([getContent(), getProjects()]);
   const real = projects.filter((p) => !p.concept || p.label);
   const works = (real.length ? real : projects).slice(0, 6);
   const list = order.flatMap((slug) => services.filter((s) => s.slug === slug)).map((s) => ({ slug: s.slug, title: s.title.replace("E-c", "E\u2011c"), short: s.short, video: s.video ?? null }));
@@ -172,12 +171,8 @@ export default async function Home() {
         <Container className="grid gap-12 lg:grid-cols-[22rem_1fr] lg:gap-20">
           <div>
             <h2 className="h2">What people<br />often ask</h2>
-            <div className="glass mt-10 rounded-3xl p-7 text-center max-lg:hidden">
-              {about.portrait && <span className="relative mx-auto block h-24 w-24 overflow-hidden rounded-full"><ProjectMedia media={about.portrait} alt={about.name} fill className="object-top" /></span>}
-              <p className="h3 mt-5">{about.name}</p>
-              <p className="mt-1 text-sm text-muted">{about.role}</p>
-              <a href={whatsappLink(contact.whatsapp)} target="_blank" rel="noopener noreferrer" className="mt-6 flex items-center justify-center gap-2.5 rounded-full bg-white py-3.5 text-sm font-medium text-bg transition-colors hover:bg-[#c9c8ff]"><WhatsAppIcon /> Send a message</a>
-            </div>
+            <p className="mt-6 max-w-md leading-relaxed text-white/75">Every project is different, so your question may not be on this list. Tell us what you&apos;re planning, even if it&apos;s only a rough idea. We&apos;ll tell you what we would do first and what we need from you to begin.</p>
+            <a href={whatsappLink(contact.whatsapp)} target="_blank" rel="noopener noreferrer" className="mt-8 inline-flex items-center gap-2.5 rounded-full bg-white px-7 py-3.5 text-sm font-medium text-bg transition-colors hover:bg-[#c9c8ff]"><WhatsAppIcon /> Send a message</a>
           </div>
           <div className="space-y-3 self-start">
             {faqs.map((f) => (
