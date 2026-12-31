@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { BiStage } from "@/components/BiStage";
 import { CtaBand } from "@/components/CtaBand";
+import { DataModel } from "@/components/DataModel";
 import { NextProject } from "@/components/NextProject";
+import { ProjectGallery } from "@/components/ProjectGallery";
 import { Reveal } from "@/components/Reveal";
 import { Container } from "@/components/Section";
 import { getProjects } from "@/lib/projects";
 import { biProject as project } from "@/lib/site";
 
 const { title } = project;
-const description = "An interactive business intelligence demo: the same sales numbers, rearranged for each person who needs them.";
+const description = "A Power BI sales dashboard with one page for each person who needs it, shown with sample data.";
 
 export const metadata: Metadata = { title, description, alternates: { canonical: `/work/${project.slug}` }, openGraph: { title, description, images: [project.cover!.url] } };
 
@@ -22,31 +23,37 @@ export default async function BiProject() {
   const next = projects[(projects.findIndex((p) => p.slug === project.slug) + 1) % projects.length];
   return (
     <>
-      <section className="pb-20 pt-32 sm:pt-36">
+      <section className="pb-8 pt-32 sm:pt-40">
         <Container>
           <Link href="/work" className="glass glass-link inline-block rounded-full px-5 py-2.5 text-sm text-white">← All work</Link>
-          <div className="mt-10 grid items-end gap-6 lg:grid-cols-[minmax(0,8fr)_minmax(0,5fr)] lg:gap-16">
-            <h1 className="h1 text-balance">{title}</h1>
-            <p className="max-w-md leading-relaxed text-muted">
-              An interactive demo, based on a sales dashboard designed by Junaise PT. The company, people and numbers here are invented. Pick who is looking.
-            </p>
-          </div>
-          <div className="glass mt-10 rounded-[2rem] p-5 sm:p-10">
-            <BiStage />
-          </div>
-        </Container>
-      </section>
-
-      <section className="pb-20 sm:pb-28">
-        <Container>
-          <dl className="glass grid grid-cols-2 gap-6 rounded-3xl p-6 text-sm sm:grid-cols-4 sm:p-8">
-            {[["Project type", project.label], ["BI design", "Junaise PT"], ["Service", project.category], ["Year", project.year]].map(([label, value]) => (
+          <p className="mt-10 text-bronze">{project.label}</p>
+          <h1 className="h1 mt-3 max-w-5xl text-balance"><span className="rise"><span>{title}</span></span></h1>
+          <dl className="glass mt-10 grid grid-cols-2 gap-6 rounded-3xl p-6 text-sm sm:grid-cols-4 sm:p-8">
+            {[["Built in", "Power BI"], ["BI design", "Junaise PT"], ["Service", project.category], ["Year", project.year]].map(([label, value]) => (
               <div key={label}>
                 <dt className="text-muted">{label}</dt>
-                <dd className="mt-1 text-base text-fg">{value}</dd>
+                <dd className="mt-1.5 text-base text-white">{value}</dd>
               </div>
             ))}
           </dl>
+        </Container>
+      </section>
+
+      <Container>
+        <div className="glass overflow-hidden rounded-[1.75rem] p-2 sm:rounded-[2.25rem] sm:p-3">
+          <picture>
+            <source media="(max-width: 639px)" srcSet="/work/bi-laptop-phone.webp" width={1100} height={960} />
+            <img src={project.cover!.url} alt="Laptop showing the Vice President page of the Power BI sales dashboard" width={2000} height={1250} className="block h-auto w-full rounded-[1.35rem] sm:rounded-[1.6rem]" />
+          </picture>
+        </div>
+      </Container>
+
+      <section className="py-20 sm:py-28">
+        <Container>
+          <Reveal className="grid gap-6 pb-10 lg:grid-cols-2 lg:gap-16">
+            <p className="h3 text-balance">{project.summary}</p>
+            <p className="max-w-xl leading-relaxed text-muted">The names and numbers on these screens are samples.</p>
+          </Reveal>
           <div className="mt-5 grid gap-5 lg:grid-cols-2">
             {[["The challenge", project.challenge], ["Our approach", project.approach]].map(([heading, body]) => (
               <Reveal key={heading} className="glass rounded-3xl p-7 sm:p-10">
@@ -56,6 +63,10 @@ export default async function BiProject() {
             ))}
           </div>
         </Container>
+      </section>
+
+      <section className="pb-14 sm:pb-20">
+        <Container><ProjectGallery media={project.media!} title={title} /></Container>
       </section>
 
       <section className="py-14 sm:py-20">
@@ -83,9 +94,21 @@ export default async function BiProject() {
       <section className="py-14 sm:py-20">
         <Container>
           <Reveal className="grid gap-6 lg:grid-cols-2 lg:gap-16">
+            <h2 className="h2 text-balance">Data modeling</h2>
+            <p className="max-w-xl leading-relaxed text-muted sm:text-lg">
+              This is the part nobody sees in the meeting. Every visit and every goal is stored once, then linked to the customer, the place, the date and the person it belongs to.
+            </p>
+          </Reveal>
+          <Reveal className="glass mt-12 rounded-[2rem] p-4 sm:p-8"><DataModel /></Reveal>
+        </Container>
+      </section>
+
+      <section className="py-14 sm:py-20">
+        <Container>
+          <Reveal className="grid gap-6 lg:grid-cols-2 lg:gap-16">
             <h2 className="h2 text-balance">BI experience from inside GAC</h2>
             <p className="max-w-xl leading-relaxed text-cream sm:text-lg">
-              Junaise PT, who designed the dashboard behind this demo, has worked in business intelligence for GAC, the global shipping and logistics group. Nothing on this page is GAC data.
+              Junaise PT, who designed this dashboard, has worked in business intelligence for GAC, the global shipping and logistics group. Nothing on this page is GAC data.
             </p>
           </Reveal>
         </Container>

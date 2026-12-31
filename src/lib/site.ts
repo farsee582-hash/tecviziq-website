@@ -220,7 +220,7 @@ export type Project = {
   beforeAfter?: { before: string; after: string; caption?: string };
 };
 
-// Our own interactive BI demo, with invented data. It has its own page in app/work/one-dashboard-four-views
+// Our Power BI dashboard, shown with invented data. It has its own page in app/work/one-dashboard-four-views
 // and stays under Work even when the concept projects below are switched off.
 export const biProject: Project = {
   slug: "one-dashboard-four-views",
@@ -230,15 +230,19 @@ export const biProject: Project = {
   services: ["Business Intelligence"],
   year: "2026",
   concept: true,
-  label: "Interactive demo",
-  summary: "One set of sales numbers, rearranged for each person who needs them. Pick a role and watch the data move.",
+  label: "Power BI dashboard",
+  summary: "A Power BI sales dashboard with its own page for the Vice President, regional managers, teams and account managers.",
   challenge:
     "A sales team keeps a year of customer visits in one long sheet. The Vice President, the regional managers and the account managers each need a different answer from it, so each of them ends up building their own report.",
   approach:
     "Start with the question each person asks, then give each one a single screen that answers it. Every screen reads the same numbers, so a healthy total can be followed down to the region, the team and the person behind it.",
   focus: [],
   accent: "#2c2a7e",
-  cover: { url: "/work/bi-cover.webp", type: "image", width: 1600, height: 1200 },
+  cover: { url: "/work/bi-laptop.webp", type: "image", width: 2000, height: 1250 },
+  media: [
+    { url: "/work/bi-office.webp", type: "image", width: 2000, height: 1125 },
+    ...["regional-manager", "account-manager", "vice-president", "team", "actual-vs-target"].map((page) => ({ url: `/work/bi-${page}.webp`, type: "image" as const, width: 1900, height: 1084 })),
+  ],
 };
 
 // These are CONCEPT projects that show how Tecviziq would approach a brief.
