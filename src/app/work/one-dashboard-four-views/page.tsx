@@ -6,7 +6,7 @@ import { NextProject } from "@/components/NextProject";
 import { ProjectGallery } from "@/components/ProjectGallery";
 import { Reveal } from "@/components/Reveal";
 import { Container } from "@/components/Section";
-import { getProjects } from "@/lib/projects";
+import { getProjects, nextProject } from "@/lib/projects";
 import { biProject as project } from "@/lib/site";
 
 const { title } = project;
@@ -19,8 +19,7 @@ const people = ["Vice President", "Regional Manager", "Team", "Account Manager"]
 const y = (i: number, n: number) => ((i + 0.5) / n) * 320;
 
 export default async function BiProject() {
-  const projects = await getProjects();
-  const next = projects[(projects.findIndex((p) => p.slug === project.slug) + 1) % projects.length];
+  const next = nextProject(await getProjects(), project.slug);
   return (
     <>
       <section className="pb-8 pt-32 sm:pt-40">
@@ -114,7 +113,7 @@ export default async function BiProject() {
         </Container>
       </section>
 
-      <Container className="pt-14"><NextProject project={next} /></Container>
+      {next && <Container className="pt-14"><NextProject project={next} /></Container>}
 
       <CtaBand title="Want to see your numbers like this?" text="Send us one spreadsheet you are tired of reading. We'll tell you what it could show you." />
     </>

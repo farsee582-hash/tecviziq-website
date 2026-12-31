@@ -8,7 +8,7 @@ import { Container } from "@/components/Section";
 import { NextProject } from "@/components/NextProject";
 import { ProjectGallery } from "@/components/ProjectGallery";
 import { ProjectMedia } from "@/components/ProjectMedia";
-import { getProjects } from "@/lib/projects";
+import { getProjects, nextProject } from "@/lib/projects";
 import { biProject } from "@/lib/site";
 
 // Pages are built in full before they are served, so unknown addresses return a real 404.
@@ -38,7 +38,7 @@ export default async function CaseStudy(props: PageProps<"/work/[slug]">) {
   const index = projects.findIndex((p) => p.slug === slug);
   if (index === -1) notFound();
   const project = projects[index];
-  const next = projects[(index + 1) % projects.length];
+  const next = nextProject(projects, slug);
 
   return (
     <>
@@ -138,7 +138,7 @@ export default async function CaseStudy(props: PageProps<"/work/[slug]">) {
         </section>
       )}
 
-      {next.slug !== project.slug && <Container><NextProject project={next} /></Container>}
+      {next && <Container><NextProject project={next} /></Container>}
 
       <CtaBand />
     </>

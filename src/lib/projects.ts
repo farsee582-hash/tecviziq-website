@@ -36,3 +36,10 @@ export async function getProjects(): Promise<Project[]> {
   const live = works.filter((w) => w.published).map(toProject);
   return live.length && !showConcepts ? [...live, biProject] : [...live, biProject, ...concepts];
 }
+
+/** The project after this one, skipping sample concepts. Undefined when there is no other. */
+export function nextProject(projects: Project[], slug: string): Project | undefined {
+  const real = projects.filter((p) => !p.concept || p.label);
+  const next = real[(real.findIndex((p) => p.slug === slug) + 1) % real.length];
+  return next?.slug === slug ? undefined : next;
+}
